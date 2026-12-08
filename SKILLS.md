@@ -26,7 +26,6 @@
 - [godot-monte-carlo-balancer](skills/godot-monte-carlo-balancer/) — Use when auditing or recalibrating game balance: build a source-driven Monte Carlo balance lab (Rust + rayon) that extra
 - [godot-navigation-pathfinding](skills/godot-navigation-pathfinding/) — Expert blueprint for AI pathfinding (tower defense, RTS, stealth) using NavigationAgent2D/3D, NavigationServer, avoidanc
 - [godot-performance-optimization](skills/godot-performance-optimization/) — Expert blueprint for performance profiling and optimization (frame drops, memory leaks, draw calls) using Godot Profiler
-- [rustwar-debug-playbook](skills/rustwar-debug-playbook/) — 
 
 ### 达芬奇 Resolve 视频后期
 
