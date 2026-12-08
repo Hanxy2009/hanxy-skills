@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>apihub · Key 管理后台</title>
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--tx:#1c1c1e;--sub:#8e8e93;--line:#e5e5ea;--pri:#0a7;--bad:#e0362f;--warn:#c77700}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--tx:#f2f2f7;--sub:#98989f;--line:#38383a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px}
+h1{font-size:19px;margin:6px 0 2px}
+h1 small{font-weight:400;color:var(--sub);font-size:12px;margin-left:8px}
+.card{background:var(--card);border-radius:12px;padding:14px;margin:10px 0;border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:120px}
+label{display:block;font-size:12px;color:var(--sub);margin:10px 0 3px}
+input[type=text],input[type=number],input[type=datetime-local],textarea,select{
+ width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:56px}
+button{border:0;border-radius:9px;padding:9px 14px;font:inherit;background:var(--pri);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--pri);border:1px solid var(--pri);padding:7px 11px;font-size:13px}
+button.bad{background:var(--bad)}
+button.mini{padding:5px 9px;font-size:12px;border-radius:7px}
+button:disabled{opacity:.5}
+.tabs{display:flex;gap:6px;margin:12px 0}
+.tabs button{background:transparent;color:var(--sub);font-size:14px;padding:7px 12px;border-radius:20px}
+.tabs button.on{background:var(--pri);color:#fff}
+.kitem{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin:9px 0;background:var(--bg)}
+.kname{font-weight:600;font-size:16px}
+.badge{display:inline-block;font-size:11px;padding:1.5px 8px;border-radius:10px;margin-left:6px;vertical-align:2px}
+.b-ok{background:#0a71;color:#083}.b-warn{background:#c7770022;color:var(--warn)}.b-bad{background:#e0362f22;color:var(--bad)}.b-off{background:#8e8e9322;color:var(--sub)}
+.kmeta{font-size:12.5px;color:var(--sub);margin-top:3px}
+.chip{display:inline-block;background:#0a71;color:#083;border-radius:8px;padding:1px 8px;font-size:12px;margin:2px 3px 0 0;word-break:break-all}
+.kact{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.hide{display:none!important}
+.err{color:var(--bad);font-size:13px;min-height:20px}
+.okmsg{color:var(--pri);font-size:13px}
+pre.code{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px;font-size:12px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:6px 0}
+.keyonce{font-family:ui-monospace,Consolas,monospace;background:var(--bg);border:1px dashed var(--pri);padding:10px;border-radius:9px;word-break:break-all;font-size:14px;margin:8px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.rootsbox{border:1px solid var(--line);border-radius:9px;padding:8px;max-height:150px;overflow:auto;background:var(--bg)}
+.rootsbox label{display:inline-flex;align-items:center;gap:5px;margin:2px 10px 2px 0;font-size:13.5px;color:var(--tx)}
+.rootsbox input{width:auto}
+#mask{position:fixed;inset:0;background:#0007;display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;z-index:9;overflow:auto}
+#modal{background:var(--card);border-radius:14px;padding:16px;width:100%;max-width:560px;border:1px solid var(--line)}
+.topline{color:var(--sub);font-size:12px}
+.logpre{font-size:11.5px;line-height:1.5;max-height:60vh;overflow:auto}
+.chead{display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>apihub <small>文件库 API Key 管理</small></h1>
+<div class="topline" id="verline">玩客云基站 · 仅内网 / Tailnet / SSH 隧道可达</div>
+
+<!-- 登录 / 初始化 -->
+<div class="card hide" id="gate">
+  <div id="gate-setup" class="hide">
+    <b>首次使用：设置管理口令</b>
+    <label>新口令（≥8 位）</label><input type="password" id="npw1">
+    <label>确认口令</label><input type="password" id="npw2">
+    <div class="err" id="setup-err"></div>
+    <div class="row" style="margin-top:8px"><button onclick="doSetup()">设置并登录</button></div>
+  </div>
+  <div id="gate-login" class="hide">
+    <b>管理登录</b>
+    <label>口令</label><input type="password" id="lpw" onkeydown="if(event.key=='Enter')doLogin()">
+    <div class="err" id="login-err"></div>
+    <div class="row" style="margin-top:8px"><button onclick="doLogin()">登录（会话 12h）</button></div>
+  </div>
+  <div id="gate-deny" class="hide">
+    <b>403 · 当前网络不是可信网</b>
+    <p style="color:var(--sub)">管理后台只允许从家庭内网、Tailscale（100.x）或 SSH 隧道访问。<br>
+    公网设备调用文件 API 不受影响（带 API Key 即可）。</p>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <div class="tabs">
+    <button id="t-keys" class="on" onclick="tab('keys')">Keys</button>
+    <button id="t-join" onclick="tab('join')">设备接入</button>
+    <button id="t-log" onclick="tab('log')">访问日志</button>
+    <button class="ghost" style="margin-left:auto" onclick="doLogout()">退出</button>
+  </div>
+
+  <!-- Keys -->
+  <div id="p-keys">
+    <div class="row" style="margin-bottom:6px">
+      <div class="grow">共 <b id="kcount">0</b> 个 Key</div>
+      <button onclick="openCreate()">＋ 新建 Key</button>
+      <button class="ghost" onclick="loadKeys()">刷新</button>
+    </div>
+    <div id="klist"></div>
+  </div>
+
+  <!-- 接入 -->
+  <div id="p-join" class="hide">
+    <div class="card">
+      <div class="chead"><b>接入通道</b><button class="ghost mini" onclick="loadChannels()">刷新</button></div>
+      <div id="chlist"></div>
+      <p style="color:var(--sub);font-size:12.5px;margin:6px 0 0">设备只需「网址 + API Key」。脚本/管理走固定域名；大文件走 v6 直达（快，但前缀约 3 天一变）。自动探测：<code>/api/v1/endpoint.json</code>。</p>
+    </div>
+    <div class="card">
+      <b>设备接入示例</b>
+      <label>选择通道</label>
+      <select id="exch" onchange="renderExamples()"></select>
+      <div style="margin-top:10px;font-size:13px;color:var(--sub)">curl — 浏览 / 下载 / 上传 / 删除：</div>
+      <pre class="code" id="excurl"></pre>
+      <div style="font-size:13px;color:var(--sub)">Python（requests）：</div>
+      <pre class="code" id="expy"></pre>
+      <div style="font-size:13px;color:var(--sub)">HTTP 头两种任选：<code>Authorization: Bearer &lt;KEY&gt;</code> 或 <code>X-API-Key: &lt;KEY&gt;</code>。更多：<a id="helplink" href="/api/v1/help.txt">help.txt</a></div>
+    </div>
+  </div>
+
+  <!-- 日志 -->
+  <div id="p-log" class="hide">
+    <div class="card">
+      <div class="chead"><b>访问日志（尾 200 行）</b><button class="ghost mini" onclick="loadLog()">刷新</button></div>
+      <pre class="logpre" id="logbox">加载中…</pre>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 新建/编辑弹层 -->
+<div id="mask" class="hide"><div id="modal">
+  <h3 id="mtitle" style="margin:2px 0 6px">新建 Key</h3>
+  <div id="mbody"></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let CHANNELS=[], ROOTS=null, EDIT_ID=null;
+const P={};  // pending create form values
+
+async function api(p,o){
+  o=o||{};
+  if(o.json) o.body=JSON.stringify(o.json), o.headers=Object.assign({'Content-Type':'application/json'},o.headers||{}), delete o.json;
+  o.credentials='same-origin';
+  const r=await fetch(p,o);
+  let d=null; try{d=await r.json()}catch(e){}
+  return {status:r.status, body:d};
+}
+function show(id,on){$('#'+id).classList.toggle('hide',!on)}
+
+async function boot(){
+  const s=await api('/api/admin/session');
+  if(s.status===403){show('gate',1);show('gate-deny',1);$('#verline').textContent='当前源：'+(s.body&&s.body.error||'');return}
+  show('gate',1);
+  if(s.body&&s.body.has_pw===false){show('gate-setup',1);show('gate-login',0);return}
+  if(s.body&&s.body.authed){enterApp();return}
+  show('gate-login',1);
+}
+async function doSetup(){
+  const a=$('#npw1').value,b=$('#npw2').value;
+  if(a.length<8||a!==b){$('#setup-err').textContent='口令至少 8 位且两次一致';return}
+  let r=await api('/api/admin/setup',{method:'POST',json:{password:a}});
+  if(!r.body||!r.body.ok){$('#setup-err').textContent=(r.body&&r.body.error)||'失败';return}
+  show('gate-setup',0);await doLogin(a);
+}
+async function doLogin(pw){
+  pw=pw||$('#lpw').value;
+  const r=await api('/api/admin/login',{method:'POST',json:{password:pw}});
+  if(r.body&&r.body.ok){enterApp()}else{$('#login-err').textContent=(r.body&&r.body.error)||'登录失败'}
+}
+async function doLogout(){await api('/api/admin/logout',{method:'POST'});location.reload()}
+
+function enterApp(){show('gate',0);show('app',1);loadKeys();loadChannels();}
+function tab(n){for(const x of['keys','join','log']){show('p-'+x,x===n);$('#t-'+x).classList.toggle('on',x===n)}}
+
+/* ---------- keys ---------- */
+async function loadKeys(){
+  const r=await api('/api/admin/keys');
+  if(r.status===401){location.reload();return}
+  const ks=(r.body&&r.body.keys)||[];
+  $('#kcount').textContent=ks.length;
+  $('#klist').innerHTML=ks.map(renderKey).join('')||'<div class="card" style="color:var(--sub)">还没有 Key。点上方「新建 Key」生成第一个。</div>';
+}
+const STATE={active:['有效','b-ok'],pending:['待生效','b-warn'],expired:['已过期','b-bad'],disabled:['已停用','b-off']};
+function renderKey(k){
+  const st=STATE[k.state]||['?','b-off'];
+  const roots=(k.roots||[]).map(x=>'<span class="chip">'+esc(x)+'</span>').join('');
+  const exp=k.state==='active'? (k.expires_in_days==null?'永久':'剩 '+k.expires_in_days+' 天') : (k.expires_at||'永久');
+  const su=k.stats&&k.stats.last_used? k.stats.last_used+' · '+esc(k.stats.last_ip||''):'';
+  return '<div class="kitem"><div class="row"><div class="grow">'+
+   '<span class="kname">'+esc(k.name)+'</span><span class="badge '+st[1]+'">'+st[0]+'</span>'+
+   (k.perm==='rw'?'<span class="badge b-off">读写</span>':'<span class="badge b-off">只读</span>')+
+   (k.note?'<span class="kmeta"> · '+esc(k.note)+'</span>':'')+
+   '<div class="kmeta">'+roots+'</div>'+
+   '<div class="kmeta">'+esc(k.prefix)+'*** · 生效 '+esc(k.valid_from||'-')+' · '+exp+
+    (k.ip_allow&&k.ip_allow.length?' · IP限定':'')+' · 限流'+(k.rate_limit||120)+'/min · 传'+(k.max_upload_mb||256)+'MB</div>'+
+   '<div class="kmeta">用量 成'+(k.stats?k.stats.req_ok:0)+'/拒'+(k.stats?k.stats.denied:0)+(su?' · 最后 '+su:'')+'</div>'+
+  '</div></div>'+
+  '<div class="kact">'+
+   '<button class="ghost mini" onclick="openEdit(\''+k.id+'\')">编辑</button>'+
+   '<button class="ghost mini" onclick="rotateKey(\''+k.id+'\',\''+esc(k.name)+'\')">换发</button>'+
+   '<button class="ghost mini" onclick="toggleKey(\''+k.id+'\','+!k.enabled+')">'+(k.enabled?'停用':'启用')+'</button>'+
+   '<button class="bad mini" onclick="revokeKey(\''+k.id+'\',\''+esc(k.name)+'\')">撤销</button>'+
+  '</div></div>';
+}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+async function getRoots(){
+  if(ROOTS)return ROOTS;
+  const r=await api('/api/admin/roots');
+  ROOTS=(r.body&&r.body)||{dirs:[]};
+  return ROOTS;
+}
+function rootBoxHTML(sel){
+  return '<label>访问范围（目录）</label><div class="rootsbox" id="rootsbox">'+
+    ROOTS.dirs.map(d=>'<label><input type="checkbox" value="/'+esc(d)+'" '+(sel.includes('/'+d)?'checked':'')+'>/'+esc(d)+'</label>').join('')+
+    '</div><label>或自定义路径（每行一条，如 /devices/手机）</label><textarea id="rootsx" placeholder="留空则只用上方勾选">'+
+    esc(sel.filter(x=>!ROOTS.dirs.includes(x.replace(/^\/?/,''))).join('\n'))+'</textarea>';
+}
+function collectRoots(){
+  const set=new Set();
+  document.querySelectorAll('#rootsbox input:checked').forEach(i=>set.add(i.value));
+  $('#rootsx').value.split('\n').forEach(l=>{l=l.trim();if(l)set.add(l.startsWith('/')?l:'/'+l)});
+  return [...set];
+}
+function validityHTML(k){
+  const edit=!!k; k=k||{};
+  const now=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16);
+  // 编辑时预选：expires_at 空=>永久(-1)，有=>自定义(-2)；创建默认 30 天
+  const cur=edit? (k.expires_at? '-2':'-1') : '30';
+  const opts=[['1','1天'],['7','7天'],['30','30天'],['90','90天'],['365','365天'],['-1','永久'],['-2','自定义']];
+  return '<div class="grid2"><div><label>生效时间</label><input type="datetime-local" id="vfrom" value="'+esc(k.valid_from?k.valid_from.replace(' ','T').slice(0,16):now)+'"></div>'+
+  '<div><label>有效类型</label><select id="vkind" onchange="vkindChange()">'+
+   opts.map(o=>'<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>'+o[1]+'</option>').join('')+
+  '</select></div></div><div id="vcustom"'+(cur==='-2'?'':' class="hide"')+'><label>自定义到期时间</label><input type="datetime-local" id="vto" value="'+esc(k.expires_at?k.expires_at.replace(' ','T').slice(0,16):now)+'"></div>';
+}
+function vkindChange(){$('#vcustom').classList.toggle('hide',$('#vkind').value!=='-2')}
+function validityBody(){
+  const v=$('#vkind').value, out={valid_from:$('#vfrom').value.replace('T',' ')};
+  if(v==='-1'){out.expires_at=''}
+  else if(v==='-2'){out.expires_at=$('#vto').value.replace('T',' ')}
+  else out.valid_days=parseFloat(v);
+  return out;
+}
+async function openCreate(){
+  await getRoots(); EDIT_ID=null;
+  $('#mtitle').textContent='新建 Key';
+  $('#mbody').innerHTML=
+   '<label>名称（设备/用途）</label><input type="text" id="f-name" placeholder="如 手机-小X / 脚本备份机 / 公司网关">'+
+   '<label>权限</label><div class="row"><label style="display:inline;margin:0"><input type="radio" name="fperm" value="ro" checked> 只读</label><label style="display:inline;margin:0"><input type="radio" name="fperm" value="rw"> 读写</label></div>'+
+   rootBoxHTML([])+validityHTML()+
+   '<div class="grid2"><div><label>限流 次/分钟</label><input type="number" id="frate" value="120" min="1"></div>'+
+   '<div><label>上传上限 MB（只读无效）</label><input type="number" id="fcap" value="256" min="1"></div></div>'+
+   '<label>IP 白名单（可选，每行一个 IP/CIDR；留空=不限）</label><textarea id="fip"></textarea>'+
+   '<label>备注</label><input type="text" id="fnote">'+
+   '<div class="err" id="ferr"></div><div class="row" style="margin-top:10px"><button onclick="submitCreate()">生成 Key</button><button class="ghost" onclick="closeModal()">取消</button></div>';
+  show('mask',1);
+}
+async function submitCreate(){
+  const roots=collectRoots();
+  if(!roots.length){$('#ferr').textContent='至少选一个目录';return}
+  if(!$('#f-name').value.trim()){$('#ferr').textContent='名称必填';return}
+  const body=Object.assign({
+    name:$('#f-name').value.trim(), roots,
+    perm:(document.querySelector('input[name=fperm]:checked')||{}).value||'ro',
+    rate_limit:parseInt($('#frate').value)||120,
+    max_upload_mb:parseInt($('#fcap').value)||256,
+    ip_allow:$('#fip').value.split('\n').map(x=>x.trim()).filter(Boolean),
+    note:$('#fnote').value.trim()},validityBody());
+  const r=await api('/api/admin/keys/create',{method:'POST',json:body});
+  if(!r.body||!r.body.ok){$('#ferr').textContent=(r.body&&r.body.error)||'失败';return}
+  showKeyOnce(r.body.key,body.name);loadKeys();
+}
+async function openEdit(id){
+  await getRoots();
+  const r=await api('/api/admin/keys');
+  const k=(r.body.keys||[]).find(x=>x.id===id);if(!k)return;
+  EDIT_ID=id;$('#mtitle').textContent='编辑 · '+k.name;
+  $('#mbody').innerHTML=
+   '<label>名称</label><input type="text" id="f-name" value="'+esc(k.name)+'">'+
+   '<label>权限</label><div class="row"><label style="display:inline;margin:0"><input type="radio" name="fperm" value="ro" '+(k.perm!=='rw'?'checked':'')+'> 只读</label><label style="display:inline;margin:0"><input type="radio" name="fperm" value="rw" '+(k.perm==='rw'?'checked':'')+'> 读写</label></div>'+
+   rootBoxHTML(k.roots||[])+validityHTML(k)+
+   '<div class="grid2"><div><label>限流 次/分钟</label><input type="number" id="frate" value="'+(k.rate_limit||120)+'" min="1"></div>'+
+   '<div><label>上传上限 MB</label><input type="number" id="fcap" value="'+(k.max_upload_mb||256)+'" min="1"></div></div>'+
+   '<label>IP 白名单（每行一个，留空=不限）</label><textarea id="fip">'+esc((k.ip_allow||[]).join('\n'))+'</textarea>'+
+   '<label>备注</label><input type="text" id="fnote" value="'+esc(k.note||'')+'">'+
+   '<div class="err" id="ferr"></div><div class="row" style="margin-top:10px"><button onclick="submitEdit()">保存</button><button class="ghost" onclick="closeModal()">取消</button></div>';
+  show('mask',1);
+}
+function jsq(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")}
+async function submitEdit(){
+  const roots=collectRoots();
+  if(!roots.length){$('#ferr').textContent='至少选一个目录';return}
+  const body=Object.assign({id:EDIT_ID,name:$('#f-name').value.trim(),roots,
+    perm:(document.querySelector('input[name=fperm]:checked')||{}).value||'ro',
+    rate_limit:parseInt($('#frate').value)||120,max_upload_mb:parseInt($('#fcap').value)||256,
+    ip_allow:$('#fip').value.split('\n').map(x=>x.trim()).filter(Boolean),
+    note:$('#fnote').value.trim()},validityBody());
+  const r=await api('/api/admin/keys/update',{method:'POST',json:body});
+  if(r.body&&r.body.ok){closeModal();loadKeys()}else $('#ferr').textContent=(r.body&&r.body.error)||'失败';
+}
+function closeModal(){show('mask',0)}
+function showKeyOnce(key,name){
+  const base=(CHANNELS.find(c=>c.url&&c.id==='funnel')||CHANNELS[0]||{}).url||location.origin;
+  $('#mtitle').textContent='已生成 · '+esc(name);
+  $('#mbody').innerHTML=
+   '<p style="margin:4px 0;color:var(--warn);font-size:13px">⚠ 完整 Key 只显示这一次，请立即复制保存（服务端仅存哈希）。</p>'+
+   '<div class="keyonce" id="onek">'+esc(key)+'</div>'+
+   '<div class="row"><button onclick="copyTxt(\''+jsq(key)+'\')">复制 Key</button>'+
+   '<button class="ghost" onclick="copyTxt(\''+jsq(base)+'\')">复制网址</button></div>'+
+   '<label>设备端 curl 验证</label><pre class="code">curl -s -H "Authorization: Bearer '+esc(key)+'" \\\n  "'+esc(base)+'/api/v1/whoami"</pre>'+
+   '<div class="row" style="margin-top:8px"><button class="ghost" onclick="closeModal();tab(\'join\')">看接入示例</button><button onclick="closeModal()">完成</button></div>';
+}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}}
+
+async function rotateKey(id,name){
+  if(!confirm('换发「'+name+'」？旧 Key 立即失效（范围/有效期保留）。'))return;
+  const r=await api('/api/admin/keys/rotate',{method:'POST',json:{id}});
+  if(r.body&&r.body.ok)showKeyOnce(r.body.key,name),loadKeys();
+}
+async function toggleKey(id,en){
+  await api('/api/admin/keys/update',{method:'POST',json:{id,enabled:en}});loadKeys();
+}
+async function revokeKey(id,name){
+  if(!confirm('撤销「'+name+'」？删除记录，该 Key 立即永久失效。'))return;
+  await api('/api/admin/keys/revoke',{method:'POST',json:{id}});loadKeys();
+}
+
+/* ---------- channels / examples ---------- */
+async function loadChannels(){
+  const r=await api('/api/admin/channels');
+  CHANNELS=(r.body&&r.body.channels)||[];
+  $('#chlist').innerHTML=CHANNELS.map(c=>'<div class="kitem" style="margin:7px 0"><div class="row">'+
+    '<div class="grow"><b>'+c.id+'</b> <span class="kmeta" style="display:inline">'+esc(c.note||'')+'</span>'+
+    '<div class="kmeta" style="font-family:ui-monospace,monospace;word-break:break-all">'+(c.url?esc(c.url):'<span style="color:var(--bad)">未探测到</span>')+'</div></div>'+
+    (c.url?'<button class="ghost mini" onclick="copyTxt(\''+jsq(c.url)+'\')">复制</button>':'')+
+    '</div></div>').join('')||'<div class="kmeta">未获取到通道，点刷新</div>';
+  const sel=$('#exch');if(sel){
+    sel.innerHTML=CHANNELS.filter(c=>c.url).map(c=>'<option value="'+esc(c.url)+'">'+c.id+' — '+esc(c.url)+'</option>').join('')||'<option value="">（无可用通道）</option>';
+    renderExamples();
+  }
+  $('#helplink').href=(location.origin)+ '/api/v1/help.txt';
+}
+function renderExamples(){
+  const base=$('#exch')?$('#exch').value:location.origin;
+  const KEY='<你的API Key>';
+  $('#excurl').textContent=
+`B="${base}"   # 设备填入的「网址」
+K="${KEY}"
+
+# 浏览目录（depth=2 可带子层）
+curl -s -H "Authorization: Bearer $K" "$B/api/v1/list?path=/&depth=1"
+
+# 查看该 Key 的权限与剩余有效期
+curl -s -H "Authorization: Bearer $K" "$B/api/v1/whoami"
+
+# 下载（支持断点续传）
+curl -s -C - -H "Authorization: Bearer $K" "$B/api/v1/get?path=/devices/手机/a.bin" -o a.bin
+
+# 上传（raw body）
+curl -s -H "Authorization: Bearer $K" -T photo.jpg "$B/api/v1/put?path=/devices/手机/photo.jpg"
+
+# 删除（软删进回收站；加 &perm=1 彻底删）
+curl -s -X POST -H "Authorization: Bearer $K" "$B/api/v1/delete?path=/devices/手机/old.txt"
+
+# 移动 / 改名
+curl -s -X POST -H "Authorization: Bearer $K" "$B/api/v1/move?from=/devices/手机/a.txt&to=/devices/手机/b.txt"`;
+  $('#expy').textContent=
+`import requests
+B="${base}"; H={"Authorization":"Bearer ${KEY}"}
+
+# 列表 / 下载
+items = requests.get(B+"/api/v1/list", params={"path":"/devices","depth":1}, headers=H).json()["entries"]
+with requests.get(B+"/api/v1/get", params={"path":items[0]["path"]}, headers=H, stream=True) as r:
+    with open(items[0]["name"],"wb") as f:
+        for c in r.iter_content(1<<20): f.write(c)
+
+# 上传（流式，大文件友好）
+with open("big.zip","rb") as f:
+    print(requests.put(B+"/api/v1/put", params={"path":"/devices/手机/big.zip"}, data=f, headers=H).json())`;
+}
+
+/* ---------- log ---------- */
+async function loadLog(){
+  const r=await api('/api/admin/log?n=200');
+  $('#logbox').textContent=((r.body&&r.body.lines)||[]).join('')||'（暂无日志）';
+}
+boot();
+</script>
+</body>
+</html>

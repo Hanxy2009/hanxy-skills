@@ -1,0 +1,21 @@
+{
+  "_comment": "夜间CPU静音：23:30-06:40 限制处理器最大状态，超温继续降档；06:40恢复。实测(4线程满载) 40%=47.7C, 45%=48C, 50%=51C。",
+  "enabled": true,
+  "window_start": "23:30",
+  "window_end": "06:40",
+  "target_temp_c": 48,
+  "hard_temp_c": 50,
+  "initial_cap": 40,
+  "min_cap": 20,
+  "max_cap": 45,
+  "step": 5,
+  "sample_seconds": 20,
+  "adjust_cooldown_seconds": 60,
+  "reapply_seconds": 300,
+  "fallback_cap": 35,
+  "process_rules_enabled": true,
+  "process_refresh_seconds": 60,
+  "process_priority": "BelowNormal",
+  "process_ecoqos": true,
+  "log_retention_days": 30
+}

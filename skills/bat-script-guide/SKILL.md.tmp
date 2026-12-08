@@ -1,0 +1,363 @@
+---
+name: "bat-script-guide"
+description: "Windows batch (.bat/.cmd) development rules and pitfall guide. Invoke BEFORE writing/generating/modifying/fixing any .bat file, or on syntax error / flash-to-exit / encoding issues."
+---
+
+# bat-script-guide — Windows 批处理开发规范与避坑指南
+
+> **版本：** 2.0  
+> **核心铁律：** 生成 / 修改 / 修复任何 `.bat` 文件后，**必须调用本 skill 做完整检查**，检查未通过不得交付。
+
+## 0. 何时调用 & 强制规则（必读）
+
+### 0.1 触发场景（满足任一即调用）
+
+- **生成 / 编写** 任何 `.bat` / `.cmd` 脚本前
+- **修改 / 修复** 批处理脚本后（哪怕只改一行）
+- 用户报告 **闪退 / 语法错误 / 中途退出 / 乱码**
+- 涉及 conda / pip / 镜像源 安装的批处理脚本
+- 任何"不确定 bat 写得对不对"的时刻
+
+### 0.2 强制规则（违反 = 不合格）
+
+| # | 规则 | 严重程度 |
+|---|------|---------|
+| R1 | **输出任何 .bat 文件后必须调用本 skill 做完整检查**，检查全部通过才可交付 | [致命] |
+| R2 | 编码必须是 **GBK (936)**，行尾必须是 **CRLF** | [致命] |
+| R3 | 首行 `@echo off`，第二行 `setlocal EnableDelayedExpansion` | [高] |
+| R4 | `if / for` 括号必须平衡，`goto` 标签必须存在 | [致命] |
+| R5 | `conda / activate` 等批处理包装命令必须加 `call` 前缀 | [致命] |
+| R6 | echo 中 `&` `\|` `<` `>` `(` `)` 必须用 `^` 转义 | [高] |
+| R7 | 成功 / 失败分支末尾都要有 `pause`（防闪退） | [高] |
+| R8 | 修复后必须做完整验证（编码 → 语法 → 烟测），不得假设修复正确 | [致命] |
+
+## 1. 编码与行尾（闪退第一元凶）
+
+### 1.1 为什么 UTF-8 会导致闪退
+
+中文 Windows 默认代码页是 **GBK (936)**。如果脚本保存为 UTF-8：
+- 中文字符占 3 字节，cmd.exe 按 GBK 解析时会把相邻字节拼成"乱码字符"
+- 导致 `(` `)` `&` `|` `=` 等语法字符被"吞食"，括号结构被破坏
+- 轻则中文乱码，重则脚本解析到一半报错退出 → **双击即闪退**
+
+### 1.2 规范
+
+- 编码：**GBK (代码页 936)**
+- 行尾符：**CRLF** (`\r\n`)
+- 严禁保存为 UTF-8（无论带不带 BOM）
+
+### 1.3 可靠转换方法（原子写入，防损坏）
+
+> [警告] **教训**：不要依赖 PowerShell 的 `[System.IO.File]::WriteAllText` 多次往返转码——沙箱钩子 / 文件监视可能导致文件被覆盖回 UTF-8 且数据损坏（出现 U+FFFD 替换字符）。
+
+**推荐：用 Python 一次性原子写入**（同一进程内生成 + 编码 + 写入 + 验证）：
+
+```python
+import os
+
+lines = [
+    "@echo off",
+    "setlocal EnableDelayedExpansion",
+    "REM ...",
+    # ... 更多行
+]
+
+content = "\r\n".join(lines)
+data = content.encode("gbk")
+
+# 原子写入：先写临时文件，再 rename
+tmp = outpath + ".tmp"
+with open(tmp, "wb") as f:
+    f.write(data)
+if os.path.exists(outpath):
+    os.remove(outpath)
+os.rename(tmp, outpath)
+
+# 同一进程内立即验证（防止外部工具篡改）
+with open(outpath, "rb") as f:
+    raw = f.read()
+try:
+    raw.decode("utf-8")
+    print("FAIL: file is still UTF-8")
+except UnicodeDecodeError:
+    print("PASS: file is GBK")
+```
+
+### 1.4 验证命令
+
+```python
+# strict UTF-8 测试：能解码 = 不是 GBK（失败），不能解码 = GBK（通过）
+try:
+    raw.decode("utf-8")
+    is_gbk = False
+except UnicodeDecodeError:
+    is_gbk = True
+
+# CRLF 测试
+text = raw.decode("gbk")
+crlf_ok = text.count("\r\n") == text.count("\n") == text.count("\r")
+```
+
+## 2. 语法结构检查清单
+
+### 2.1 开头固定两行
+
+```bat
+@echo off
+setlocal EnableDelayedExpansion
+```
+
+### 2.2 括号平衡（深度追踪法）
+
+只数括号总数不够——必须**逐行追踪深度**，确保：
+- 深度不会变负（说明有多余的 `)`）
+- 最终深度为 0（所有块都闭合）
+- `echo` 行里的 `)` 如果没转义 `^)`，会被当成块闭合，导致提前出块
+
+**检查脚本（Python）：**
+
+```python
+import re
+depth = 0
+issues = []
+for i, line in enumerate(lines, 1):
+    t = line.strip()
+    if not t or t.startswith("::") or t.startswith("REM "):
+        continue
+    work = line.replace("^(","").replace("^)","")  # 去掉已转义的括号
+    work = re.sub(r'"[^"]*"', '""', work)  # 去掉引号内内容
+    o = work.count("(")
+    c = work.count(")")
+    depth += o - c
+    if depth < 0:
+        issues.append(f"L{i}: negative depth={depth}")
+print(f"final depth: {depth}, issues: {issues}")
+```
+
+### 2.3 goto 标签
+
+- 每个 `goto :label` 必须有对应的 `:label`
+- `goto :eof` 是 cmd **内置伪标签**，合法，不需要定义
+- 标签命名只用字母、数字、下划线
+
+### 2.4 特殊字符转义
+
+在 `echo` 或其他文本输出中，以下字符必须用 `^` 转义：
+
+| 字符 | 转义后 | 说明 |
+|------|--------|------|
+| `&` | `^&` | 命令连接符 |
+| `\|` | `^\|` | 管道符 |
+| `<` | `^<` | 输入重定向 |
+| `>` | `^>` | 输出重定向 |
+| `(` | `^(` | 左括号（块内 echo 时） |
+| `)` | `^)` | 右括号（**最容易踩坑**，块内 echo 的 `)` 会关闭块） |
+
+> [经验] **经验**：如果 `if / else` 块里的 echo 行末尾有 `)`，几乎肯定要转义，否则 cmd 会把它当成块的闭合括号。
+
+### 2.5 call 前缀
+
+**调用批处理包装命令必须加 `call`，否则会中途退出：**
+
+| 命令 | 错误写法 | 正确写法 |
+|------|---------|---------|
+| conda | `conda create ...` | `call conda create ...` |
+| activate | `activate env` | `call activate env` |
+| 其他 .bat | `script.bat` | `call script.bat` |
+
+原因：conda/activate 本身是批处理脚本，内部执行 `exit /b` 时，如果没有 `call` 前缀，会直接终止**调用者脚本**。
+
+## 3. 延迟变量扩展
+
+- 必须在开头加 `setlocal EnableDelayedExpansion`
+- 在 `if (...) else (...)` 或 `for` 代码块**内部** `set` 的变量，读取时用 `!var!` 而不是 `%var%`
+- `%var%` 在整块解析时就被展开了，块内赋值不会反映
+
+```bat
+set "COUNT=0"
+if exist somefile (
+    set /a COUNT+=1
+    echo Count: !COUNT!  REM 正确，用 ! 延迟读取
+    echo Count: %COUNT%  REM 错误，始终显示 0
+)
+```
+
+## 4. 防止启动闪退
+
+### 4.1 编码导致的闪退
+
+见第 1 节——UTF-8 + 中文 = 语法错乱 = 闪退。转 GBK 是第一要务。
+
+### 4.2 正常执行完就关
+
+用户双击运行脚本时，如果成功/失败分支没有 `pause`，窗口瞬间关闭，看起来就像"闪退"。
+
+**规范：成功分支和失败分支末尾都要有 `pause`**
+
+```bat
+REM 成功分支
+echo [完成] 按任意键关闭...
+pause >nul
+exit /b 0
+
+:fail
+echo [错误] ...
+pause
+exit /b 1
+```
+
+## 5. 结果判定
+
+**用关键产物存在性判定，不要只依赖退出码。**
+
+```bat
+call conda create -n myenv python=3.10 -y
+REM FAIL 不可靠：某些安装程序退出码不稳定
+if errorlevel 1 ( goto :fail )
+
+REM PASS 可靠：检查关键文件是否存在
+if not exist "%BASE%\envs\myenv\python.exe" (
+    echo [ERROR] 环境创建失败
+    goto :fail
+)
+```
+
+## 6. 包管理器网络容错（镜像轮换）
+
+### 6.1 问题
+
+国内镜像源（清华、阿里等）可能因限流 / 同步中 / 网段封禁而返回 404 或连接失败。**这不是配置写错，是源不可达。**
+
+### 6.2 方案：多镜像自动轮换
+
+```bat
+set "ATTEMPT=0"
+:create_retry
+set /a ATTEMPT+=1
+if !ATTEMPT! geq 6 ( goto :fail )
+if !ATTEMPT! equ 1 set "CHAN=https://mirrors.tuna.tsinghua.edu.cn/anaconda/pkgs/main"
+if !ATTEMPT! equ 2 set "CHAN=https://mirrors.aliyun.com/anaconda/pkgs/main"
+if !ATTEMPT! equ 3 set "CHAN=https://mirrors.ustc.edu.cn/anaconda/pkgs/main"
+if !ATTEMPT! equ 4 set "CHAN=https://mirrors.cloud.tencent.com/anaconda/pkgs/main"
+if !ATTEMPT! equ 5 set "CHAN=defaults"
+echo   [info] attempting !ATTEMPT!/5 : !CHAN!
+call conda create -n %ENV_NAME% python=3.10 -y --override-channels -c !CHAN!
+if errorlevel 1 (
+    echo   [warn] 该源失败，切换下一个...
+    goto :create_retry
+)
+```
+
+### 6.3 常用镜像
+
+| 类型 | 镜像 | URL |
+|------|------|-----|
+| Anaconda | 清华 | `mirrors.tuna.tsinghua.edu.cn/anaconda` |
+| Anaconda | 阿里 | `mirrors.aliyun.com/anaconda` |
+| Anaconda | 中科大 | `mirrors.ustc.edu.cn/anaconda` |
+| Anaconda | 腾讯 | `mirrors.cloud.tencent.com/anaconda` |
+| PyPI | 清华 | `pypi.tuna.tsinghua.edu.cn/simple` |
+| PyPI | 阿里 | `mirrors.aliyun.com/pypi/simple` |
+
+## 7. 工程组织
+
+- **分步独立文件**：01_xxx.bat / 02_xxx.bat / install_all.bat，某步失败不中断
+- **入口脚本用 call 串联**，每步记录成功/失败
+- **前置检查**：关键路径/文件先检测，缺失时给出明确错误和补救建议
+- **完整错误输出**：失败时列出可能原因（网络、权限、磁盘、包损坏）和备选方案
+- **用 `%~dp0` 定位自身目录**，不依赖当前工作目录
+
+## 8. 完整验证流程（修复/生成后必须执行）
+
+> **强制规则 R8**：修复 / 生成任何 .bat 文件后，必须按以下顺序完整验证，**全部通过才可交付**。
+
+```
+第 1 步：编码检查 → GBK? CRLF?
+  ↓  通过
+第 2 步：语法静态检查 → 括号深度? goto 标签? call 前缀? echo 转义?
+  ↓  通过
+第 3 步：烟测（实际运行到第一个外部命令前不崩）
+  ↓  通过
+交付
+```
+
+### 8.1 第 1 步：编码检查
+
+```python
+with open(path, "rb") as f:
+    raw = f.read()
+try:
+    raw.decode("utf-8")
+    print("FAIL: UTF-8 detected")  # 有中文的 GBK 不能被 UTF-8 解码
+except UnicodeDecodeError:
+    print("PASS: GBK")
+text = raw.decode("gbk")
+assert text.count("\r\n") == text.count("\n") == text.count("\r"), "CRLF mismatch"
+```
+
+### 8.2 第 2 步：语法静态检查
+
+| 检查项 | 通过标准 |
+|--------|---------|
+| 首行 | `@echo off` |
+| 第二行 | 含 `setlocal EnableDelayedExpansion` |
+| 括号深度 | final=0, min>=0 |
+| goto 标签 | 所有引用的标签都有定义（除了 :eof） |
+| call 前缀 | 所有 conda/activate/.bat 调用都有 `call` |
+| echo 转义 | 块内 echo 的特殊字符都用 `^` 转义 |
+| pause | 成功和失败分支都有 pause |
+
+### 8.3 第 3 步：烟测
+
+- 优先用**只读验证脚本**（只检查不安装）跑一遍
+- 沙箱中注意：写系统目录（AppData、pkgs\\cache）可能被拦，这不是脚本的错
+- 验证脚本应能从头到尾完整解析执行，报出明确的成功/失败信息
+
+## 9. 常见错误速查表
+
+| 现象 | 根因 | 解决 | 章节 |
+|------|------|------|------|
+| 双击启动立即闪退 | UTF-8 + 中文导致语法崩 | 转 GBK + CRLF | 1 |
+| 中文乱码 | 编码与系统代码页不符 | 统一 GBK；运行前 `chcp 936` | 1 |
+| `!var!` 读到旧值 | 未开延迟扩展 | 加 `setlocal EnableDelayedExpansion` | 3 |
+| 块内 `%var%` 不更新 | `%` 在解析时预展开 | 改用 `!var!` | 3 |
+| 括号处报错 / 行为混乱 | 括号不平衡或 echo 裸 `)` | 深度追踪检查 + `^)` 转义 | 2.2 / 2.4 |
+| goto 报"标签不存在" | 标签拼写不符 | 逐一定位 goto 与 :label | 2.3 |
+| 窗口瞬间关闭 | 结束分支无 pause | 成功/失败分支都加 pause | 4.2 |
+| 安装成功却判失败 | 依赖退出码 | 用关键文件存在性判定 | 5 |
+| echo 的 &/\|/< 输出错乱 | 未转义 | 前加 `^` | 2.4 |
+| conda/activate 后脚本中途退出 | 缺 `call` 前缀 | 加 `call conda ...` | 2.5 |
+| conda 报 HTTP 404 / UnavailableInvalidChannel | 镜像源不可达 | 多镜像轮换回退官方源 | 6 |
+| 文件转码后反而损坏（出现 ?/锟斤拷/U+FFFD） | 多次往返转码 + 外部钩子覆盖 | 用 Python 原子写入 + 同进程验证 | 1.3 |
+
+## 10. 实战教训（踩过的坑）
+
+> 本节记录真实踩过的坑，每解决一个新问题就追加到这里。
+
+### 教训 1：不要用 PowerShell 多次往返转码
+
+- **场景**：先用 Write 工具生成 UTF-8 的 .bat，再用 PowerShell 脚本转 GBK
+- **结果**：文件最终变成损坏的 UTF-8（含大量 U+FFFD 替换字符），无法用 GBK 解码
+- **原因**：推测是文件监视钩子或沙箱规则干扰，转码后文件被覆盖回错误状态
+- **正确做法**：用 Python 一次性生成内容 → GBK 编码 → 写临时文件 → rename → 同进程内立即验证
+
+### 教训 2：修复后必须验证，不要"改了应该就好了"
+
+- **场景**：改了一行 echo 的转义，觉得没问题就交付
+- **结果**：别处还有编码问题没发现，用户运行还是崩
+- **正确做法**：每次修改后跑完整验证（编码 → 语法 → 烟测），全部通过才交付
+
+### 教训 3：conda clone 比 pip reinstall 快得多
+
+- 创建多个相似环境时，用 `conda create --clone` 克隆，不重复下载 torch 等大包
+- 克隆失败时可用 `xcopy /E /I /Q /Y` 直接复制目录兜底
+
+### 教训 4：沙箱限制 ≠ 脚本错误
+
+- TRAE 沙箱可能禁止写入 `miniconda3\\pkgs\\cache`、`AppData` 等路径
+- 这会导致 conda create / pip install 失败，但**不是脚本的 bug**
+- 遇到时提示用户："需在真实终端运行，或在设置中放行对应路径"
+
+---
+
+**最后重申 R1**：输出任何 .bat 文件后，**必须调用本 skill 检查**，检查通过再交付。

@@ -1,0 +1,25 @@
+{
+  "_comment": "把 events 这一段并入 ~/.zcode/cli/config.json 的顶层 hooks 键（与 mcp / plugins 同级）。配置文件的 hooks 默认关闭，必须 enabled:true。",
+  "hooks": {
+    "enabled": true,
+    "timeoutMs": 5000,
+    "maxOutputBytes": 20000,
+    "events": {
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "type": "process",
+              "command": "C:\\Program Files\\Python312\\python.exe",
+              "args": [
+                "C:\\Users\\WU\\.zcode\\workspace\\1795320296745-6aee04d8-c897-4e8f-be1a-2fb40218c43c\\zcode-prompt\\hooks\\model_prompt_patch.py"
+              ],
+              "timeoutMs": 5000,
+              "statusMessage": "注入模型适配契约"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

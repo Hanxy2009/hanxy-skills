@@ -1,0 +1,4 @@
+{
+  "immich": ["immich_postgres", "immich_redis", "immich_machine_learning", "immich_server"],
+  "duix": ["duix-avatar-gen-video"]
+}

@@ -1,0 +1,18 @@
+{
+  "deviceId": "b949d5dae8c51bc7d786839f79eda96b",
+  "platform": "Micro-Star International Co., Ltd.",
+  "currentUserId": "504f6c4321314dfe86cf8eee22ab0f45",
+  "agent_auth": {
+    "claudecode": {
+      "userId": "504f6c4321314dfe86cf8eee22ab0f45",
+      "login_time": 1792289702889
+    }
+  },
+  "504f6c4321314dfe86cf8eee22ab0f45": {
+    "accessToken": "~1tpbJJhuXABCrJtGqjhyJEWqnEcU3GiblvqMrhhAoe_Ed299rlJcrhpSjUl77dDUVZ56VfKWhlIMXg0D05ps3nC5aW4IpHPk32d85xYlfxAWfskQb_K2Ga-hLX4TYvjbPaZLNMlEJ-uL49-sVS8Ok4QHDqf0Z8sPXKw58XuSWA1X2vC3u2a_HqTiEDzg2QZP6Szqifj7DddX4HimhLCTAq9Dp1KzrAK5893YZ0uYsbVtfj2EdOpMzCUV7qO18tLrBlaRbapgHFtcYpW3E8vuEoVJBbWopgsBuGfULnqGa2sZl_yVfY3jheasB1pnB_LktXTcAEND9s4IATUb234mcMeokZOxzBrjspeaAJPajcvCrza_RYsQr2D9NX9hVG92gEr4Ss239TrnxlFzkInduE6D5PlaHLbqHUXUnIJ-_4ifH5kZ2l_G7eQnpTjU9x7_TLfs115HLJpWrsG5bAqobkMRg_dxnK6XlOGjdYeZXyN2GzijLXf6y",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsIlR5cGUiOiJKd3QiLCJ0eXAiOiJKV1QifQ.eyJvcGVuSWQiOiI1MDRmNmM0MzIxMzE0ZGZlODZjZjhlZWUyMmFiMGY0NSIsImV4cCI6MTgwNjI0NTA0NywidG9rZW4iOiJmNjlkYzVkMzNmMWQ0ZWQ3OWY4MmIyM2ViZjQxOTEwMiJ9.tmSMJsbDkAnEtzONFDfr6fNfQwlt4P4pvPCbchROjbM",
+    "clientToken": "",
+    "userId": "504f6c4321314dfe86cf8eee22ab0f45",
+    "update_time": 1792289702889
+  }
+}

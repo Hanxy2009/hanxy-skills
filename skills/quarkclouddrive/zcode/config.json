@@ -1,0 +1,18 @@
+{
+  "deviceId": "bca22017033e84c466df98b07a83218b",
+  "platform": "Windows",
+  "currentUserId": "504f6c4321314dfe86cf8eee22ab0f45",
+  "agent_auth": {
+    "zcode": {
+      "userId": "504f6c4321314dfe86cf8eee22ab0f45",
+      "login_time": 1796120522648
+    }
+  },
+  "504f6c4321314dfe86cf8eee22ab0f45": {
+    "accessToken": "~1Y5fvA-d8ErnT5UcK-a0B2ExkyDgFnLrNFXOxUsjLFrSXGmibqApS_LMxuK7Mng7vnN9j3SCV15lJaHvd-PTA8wBayXKWUEG0F2KxF2dJeEfwQkx6wsdqbMDeNJLOONxXmCOK9s7oTCbNi5z3613YMymIwheqlf_iW0JfXefyF2dVDifYJiq_LxkYXopadl613tUhpP2Fk8F7P35RE8GIg27z1Afm6kxzzfTChxpePkl_fFXiRcoy0eo1kSzVDR_fsx5iJ4ej2BPcumwGkmBvSVeKsU1zOCK8AVB_Qm_0QH9Cg-Z9RPNWyvWGsZWwqapw6_IUTghFgI-pUFbG1jXWn7QwGnj61FqS_o3e_eajT8orbHBXm63SntrGf4ScB2FxbeQ2Qk5_J8rH6f4Gw6vP9l2NJy-7ef0VWqAP62Oxhzxc97ief31OSAs-7w08Ha5ifUqxqpJeLn_POQ_eX_ch93X89A0PmnTz0Nn8Uml9im-te_3qrtkf",
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsIlR5cGUiOiJKd3QiLCJ0eXAiOiJKV1QifQ.eyJvcGVuSWQiOiI1MDRmNmM0MzIxMzE0ZGZlODZjZjhlZWUyMmFiMGY0NSIsImV4cCI6MTgwOTcwMzk4OCwidG9rZW4iOiI0ZjIzNGYyZWQ3NGI0MTk5OWIxOTcxNmQzM2FlMTA4YSJ9.lwOZaSrInXmzi3OAbh-D-o-bM5dpLTjmWXiJO9AYnp4",
+    "clientToken": "",
+    "userId": "504f6c4321314dfe86cf8eee22ab0f45",
+    "update_time": 1796120522648
+  }
+}
