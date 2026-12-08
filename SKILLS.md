@@ -1,97 +1,214 @@
-### Blender 3D
+# 技能目录（212 个）
 
-- [blender-animation](skills/blender-animation/) — Animate objects, cameras, lights, and properties in Blender — keyframes, F-curves, easing (Bezier, Linear, Sine, Bounce,
-- [blender-cameras](skills/blender-cameras/) — Set up Blender cameras with cinematic intent — focal length, depth of field (f-stop / focus object), composition (rule o
-- [blender-export](skills/blender-export/) — Export Blender scenes to glTF/GLB (web/AR), FBX (game engines), OBJ (universal), USD (VFX pipelines), STL (3D printing).
-- [blender-lighting](skills/blender-lighting/) — Light Blender scenes professionally — three-point setups, HDRI environments, studio/cinematic/dramatic configurations, l
-- [blender-materials](skills/blender-materials/) — Create and assign PBR materials in Blender via Principled BSDF — metals, glass, plastic, fabric, skin, organics. Covers 
-- [blender-modeling](skills/blender-modeling/) — Create and edit 3D meshes in Blender — primitives, hard-surface modeling, mesh operators, modifier stacks (Bevel, Subdiv
-- [blender-pro-workflow](skills/blender-pro-workflow/) — End-to-end production workflow guidance for Blender — the order to assemble scenes (block-out → camera → light → forms →
-- [blender-rendering](skills/blender-rendering/) — Render Blender scenes with the right engine and settings — Cycles for photoreal, EEVEE for speed/stylized, sample counts
-- [blender-skill-harmonizer](skills/blender-skill-harmonizer/) — Harmonize multiple Blender skills into a coherent pipeline with clear activation precedence, handoff artifacts, dependen
-- [blender-uv-texturing](skills/blender-uv-texturing/) — UV unwrap, atlas-map, project textures, use alpha decals, bake maps/lightmaps, and prepare texture-driven Blender assets
-
-### Godot / 游戏开发
-
-- [ai-behavior-trees-utility-ai](skills/ai-behavior-trees-utility-ai/) — > Build a production behavior-tree runtime (Blackboard, action/condition leaves, sequence/selector/parallel composites, 
-- [atlas-uv-fitting](skills/atlas-uv-fitting/) — Detect texture-atlas regions and map each source part to its own UV rectangle or projected UV surface. Use when a textur
-- [bevy-genre-rts](skills/bevy-genre-rts/) — Route a Bevy 0.20 RTS. Use when selection and move orders are components, a control group is one resource, and marching 
-- [closed-surface-uv-coverage](skills/closed-surface-uv-coverage/) — Ensure textures and decals cover all visible surfaces of a closed or extruded Blender asset, especially front/back caps 
-- [emc](skills/emc/) — >- EMC pre-compliance risk analysis for KiCad PCB designs — 18 check categories, 44 rule IDs covering ground planes, dec
-- [fog-of-war-js-ts](skills/fog-of-war-js-ts/) — Fog of war, field of view, line of sight, and tile visibility in JavaScript or TypeScript games — roguelikes, RTS, top-d
-- [game-ai](skills/game-ai/) — > Design NPC and enemy decision-making with finite state machines, behavior trees, steering behaviors, and A* pathfindin
-- [godot-ai-navigation](skills/godot-ai-navigation/) — AI movement decision router for chase, patrol, crowd, and bake choices on top of NavigationAgent/Server. Use when decidi
-- [godot-combat-system](skills/godot-combat-system/) — Expert patterns for combat systems including hitbox/hurtbox architecture, damage calculation (DamageData class), health 
-- [godot-genre-rts](skills/godot-genre-rts/) — Expert blueprint for real-time strategy games including unit selection (drag box, shift-add), command systems (move, att
-- [godot-monte-carlo-balancer](skills/godot-monte-carlo-balancer/) — Use when auditing or recalibrating game balance: build a source-driven Monte Carlo balance lab (Rust + rayon) that extra
-- [godot-navigation-pathfinding](skills/godot-navigation-pathfinding/) — Expert blueprint for AI pathfinding (tower defense, RTS, stealth) using NavigationAgent2D/3D, NavigationServer, avoidanc
-- [godot-performance-optimization](skills/godot-performance-optimization/) — Expert blueprint for performance profiling and optimization (frame drops, memory leaks, draw calls) using Godot Profiler
-
-### 达芬奇 Resolve 视频后期
-
-- [davinci-resolve-audio-cleanup-podcast](skills/davinci-resolve-audio-cleanup-podcast/) — Use when a user has podcast, interview, or talking-head audio that needs cleanup — denoise, de-hum, level dialogue, and 
-- [davinci-resolve-computer-use-training](skills/davinci-resolve-computer-use-training/) — Use when the user wants Codex to learn DaVinci Resolve through Blackmagic Design lesson homework, operate the Resolve UI
-- [davinci-resolve-cut-screen-recording](skills/davinci-resolve-cut-screen-recording/) — Use when a user has a long screen recording, tutorial, conference talk, or demo recording and needs to cut it down to a 
-- [davinci-resolve-devrel-project-template](skills/davinci-resolve-devrel-project-template/) — Use when a user wants a reusable DaVinci Resolve project structure for shipping DevRel videos repeatedly — sets up bins,
-- [davinci-resolve-export-multi-platform](skills/davinci-resolve-export-multi-platform/) — Use when a user needs to export the same DaVinci Resolve edit for multiple platforms — YouTube (16:9), LinkedIn (square 
-- [davinci-resolve-fusion](skills/davinci-resolve-fusion/) — Scripting and automating DaVinci Resolve and building Fusion compositions, macros, and animations. Covers the Resolve sc
-- [davinci-resolve-setup](skills/davinci-resolve-setup/) — Use when a user is installing DaVinci Resolve for the first time, switching machines, configuring a media drive for vide
-- [davinci-resolve-titles-and-lower-thirds](skills/davinci-resolve-titles-and-lower-thirds/) — Use when a user needs branded titles, animated lower-thirds, or a logo intro for their video — uses Resolve's Text+ node
-- [davinci-resolve-troubleshooting](skills/davinci-resolve-troubleshooting/) — Use when DaVinci Resolve is broken in some specific way — red playback indicator, missing media, clips offline, audio ou
-- [social-video-folder-autocutter](skills/social-video-folder-autocutter/) — Plan repeatable hard-drive folder-to-video pipelines for speaker-led multicam content, including 9:16 Reels/Shorts up to
-- [video-generation-assistant](skills/video-generation-assistant/) — 智能视频生成助手 — 当用户请求生成视频时，自动询问生成方式（Seedance 或 MiniMaxH3 MCP），并根据选择执行完整的视频生成流程。支持自然纪录片、创意短片、动画等多种风格。如需配音可搭配 TTS 助手生成语音。
-- [video-link-downloader](skills/video-link-downloader/) — 解析并下载视频链接（微信视频号 weixin.qq.com/sph/、抖音、B站、快手、小红书等）。当用户给出视频链接要求下载/解析视频，或要求把视频保存到本地时调用。基于 videodl(videofetch) 命令行工具，无需登录即可解
-
-### AI 协作工作流
-
-- [dispatching-parallel-agents](skills/dispatching-parallel-agents/) — Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
-- [executing-plans](skills/executing-plans/) — Use when you have a written implementation plan to execute in a separate session with review checkpoints
-- [find-skills](skills/find-skills/) — Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is th
-- [finishing-a-development-branch](skills/finishing-a-development-branch/) — Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
-- [frontend-slides](skills/frontend-slides/) — Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wan
-- [mindmap](skills/mindmap/) — Create hierarchical mind maps using PlantUML @startmindmap syntax. Best for brainstorming, topic decomposition, study no
-- [receiving-code-review](skills/receiving-code-review/) — Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or techni
-- [requesting-code-review](skills/requesting-code-review/) — Use when completing tasks, implementing major features, or before merging to verify work meets requirements
-- [test-driven-development](skills/test-driven-development/) — Use when implementing any feature or bugfix, before writing implementation code
-- [using-git-worktrees](skills/using-git-worktrees/) — Use when starting feature work that needs isolation from current workspace or before executing implementation plans - en
-- [using-superpowers](skills/using-superpowers/) — Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY respo
-- [verification-before-completion](skills/verification-before-completion/) — Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verifi
-- [writing-plans](skills/writing-plans/) — Use when you have a spec or requirements for a multi-step task, before touching code
-- [zcode-plugins-workflows](skills/zcode-plugins-workflows/) — Use when 在 ZCode 中安装/启停/排查插件、插件装了但不生效、需要按任务选插件补能力、或用户点名要用 workflow/工作流 编排多子代理任务时
-
-### 教育教学
-
-- [critical-thinking-task-designer](skills/critical-thinking-task-designer/) — Design a critical thinking task targeting specific skills like evaluating evidence, identifying bias, or analysing argum
-- [disciplinary-writing-scaffold](skills/disciplinary-writing-scaffold/) — Create a writing scaffold teaching the genre conventions specific to an academic discipline. Use when students write lab
-- [exercise-ppt-generator](skills/exercise-ppt-generator/) — 英语教学设计练习题PPT生成器。根据教材章节内容，自动生成包含选择题、判断题、案例分析题、教学设计评析题的可编辑PPT课件。支持16:9画幅，深蓝学术风格，每题独立成页，文字可编辑，字号大易于阅读。"
-- [gaokao-chinese-essay](skills/gaokao-chinese-essay/) — Use when an AI agent writes or revises Gaokao Chinese 议论文 (argumentative essay, 60分) — especially Liaoning 新课标卷 prompts 
-- [gaokao-english-continuation](skills/gaokao-english-continuation/) — Use when an AI agent writes or revises Gaokao English 读后续写 (continuation writing) or 应用文 (practical writing) answers — s
-- [gaokao-shige-jiexi](skills/gaokao-shige-jiexi/) — 高考古诗词单篇精读的固定解析流程（四段式）：①译文（+意象/文学常识/典故/难懂实词积累）②手法技巧·修辞·炼字（原诗确有才写）③主旨（知人论世+关键词句+原题注释）④题目作答详解。当用户要求"精读/解析这首诗/逐句翻译/讲透这首诗/这份诗
+- [_rts-kit](skills/_rts-kit/) — 
+- [a6700-photo-post-pipeline](skills/a6700-photo-post-pipeline/) — WU 机上 agent 自实施的索尼 a6700 照片 RAW 后期管线（rawpy 低占用直出/曝光包围HDR融合）与 QSV 视频转码参数，及对应的前期拍摄格式建议（RAW&JPEG/包围/HLG
+- [a6700-slog3-toolkit](skills/a6700-slog3-toolkit/) — 索尼 a6700 S-Log3 视频在 Windows 的查看与转换：三条监看路线（PotPlayer/Catalyst Browse/Resolve）+ 本机 s709 批量转换工具箱。Invoke
+- [agent-browsing-stack](skills/agent-browsing-stack/) — 本机 Agent 网页浏览栈（A/B 档）的部署状态、任务分流路由与 browser-use 0.13 Windows 坑清单。触发条件：agent 要"操作网页/抓登录态/浏览器自动化/装浏览类 M
+- [agent-knowledge-hub](skills/agent-knowledge-hub/) — 本机 Agent 一体化知识库入口——查询 101 条项目记忆、135 个技能、端口服务表、硬件底牌、资产健康报告。任何涉及本机环境、已投产管线、历史交付物、工具路径的问题先加载本 skill。
+- [agent-reach](skills/agent-reach/) — MUST USE when user wants to 调研/research/搜索/search/查/找/look up anything on the internet — e.g. 全网调研 X
+- [ai-behavior-trees-utility-ai](skills/ai-behavior-trees-utility-ai/) — Build a production behavior-tree runtime (Blackboard, action/condition leaves, sequence/selector/par
+- [ai-hallucination-fact-check-protocol](skills/ai-hallucination-fact-check-protocol/) — Design a fact-checking protocol for AI-generated text, extending SIFT with AI-specific adaptations f
+- [analyzing-app-principles](skills/analyzing-app-principles/) — 当需要弄清某个 App / 桌面软件的技术原理、使用方法、来源与可信度时使用——例如用户丢来一个 APK 或安装包问「这是什么、怎么用、安全吗、是谁做的、原理是什么」，或要求"全网查阅资料分析原理与用
+- [android-dev-env](skills/android-dev-env/) — 本机 Android 开发环境（I:\AI\android）部署与运维配方：Studio 直链新方案/工具链 java 直调/WHPX 加速/AVD 管理
+- [android-lut-player-dev](skills/android-lut-player-dev/) — 
+- [anim-video-router](skills/anim-video-router/) — 动画/动效视频需求分级路由器（T0-T4）。凡用户提出「做个动画、动效、宣传片、发布视频、演示动画、动画课件、片头、把内容做成视频」类需求，先读本 skill 选层，再进入对应 skill 执行。含选
+- [apihub](skills/apihub/) — 玩客云文件库 API Key 网关 apihub 的定案与运维——公网设备「网址+API Key」读写 /mnt/usb；后台仅内网/Tailnet 管 key（生效时间/范围/读写/限流/撤销）；三
+- [argument-structure-scaffold-generator](skills/argument-structure-scaffold-generator/) — Generate argument structure scaffolds using Toulmin, PEEL, or CER frameworks for a specific claim or
+- [atlas-uv-fitting](skills/atlas-uv-fitting/) — Detect texture-atlas regions and map each source part to its own UV rectangle or projected UV surfac
+- [av-capability-map](skills/av-capability-map/) — Use when 任务涉及剪辑/生成/配音/配乐/看视频/音频精修/教学短视频/数字人，需要为音视频子任务选对工具与管线时；也用于判断活该在 WU 机、MSI 机还是云 API 上跑
+- [bailian-cli](skills/bailian-cli/) — - 阿里云百炼 / Aliyun Bailian / DashScope 资源管理与 `bl` CLI hub： 应用调用与管理（bl flow-agent：调用/创建/更新/发布/删除/复制/版本、
+- [bailian-decision-model](skills/bailian-decision-model/) — 阿里云百炼决策模型（decision-model-preview，System One API）调用与工作流接入。**主动触发**：任务含 ≥5 个候选对象的筛选/分类/评分/排序/分流/审核/标注（
+- [bailian-finetune](skills/bailian-finetune/) — - 阿里云百炼模型精调训练入口：用户要精调、微调、训练自己的模型（fine-tune，支持 SFT / SFT-LoRA / DPO / DPO-LoRA / CPT， 覆盖文本、语音、图像、决策模型
+- [bailian-gen](skills/bailian-gen/) — - 阿里云百炼图片/视频/语音生成与理解入口：用户要生图、画图、生成照片、生成图片、AI 绘画、海报、头像、插画、 文生图（text-to-image）、图生图、改图、修图、多图合成、生成视频、文生视
+- [bailian-harness-mcp](skills/bailian-harness-mcp/) — 把阿里云百炼 Token Plan 个人版的 Harness 权益（联网搜索增强版/垂类搜索/网页解析/图像生成/视频生成/代码解释器等 AgentStudio 工具）以官方 MCP 服务形式接入本地
+- [bailian-knowledge](skills/bailian-knowledge/) — - 个人资料接入与知识库使用。当任务需要参考用户自己的历史文档、客户资料、旧方案、会议记录或学习材料时使用， 如“参考以前的资料准备会议”“照旧方案写一版”“之前为什么这样决定”；不要求用户说“知识库
+- [bailian-managed-agent](skills/bailian-managed-agent/) — - 阿里云百炼托管 Agent 声明式基础设施与 API 命令入口：用户要创建agent、初始化 agents.yaml、校验或预览配置变更、 创建/更新/销毁托管 Agent 或 Deploymen
+- [bailian-memory](skills/bailian-memory/) — - 个人长期记忆与首次启用引导。当个人背景、偏好或历史会影响答案时使用，包括饮食/出行推荐、 个人计划、按用户习惯写邮件、延续之前的任务；不要求用户说“记得”或点名百炼。 用户提供长期事实、纠正偏好（
+- [bailian-model-recommend](skills/bailian-model-recommend/) — - 阿里云百炼模型选型与推荐。当用户需要"选择、推荐、对比"模型，或描述一个 AI 场景/功能需求（隐含需要帮其决策用哪个模型）时激活。核心意图是帮用户做决策， 不是单纯查资料。触发词：推荐模型、选哪
+- [bailian-protocol](skills/bailian-protocol/) — - 阿里云百炼 `bl` 家族共享执行协议（consent 确认、版本预检、鉴权/安装、错误上报、本地文件与输出约定）。 不是面向用户意图的业务入口；当任一 bailian-* 业务 skill（ba
+- [bailian-sandbox](skills/bailian-sandbox/) — - 阿里云百炼 Sandbox 沙箱实例与模版生命周期管理入口：用户要创建、查询、连接、暂停、恢复或释放百炼沙箱， 或查看内置基础镜像、上传模版挂载文件、创建、更新、查询、删除沙箱模版、查看模版构建状
+- [bailian-train-deploy](skills/bailian-train-deploy/) — >-
+- [bailian-web-search](skills/bailian-web-search/) — - 阿里云百炼联网搜索（web search）入口：为联网搜索 / 网页搜索 / 查最新资讯做路径分发。 `bl search web` 默认走 model 模式（Chat Completions e
+- [bat-script-guide](skills/bat-script-guide/) — "Windows batch (.bat/.cmd) development rules and pitfall guide. Invoke BEFORE writing/generating/mod
+- [bb-browser](skills/bb-browser/) — 强大的信息获取与浏览器自动化工具。通过浏览器 + 用户登录态，获取公域和私域信息。可访问任意网页、内部系统、登录后页面，执行表单填写、信息提取、页面操作。支持 site 系统（36 平台 103 命令
+- [best-tiktok-video-editor](skills/best-tiktok-video-editor/) — 
+- [bevy-genre-rts](skills/bevy-genre-rts/) — "Route a Bevy 0.20 RTS. Use when selection and move orders are components, a control group is one re
+- [bili-link](skills/bili-link/) — B站资源获取全链路（搜索/简介/图文/评论免登录 + yt-dlp下载 + whisper理解 + 夸克网盘），2026-10-02 端到端实测，脚本 I:\AI\files\bili_link\
+- [blender-agent-automation](skills/blender-agent-automation/) — Agent 操控 Blender 的落地管线（Blender 5.2.2 LTS headless + Cycles OptiX）。涉及 3D 建模/渲染/教学 3D 素材生成、blender --b
+- [blender-animation](skills/blender-animation/) — Animate objects, cameras, lights, and properties in Blender — keyframes, F-curves, easing (Bezier, L
+- [blender-cameras](skills/blender-cameras/) — Set up Blender cameras with cinematic intent — focal length, depth of field (f-stop / focus object),
+- [blender-export](skills/blender-export/) — Export Blender scenes to glTF/GLB (web/AR), FBX (game engines), OBJ (universal), USD (VFX pipelines)
+- [blender-lighting](skills/blender-lighting/) — Light Blender scenes professionally — three-point setups, HDRI environments, studio/cinematic/dramat
+- [blender-materials](skills/blender-materials/) — Create and assign PBR materials in Blender via Principled BSDF — metals, glass, plastic, fabric, ski
+- [blender-modeling](skills/blender-modeling/) — Create and edit 3D meshes in Blender — primitives, hard-surface modeling, mesh operators, modifier s
+- [blender-pro-workflow](skills/blender-pro-workflow/) — End-to-end production workflow guidance for Blender — the order to assemble scenes (block-out → came
+- [blender-rendering](skills/blender-rendering/) — Render Blender scenes with the right engine and settings — Cycles for photoreal, EEVEE for speed/sty
+- [blender-skill-harmonizer](skills/blender-skill-harmonizer/) — Harmonize multiple Blender skills into a coherent pipeline with clear activation precedence, handoff
+- [blender-uv-texturing](skills/blender-uv-texturing/) — UV unwrap, atlas-map, project textures, use alpha decals, bake maps/lightmaps, and prepare texture-d
+- [bom-sourcing-cn](skills/bom-sourcing-cn/) — 电子元器件/BOM/二手拆机件的大陆采购调研管线（淘宝/闲鱼/立创商城/1688/嘉立创/三维猴），含价格时效纪律、下单顺序方法与型号勘误坑表；为 DIY 硬件项目列采购清单前先调本 skill
+- [bookln-listen2docx](skills/bookln-listen2docx/) — 书链(bookln.cn)教材配套听力资源批量下载+本地STT转写+按顺序输出docx全套流程。覆盖微信H5免登录绕过、React fiber提取资源ID、mediaresourceservice直链
+- [brainstorming](skills/brainstorming/) — "You MUST use this before any creative work - creating features, building components, adding functio
+- [browser-automation-troubleshooter](skills/browser-automation-troubleshooter/) — "Diagnoses and fixes browser automation connection issues (Chrome/Edge extension failures, CDP setup
+- [cad-pcb-agent-pipeline](skills/cad-pcb-agent-pipeline/) — 本机 agent 端到端出三维模型与 PCB 的管线与坑表（FreeCAD 1.1.4 便携 + KiCad 9.0.9 + OpenSCAD + easyeda2kicad 立创件库，全部免管理员部
+- [capswriter-voice-input](skills/capswriter-voice-input/) — CapsWriter-Offline 本地语音输入部署运维手册：按住说话松开上屏、Qwen3-ASR q5_k + Vulkan/DML GPU 加速、模型下载放置路径、文件转录冒烟法、开机自启、排障
+- [chrome-cdp](skills/chrome-cdp/) — "Controls Chrome via CDP to list/open tabs and run JS for web research. Invoke when user asks to use
+- [closed-surface-uv-coverage](skills/closed-surface-uv-coverage/) — Ensure textures and decals cover all visible surfaces of a closed or extruded Blender asset, especia
+- [code-animation-prompts](skills/code-animation-prompts/) — 使用 341 种风格提示词和参考静帧制作代码动画、HTML 动效或视频。适用于按风格编号选型、组合视觉风格、把内容转成可编辑动画并渲染成片。
+- [coding-plan-mcp](skills/coding-plan-mcp/) — GLM Coding Plan 四大 MCP（网页读取/联网搜索/开源仓库/视觉理解）的验证状态、本地 vs MCP 场景路由、配置方法与踩坑。涉及网页抓取、联网搜索、GitHub 仓库分析、图片/视
+- [comfyui-mcp-server](skills/comfyui-mcp-server/) — Enables AI agents to discover, inspect, and execute ComfyUI workflows through a structured MCP inter
+- [critical-thinking-task-designer](skills/critical-thinking-task-designer/) — Design a critical thinking task targeting specific skills like evaluating evidence, identifying bias
+- [davinci-resolve-audio-cleanup-podcast](skills/davinci-resolve-audio-cleanup-podcast/) — Use when a user has podcast, interview, or talking-head audio that needs cleanup — denoise, de-hum, 
+- [davinci-resolve-automation](skills/davinci-resolve-automation/) — "Automates DaVinci Resolve (connect, import media, timeline rough cut, multi-track PiP, CDL color gr
+- [davinci-resolve-color-grade-webcam](skills/davinci-resolve-color-grade-webcam/) — Use when a user wants webcam, interview, or talking-head footage to look broadcast-quality — correct
+- [davinci-resolve-computer-use-training](skills/davinci-resolve-computer-use-training/) — Use when the user wants Codex to learn DaVinci Resolve through Blackmagic Design lesson homework, op
+- [davinci-resolve-cut-screen-recording](skills/davinci-resolve-cut-screen-recording/) — Use when a user has a long screen recording, tutorial, conference talk, or demo recording and needs 
+- [davinci-resolve-devrel-project-template](skills/davinci-resolve-devrel-project-template/) — Use when a user wants a reusable DaVinci Resolve project structure for shipping DevRel videos repeat
+- [davinci-resolve-export-multi-platform](skills/davinci-resolve-export-multi-platform/) — Use when a user needs to export the same DaVinci Resolve edit for multiple platforms — YouTube (16:9
+- [davinci-resolve-fusion](skills/davinci-resolve-fusion/) — Scripting and automating DaVinci Resolve and building Fusion compositions, macros, and animations. C
+- [davinci-resolve-setup](skills/davinci-resolve-setup/) — Use when a user is installing DaVinci Resolve for the first time, switching machines, configuring a 
+- [davinci-resolve-social-editor](skills/davinci-resolve-social-editor/) — Plan, analyze, and build professional DaVinci Resolve social edits from multicam video/audio folders
+- [davinci-resolve-titles-and-lower-thirds](skills/davinci-resolve-titles-and-lower-thirds/) — Use when a user needs branded titles, animated lower-thirds, or a logo intro for their video — uses 
+- [davinci-resolve-troubleshooting](skills/davinci-resolve-troubleshooting/) — Use when DaVinci Resolve is broken in some specific way — red playback indicator, missing media, cli
+- [decision-search-routing](skills/decision-search-routing/) — 决策模型与搜索工具主动调用总闸+验收指标。当任务出现以下任一情形必须加载本 skill 并按表执行：①≥5 个候选对象的筛选/分类/评分/排序/分流/审核/标注；②会话开工需要定路线；③需要联网搜索/
+- [deepseek-harness-cli](skills/deepseek-harness-cli/) — DeepSeek Harness (dsh) CLI 在 WU 机的安装、凭据分层、headless 无头调用、web 手机远控、与 ZCode 双向任务分配。装 dsh/换模型/手机派任务/双机接力
+- [degenerate-loop-guard](skills/degenerate-loop-guard/) — 防"退化循环"事故——LLM 陷入重复宣告不执行的死循环时的识别、止损与恢复流程。触发条件：输出出现重复短语/空转Planning、连续宣告"立即行动"却无工具调用、补丁连续失败后开始原地打转。
+- [disciplinary-writing-scaffold](skills/disciplinary-writing-scaffold/) — Create a writing scaffold teaching the genre conventions specific to an academic discipline. Use whe
+- [dispatching-parallel-agents](skills/dispatching-parallel-agents/) — Use when facing 2+ independent tasks that can be worked on without shared state or sequential depend
+- [docker-selective-start](skills/docker-selective-start/) — 
+- [dsh-desktop-management](skills/dsh-desktop-management/) — DeepSeek Harness (dsh/dsharness) Desktop 桌面端在本机的安装、插件 CLI 通道、配置文件与调试配方。安装/升级/装插件/排查插件冲突时使用。
+- [edu-resource-research](skills/edu-resource-research/) — 中文教育场景的教育资源搜集与调研流程。当用户要求"搜集/调研/整理某知识点的教学资料、教案、课件、真题"，或"总结某题型的写法/解法/答题模板/命题规律"，或为备课、出题、编写教材章节做前置调研时使用
+- [emc](skills/emc/) — - EMC pre-compliance risk analysis for KiCad PCB designs — 18 check categories, 44 rule IDs covering
+- [env-manager](skills/env-manager/) — "Scans and reuses the shared AI environment at I:\AI\Environment (conda envs, tools, caches) before 
+- [executing-plans](skills/executing-plans/) — Use when you have a written implementation plan to execute in a separate session with review checkpo
+- [exercise-ppt-generator](skills/exercise-ppt-generator/) — "英语教学设计练习题PPT生成器。根据教材章节内容，自动生成包含选择题、判断题、案例分析题、教学设计评析题的可编辑PPT课件。支持16:9画幅，深蓝学术风格，每题独立成页，文字可编辑，字号大易于阅读。
+- [exp-plan-dev-pipeline](skills/exp-plan-dev-pipeline/) — 凡是用 zcode 体验套餐 5.3-Flash（account:bigmodel-start-plan）跑开发/审查/测试子代理任务时加载本 skill：渠道核实矩阵、并发实时探测、断点续作编排、常
+- [ffmpeg-skill](skills/ffmpeg-skill/) — 'Edit video and audio with local FFmpeg: cut, join, reframe, speed, captions, overlays, silence remo
+- [find-skills](skills/find-skills/) — Helps users discover and install agent skills when they ask questions like "how do I do X", "find a 
+- [finishing-a-development-branch](skills/finishing-a-development-branch/) — Use when implementation is complete, all tests pass, and you need to decide how to integrate the wor
+- [flask-api-development](skills/flask-api-development/) — Develop lightweight Flask APIs with routing, blueprints, database integration, authentication, and r
+- [flask-python](skills/flask-python/) — Guidelines for Flask Python development with best practices for blueprints, RESTful APIs, and applic
+- [fog-of-war-js-ts](skills/fog-of-war-js-ts/) — Fog of war, field of view, line of sight, and tile visibility in JavaScript or TypeScript games — ro
+- [foldread-pdf-reader](skills/foldread-pdf-reader/) — FoldRead 双栏PDF拆屏阅读器的启动、测试、二次开发配方——双栏自动检栏拆单栏长卷+16:9左右双视口拼屏；含WSL localhost转发失效、headless截图、检栏算法参数等坑表
+- [freecad-scripts](skills/freecad-scripts/) — 'Expert skill for writing FreeCAD Python scripts, macros, and automation. Use when asked to create F
+- [frontend-design](skills/frontend-design/) — Guidance for distinctive, intentional visual design when building new UI or reshaping an existing on
+- [frontend-slides](skills/frontend-slides/) — Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. U
+- [game-ai](skills/game-ai/) — Design NPC and enemy decision-making with finite state machines, behavior trees, steering behaviors,
+- [gaokao-chinese-essay](skills/gaokao-chinese-essay/) — Use when an AI agent writes or revises Gaokao Chinese 议论文 (argumentative essay, 60分) — especially Li
+- [gaokao-english-continuation](skills/gaokao-english-continuation/) — Use when an AI agent writes or revises Gaokao English 读后续写 (continuation writing) or 应用文 (practical 
+- [gaokao-knowledge-index](skills/gaokao-knowledge-index/) — 高中六科知识点索引库（C:\Users\WU\gaokao-resources\06_知识库）的查询、维护与补缺流程。当任务涉及六科按知识点找资源、查某考点有没有题/讲义、统计缺口、组卷补源、重建索引
+- [gaokao-liaoning-score-lookup](skills/gaokao-liaoning-score-lookup/) — 用辽宁省招考办官方《投档最低分》数据，为辽宁考生的志愿表批量补填历年（2024/2025/2026…）"院校+专业"录取分。适用于"帮我填一下某年录取最低分""查辽宁某专业历年投档线"这类任务；含官方
+- [gaokao-shige-dati](skills/gaokao-shige-dati/) — 高考古代诗歌鉴赏答题技法的调研-验证-迭代流水线：全网调研技法资源 → 建立题型模板框架 → 用新课标卷真题逐题对照官方评分点验证 → 修订模板 → （学科网/组卷网打通后）批量案例评测迭代。当用户要
+- [gaokao-shige-jiexi](skills/gaokao-shige-jiexi/) — 高考古诗词单篇精读的固定解析流程（四段式）：①译文（+意象/文学常识/典故/难懂实词积累）②手法技巧·修辞·炼字（原诗确有才写）③主旨（知人论世+关键词句+原题注释）④题目作答详解。当用户要求"精读/
+- [github-downloader](skills/github-downloader/) — 高效地从 GitHub 下载仓库、资源、skills、代码包的工具。适用于任何需要克隆/下载 GitHub 仓库的场景， 尤其在网络环境访问 github.com 缓慢或超时（如中国大陆网络）时，自动
+- [glm53-trial-quota-routing](skills/glm53-trial-quota-routing/) — "GLM-5.3体验套餐路由铁律与三机制实测结论。任何夜间/定时/闲时/后台任务派发前必须调用：厘清会话定时任务(CronCreate)、后台编排代理(Agent run_in_background)
+- [glm54-game-design-subagent](skills/glm54-game-design-subagent/) — GLM-5.4 的游戏策划/设计专用模式（通用信息查找、逻辑推理、调研、设计见 glm54-heavy-reasoning-subagent）。用于游戏方案规划、系统/数值/经济设计、GDD 评审与挑
+- [glm54-heavy-reasoning-subagent](skills/glm54-heavy-reasoning-subagent/) — 把智谱清言 GLM-5.4 当作 opus5.5 级通用重推理子代理：信息查找（联网带引用）、高难度逻辑推理、多源调研综述、方案/系统设计、游戏策划、评审挑错。文本专用、无工具调用；所有调用默认拟人措
+- [godot-ai-navigation](skills/godot-ai-navigation/) — "AI movement decision router for chase, patrol, crowd, and bake choices on top of NavigationAgent/Se
+- [godot-combat-system](skills/godot-combat-system/) — "Expert patterns for combat systems including hitbox/hurtbox architecture, damage calculation (Damag
+- [godot-economy-system](skills/godot-economy-system/) — "Expert patterns for game economies including currency management (multi-currency, wallet system), s
+- [godot-genre-rts](skills/godot-genre-rts/) — "Expert blueprint for real-time strategy games including unit selection (drag box, shift-add), comma
+- [godot-monte-carlo-balancer](skills/godot-monte-carlo-balancer/) — "Use when auditing or recalibrating game balance: build a source-driven Monte Carlo balance lab (Rus
+- [godot-navigation-pathfinding](skills/godot-navigation-pathfinding/) — "Expert blueprint for AI pathfinding (tower defense, RTS, stealth) using NavigationAgent2D/3D, Navig
+- [godot-performance-optimization](skills/godot-performance-optimization/) — "Expert blueprint for performance profiling and optimization (frame drops, memory leaks, draw calls)
+- [gpt-sovits](skills/gpt-sovits/) — "GPT-SoVITS v4 语音合成：零样本/少样本TTS，支持中英文混合。Invoke when user needs text-to-speech, voice cloning, multi-r
+- [handbrake-cli](skills/handbrake-cli/) — 
 - [homework-grading-pipeline](skills/homework-grading-pipeline/) — 按评分标准对学生作业（doc/docx）批量评分并为每人生成含评分表+评语的 Word 文档、打包 zip 的完整管线；含 Word COM 批量转换 .doc 的必踩坑与解法
-- [humanizer-zh](skills/humanizer-zh/) — | 去除文本中的 AI 生成痕迹。适用于编辑或审阅文本，使其听起来更自然、更像人类书写。 基于维基百科的"AI 写作特征"综合指南。检测并修复以下模式：夸大的象征意义、 宣传性语言、以 -ing 结尾的肤浅分析、模糊的归因、破折号过度使用、
-- [media-literacy-deconstruction-protocol](skills/media-literacy-deconstruction-protocol/) — Design a media deconstruction protocol analysing persuasion, bias, or representation in media texts. Use when teaching s
-- [reading-comprehension-strategy-selector](skills/reading-comprehension-strategy-selector/) — Select and sequence reading comprehension strategies matched to a specific text's challenges and demands. Use when stude
-- [text-complexity-analyser](skills/text-complexity-analyser/) — Analyse text complexity across quantitative, qualitative, and reader-task dimensions with scaffolding recommendations. U
-- [vocab-recite-pack](skills/vocab-recite-pack/) — 教材词汇/背诵/默写资料包生产管线（docx+pdf 成品）——教材 PDF 取件、OXR+pymupdf 双通道抽取、裁图定点校订出「教材校订对照表」、有道/维克多词典音标、IPA 字体选型与验收三件套、python-docx A4 双栏
-- [yuwen-essay-grading](skills/yuwen-essay-grading/) — Use when an AI agent must SCORE, GRADE, 批改 or 打分 Gaokao 语文议论文/材料作文 (60分), compare essays against 一类文 standards, produce 
-
-### Web / 工具集成
-
-- [_ext_ff](skills/_ext_ff/) — 
-- [ai-hallucination-fact-check-protocol](skills/ai-hallucination-fact-check-protocol/) — Design a fact-checking protocol for AI-generated text, extending SIFT with AI-specific adaptations for hallucination det
-- [browser-automation-troubleshooter](skills/browser-automation-troubleshooter/) — Diagnoses and fixes browser automation connection issues (Chrome/Edge extension failures, CDP setup, Playwright/Puppetee
-- [chrome-cdp](skills/chrome-cdp/) — Controls Chrome via CDP to list/open tabs and run JS for web research. Invoke when user asks to use the browser/Chrome, 
-- [comfyui-mcp-server](skills/comfyui-mcp-server/) — Enables AI agents to discover, inspect, and execute ComfyUI workflows through a structured MCP interface. Covers the ful
-- [flask-python](skills/flask-python/) — Guidelines for Flask Python development with best practices for blueprints, RESTful APIs, and application factories.
-- [freecad-scripts](skills/freecad-scripts/) — Expert skill for writing FreeCAD Python scripts, macros, and automation. Use when asked to create FreeCAD models, parame
-- [github-downloader](skills/github-downloader/) — | 高效地从 GitHub 下载仓库、资源、skills、代码包的工具。适用于任何需要克隆/下载 GitHub 仓库的场景， 尤其在网络环境访问 github.com 缓慢或超时（如中国大陆网络）时，自动选择最优加速方案： 直接 clone
-- [jlcpcb](skills/jlcpcb/) — JLCPCB PCB fabrication and assembly — BOM/CPL generation, basic vs extended parts, assembly constraints, design rules, o
-- [markitdown-skill](skills/markitdown-skill/) — Convert documents to Markdown using Microsoft's MarkItDown CLI (`markitdown`). Supports PDF, Word, PowerPoint, Excel, im
-- [minimax-xlsx](skills/minimax-xlsx/) — Open, create, read, analyze, edit, or validate Excel/spreadsheet files (.xlsx, .xlsm, .csv, .tsv). Use when the user ask
-- [ppt-content-preserving-redesign](skills/ppt-content-preserving-redesign/) — 在不改变PPT内容的前提下重新设计课件，包括视觉改版、加动效、调字号、16:9适配和QA检查。当用户要求保持内容不变重新设计PPT、改版课件、美化幻灯片时调用。"
-- [tavily-entity](skills/tavily-entity/) — | Fill in a company, person, or organization for a CRM from the web, using Tavily, including a CSV of rows the user alre
-- [tavily-list](skills/tavily-list/) — | Build a deduplicated table of matches for a set, using Tavily. The table is what search returned, not every match that
-- [tavily-monitor](skills/tavily-monitor/) — | Build a Tavily search or extraction that runs on a cadence, with a saved baseline. Search monitors set max_age_hours t
-- [tavily-research](skills/tavily-research/) — | Research a topic in depth with Tavily. Use this skill when a question needs many sources gathered and weighed together
+- [humanizer-zh](skills/humanizer-zh/) — 去除文本中的 AI 生成痕迹。适用于编辑或审阅文本，使其听起来更自然、更像人类书写。 基于维基百科的"AI 写作特征"综合指南。检测并修复以下模式：夸大的象征意义、 宣传性语言、以 -ing 结尾的肤
+- [jlcpcb](skills/jlcpcb/) — JLCPCB PCB fabrication and assembly — BOM/CPL generation, basic vs extended parts, assembly constrai
+- [k40-acc-charging](skills/k40-acc-charging/) — K40游戏版(ares/MTK天玑1200) ACC充电保护运维——状态巡检、失效排查、修复与验证的机器级手册
+- [kicad](skills/kicad/) — - Analyze KiCad projects and PDF schematics: schematics, PCB layouts, Gerbers, footprints, symbols, 
+- [knowledge-explainer](skills/knowledge-explainer/) — 知识解释与概念专题任务的工作流。当用户要求解释术语/专业名词（"提取关键术语""这些名词什么意思""解读最近任务里的概念"）、要求对选中名词深入讲解、或要求制作某个技术概念的专题讲义/科普长文（"做个
+- [lan-video-streaming](skills/lan-video-streaming/) — 安卓→PC 局网实时视频回传管线（Agent 友好、零公网）：scrcpy 零安装主力 + MediaMTX 收流中枢，含选型决策树/实测命令/坑表；适用于"平板/手机往电脑推实时画面"类任务
+- [local-deploy-troubleshooting](skills/local-deploy-troubleshooting/) — 本机（Windows 10 + RTX 3060 12GB + 16GB 内存 + Python 3.11/3.12 + 沙箱代理环境）部署/安装 本地 AI 模型与各类软件时的共性故障速查与预检清单
+- [markitdown-skill](skills/markitdown-skill/) — "Convert documents to Markdown using Microsoft's MarkItDown CLI (`markitdown`). Supports PDF, Word, 
+- [media-literacy-deconstruction-protocol](skills/media-literacy-deconstruction-protocol/) — Design a media deconstruction protocol analysing persuasion, bias, or representation in media texts.
+- [mindmap](skills/mindmap/) — Create hierarchical mind maps using PlantUML @startmindmap syntax. Best for brainstorming, topic dec
+- [minimax-docx](skills/minimax-docx/) — Professional DOCX document creation, editing, and formatting using OpenXML SDK (.NET). Three pipelin
+- [minimax-h3-cloud-api](skills/minimax-h3-cloud-api/) — MiniMax H3 云端 API 数字人视频生成（metaso 中转，音频驱动口播，多段连贯拼接）。当需要用云端 API 生成数字人/口播/参考图驱动视频、或用户给出 mk- 开头 key / 提及
+- [minimax-m31flash-cn](skills/minimax-m31flash-cn/) — MiniMax M3.1-Flash 中国大陆接入与计费全链路（4 条端点、按量 1/4/0.1 元、优先档 1.5x、M Plan 三档订阅、effort 五档省钱法、订阅 Key 与按量 Key 
+- [minimax-pdf](skills/minimax-pdf/) — Use this skill when visual quality and design identity matter for a PDF. CREATE (generate from scrat
+- [minimax-xlsx](skills/minimax-xlsx/) — "Open, create, read, analyze, edit, or validate Excel/spreadsheet files (.xlsx, .xlsm, .csv, .tsv). 
+- [model-upgrade-pipeline](skills/model-upgrade-pipeline/) — 本地 AI 模型"调研最新版→升级决策→部署→验收→退役→固化"全流程管线。当用户要求调研某模型/引擎的最新信息、判断已装模型是否值得升级、新增部署开源模型、退役清理旧模型权重、或对比"本机版本 vs
+- [music-agent-workstation](skills/music-agent-workstation/) — I盘音乐AI工作站（REAPER/LMMS/SonicPi/SurgeXT/pyvenv）路径与启动方式、agent化集成配方（MCP/OSC/reapy/无头渲染）、音乐创作与理解大模型选型速查。凡
+- [nfc-card-reading](skills/nfc-card-reading/) — 用 Proxmark3(Iceman)/ChameleonUltra 无头读取、破解、克隆小区门禁卡与电梯卡。触发词：NFC、门禁卡、电梯卡、IC卡、ID卡、复制卡、Mifare、读卡器。覆盖硬件清单
+- [night-cpu-quiet-mode](skills/night-cpu-quiet-mode/) — 夜间（23:30-06:40）CPU 限频模式：PROCTHROTTLEMAX 固定 70% 封顶（2026-11-19 由 40% 自适应降档改为 70% 固定，性能优先不影响夜间开发；LHM/Pa
+- [night-quota-dev-flow](skills/night-quota-dev-flow/) — 夜航额度开发预约流程——利用 GLM-5.3 体验套餐夜间免费额度（23:00 起），由 dev-flash/playtest-flash 子代理自主完成"进度速览→简单遗留→长程规划→分轮试点开发→
+- [notebooklm-skill](skills/notebooklm-skill/) — Use this skill to query your Google NotebookLM notebooks directly from Claude Code for source-ground
+- [office-hours](skills/office-hours/) — YC Office Hours — two modes. (gstack) allowed-tools: - Bash - Read - Grep - Glob - Write - Edit - As
+- [offpeak-relay](skills/offpeak-relay/) — ZCode 闲时任务（OffPeakCreate）不掉队接力协议——通用版=「编排会话+断点账本+分段票+交棒」跨票推进；开发轮版（§七 R34 单票十段实证）=「一票连做 SEG-0~9：复跑定性→
+- [onetake](skills/onetake/) — "Make short product / skill motion videos (10–30 s, narrated feature demos up to ~60 s) the way high
+- [opus-model-routing](skills/opus-model-routing/) — 模型调用路由硬性规则(2026-11-15 用户定版):一切模型优先 8sToken,禁止使用喵牛(miaoniuai)一切模型。含 8sToken 调用 helper、坑表与蒸馏小 turn 纪律。
+- [oss-project-research](skills/oss-project-research/) — 开源项目全景调研的可复用管线（GitHub API 全景扫描 → zread/README 深挖 → F-Droid 查漏 → 结构化报告），适用于"调研某个领域的开源项目/工具"类任务
+- [oxr-document-parsing](skills/oxr-document-parsing/) — OXR 1.3B 文档解析模型本地部署与调用（vLLM 三服务架构，WSL2+RTX 3060 12GB 实测投产）。触发条件：文档/PDF 转解析 Markdown、试卷讲义电子化、RAG 语料制备
+- [ppt-content-preserving-redesign](skills/ppt-content-preserving-redesign/) — "在不改变PPT内容的前提下重新设计课件，包括视觉改版、加动效、调字号、16:9适配和QA检查。当用户要求保持内容不变重新设计PPT、改版课件、美化幻灯片时调用。"
+- [pptx](skills/pptx/) — "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. T
+- [qq-napcat-pipeline](skills/qq-napcat-pipeline/) — QQ聊天记录自动获取与定时分析全配方（NapCat-QCE v5.5.64 实测）：免扫码自启、token轮换、fetch/export/scheduled-exports 三路取数、毫秒时间坑、群名
+- [quality-refinement-autoloop](skills/quality-refinement-autoloop/) — Run a self-refinement loop when a Blender result is subpar, user expectations are not met, validatio
+- [quarkclouddrive](skills/quarkclouddrive/) — 夸克网盘官方(Quark Drive)Skill，用于文件上传/下载（支持断点续传）、文件分享与转存、转存分享更新查询、网盘文件搜索、批量重命名与整批撤销、文件归类移动与撤回、相册整理、AI助手（文件
+- [qwen-omni-tts-loop](skills/qwen-omni-tts-loop/) — Use when building or debugging a local TTS voiceover pipeline that needs cloud quality review, self-
+- [qwen4api-gateway](skills/qwen4api-gateway/) — WU 机本地 Qwen4 统一 API 网关（:18805，FastAPI）：API Key 协议、三桶 token 账本+云端计费当量、自动上下文压缩、多模态、/system/status（含 MS
+- [reading-comprehension-strategy-selector](skills/reading-comprehension-strategy-selector/) — Select and sequence reading comprehension strategies matched to a specific text's challenges and dem
+- [receiving-code-review](skills/receiving-code-review/) — Use when receiving code review feedback, before implementing suggestions, especially if feedback see
+- [requesting-code-review](skills/requesting-code-review/) — Use when completing tasks, implementing major features, or before merging to verify work meets requi
+- [resource-watchdog](skills/resource-watchdog/) — 任务后触发的 Windows 资源看门狗——大内存任务（模型推理/Immich/ComfyUI/TTS/转写）跑完自动静默清理残留进程，含三种接入方式、静默保证与全部实测坑
+- [rts-dev-kit](skills/rts-dev-kit/) — RTS 游戏开发 12 件套路由入口——11 个上游 skill（Godot/Bevy RTS、寻路、AI、迷雾、经济、战斗、平衡、性能）+ 完整性校验；新建/重构 RTS、框选命令队列、群体移动、战
+- [rustwar-debug-playbook](skills/rustwar-debug-playbook/) — 
+- [safe-cleanup](skills/safe-cleanup/) — "Safely delete/clean files, folders, and caches on Windows PowerShell. Pre-measures sizes, uses corr
+- [sandbox-permission-fix](skills/sandbox-permission-fix/) — "解决 TRAE 沙箱拦截导致的文件/进程/提权权限问题。当出现 'TRAE Sandbox Error: hit restricted'、'Not allow operate files'、沙箱 H
+- [shopping-link](skills/shopping-link/) — 多平台购物链路（商品查找/比价/商品比对/评论口碑）——苏宁requests快通道+IAB浏览器拿价+WebSearch口碑三通道架构，2026-10-01全链实测，含反爬坑表
+- [silent-install](skills/silent-install/) — "静默安装工具：用7-Zip直接从exe/msi安装包提取文件，绕过TRAE沙箱对安装程序写入系统目录的限制。Invoke when 安装程序因Access denied/沙箱限制失败、或需要从安装包
+- [skill-creator](skills/skill-creator/) — Create new skills, modify and improve existing skills, and measure skill performance. Use when users
+- [skill-registry](skills/skill-registry/) — WU 机 skill 分级调用总闸（L0 规则/L1 路由/L2 领域/L3 云端）——任何任务开工选层、判断"该用哪个 skill"、新建 skill 登记归域、或遇到两 skill 职责重叠时加载
+- [social-video-folder-autocutter](skills/social-video-folder-autocutter/) — Plan repeatable hard-drive folder-to-video pipelines for speaker-led multicam content, including 9:1
+- [sony-camera-remote-control-and-crskd](skills/sony-camera-remote-control-and-crskd/) — 索尼相机「手机监看/遥控」与「Windows 原生控制」的取证与选型手册。适用于： 拿到某个"破解/改造版"索尼相机 App 包要鉴定它改了什么、为什么能绕过机型限制； 想搞清索尼相机 Wi-Fi 监
+- [sound](skills/sound/) — 为视频/课件搜索并下载音效（Freesound），按下载量、评分、描述、许可证选材。触发词：音效、sound effect、SFX、配乐音效、找声音。Find and download sound e
+- [source-credibility-evaluation-protocol](skills/source-credibility-evaluation-protocol/) — Design a source evaluation protocol using lateral reading and credibility checks for digital informa
+- [spice](skills/spice/) — - Run automatic SPICE simulations on subcircuits detected from KiCad schematic analysis — validates 
+- [strata-local-llm](skills/strata-local-llm/) — MSI 用 Strata 引擎跑 Qwen4-35B-A3B（3060 12GB+32GB）当本地子代理的完整配方：安装、下载（I 盘）、LAN 服务、鉴权网关、WMI 守护、性能/质量实测口径与踩坑
+- [stt-dual-engine-dev](skills/stt-dual-engine-dev/) — "本地语音转写(STT/ASR)系统开发手册：Whisper/FunASR双引擎、模型CDN下载、服务预热/优雅关闭/防重复启动、bat启动器、TRAE沙箱绕障、skill安装分发。处理语音转写、模型
+- [subagent-driven-development](skills/subagent-driven-development/) — Use when executing implementation plans with independent tasks in the current session
+- [systematic-debugging](skills/systematic-debugging/) — Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+- [tavily-entity](skills/tavily-entity/) — Fill in a company, person, or organization for a CRM from the web, using Tavily, including a CSV of 
+- [tavily-list](skills/tavily-list/) — Build a deduplicated table of matches for a set, using Tavily. The table is what search returned, no
+- [tavily-monitor](skills/tavily-monitor/) — Build a Tavily search or extraction that runs on a cadence, with a saved baseline. Search monitors s
+- [tavily-research](skills/tavily-research/) — Research a topic in depth with Tavily. Use this skill when a question needs many sources gathered an
+- [tavily-sdk](skills/tavily-sdk/) — "Build production-ready Tavily integrations with best practices baked in. Reference documentation fo
+- [tavily-search](skills/tavily-search/) — Use this skill whenever a task needs the web: searching for information, checking current facts or n
+- [test-driven-development](skills/test-driven-development/) — Use when implementing any feature or bugfix, before writing implementation code
+- [text-complexity-analyser](skills/text-complexity-analyser/) — Analyse text complexity across quantitative, qualitative, and reader-task dimensions with scaffoldin
+- [text-to-blender](skills/text-to-blender/) — Drive Blender from natural language. Converts plain-English requests ("model a sword and render it w
+- [tiny-container-android](skills/tiny-container-android/) — 在安卓设备（免root）上部署配置「小小容器 / Tiny Container」(github.com/Cateners/tiny_computer，已更名 tiny_container)，全过程走 
+- [tts-assistant](skills/tts-assistant/) — 智能语音合成助手 — 当用户需要生成语音/音频/配音/TTS时，默认直接用本地 Qwen3-TTS-1.7B-CustomVoice 合成（9内置音色+instruct风格控制，断句情感综合最佳，20
+- [tts-deploy](skills/tts-deploy/) — "TTS模型标准化部署指南：覆盖微软VibeVoice/CosyVoice/Fish Speech/GPT-SoVITS等主流开源TTS，含国内加速方案、常见踩坑修复、显存优化、验证脚本模板。Invo
+- [tts-infer](skills/tts-infer/) — "TTS文字转音频统一工具：默认首选本地 Qwen3-TTS-1.7B-CustomVoice（9内置音色+instruct风格控制，断句情感综合最佳，显存4.6GB），快速草稿/无GPU场景用零依赖
+- [turboocr-local-api](skills/turboocr-local-api/) — "调用本机 TurboOCR 桌面版内嵌的 HTTP 接口做 OCR：健康探活、图片/PDF/二维码识别、?parser= 段落解析与 config.ini 调参。当需要本地 OCR 文字提取、批量识
+- [ui-ux-pro-max](skills/ui-ux-pro-max/) — "UI/UX design intelligence for web and mobile. Searchable local database with 84 styles, 192 color p
+- [using-git-worktrees](skills/using-git-worktrees/) — Use when starting feature work that needs isolation from current workspace or before executing imple
+- [using-superpowers](skills/using-superpowers/) — Use when starting any conversation - establishes how to find and use skills, requiring skill invocat
+- [vela-band9-dev](skills/vela-band9-dev/) — 小米手环9/红米手表等 Vela JS 快应用开发平台搭建与打包全流程（官方 AIoT-toolkit 2.0 CLI，免 IDE；含模拟器、rpk 签名、真机侧载与已踩坑清单）
+- [verification-before-completion](skills/verification-before-completion/) — Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - req
+- [vibe-video-factory](skills/vibe-video-factory/) — Use when 要用 agent+代码驱动做「节拍对齐动效视频」——BGM→beat grid→镜头表→Remotion 渲染→审片闭环（VibeMotion 同类工作流的本机落地版）；触发词：动效
+- [video-editing](skills/video-editing/) — AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. Covers th
+- [video-generation-assistant](skills/video-generation-assistant/) — 智能视频生成助手 — 当用户请求生成视频时，自动询问生成方式（Seedance 或 MiniMaxH3 MCP），并根据选择执行完整的视频生成流程。支持自然纪录片、创意短片、动画等多种风格。如需配音可
+- [video-link-downloader](skills/video-link-downloader/) — "解析并下载视频链接（微信视频号 weixin.qq.com/sph/、抖音、B站、快手、小红书等）。当用户给出视频链接要求下载/解析视频，或要求把视频保存到本地时调用。基于 videodl(vide
+- [video-understanding](skills/video-understanding/) — "让 agent 理解本地视频（长视频适用，无需本地 LLM/无需多模态 API key）。把视频转成结构化『视频档案』：ffprobe 元数据 + faster-whisper 带时间戳转写 + 关
+- [video-use](skills/video-use/) — Edit any video by conversation. Transcribe, cut, color grade, generate overlay animations, burn subt
+- [vocab-recite-pack](skills/vocab-recite-pack/) — 教材词汇/背诵/默写资料包生产管线（docx+pdf 成品）——教材 PDF 取件、OXR+pymupdf 双通道抽取、裁图定点校订出「教材校订对照表」、有道/维克多词典音标、IPA 字体选型与验收三
+- [vuln-scan-fix](skills/vuln-scan-fix/) — "Web应用漏洞系统化扫描与修复指南。开发前后、或用户要求扫描漏洞/安全审查/代码审计/修复隐患时必须调用。覆盖前端XSS/innerHTML/属性/内联事件转义、CSP内联脚本/样式阻断、正则与CS
 - [wechat-audio-dialogue](skills/wechat-audio-dialogue/) — 从微信公众号文章中提取 mp3 音频，使用 faster-whisper 本地转写为文字，并整理为多人物对话格式输出为 docx 文档。适用于英语听力材料、访谈节目等多说话人音频的转录与整理。
+- [wechat-cover](skills/wechat-cover/) — 公众号爆款封面AI设计工具。基于全网每日收录的10w+文章数据，获取同赛道爆款封面视觉元素，通过AI分析总结高转化视觉规律，生成贴合文章内容、符合平台流量审美的封面设计方案。当用户设计公众号封面、生成
+- [wechat-gzh-vertical-reading](skills/wechat-gzh-vertical-reading/) — 微信公众号文章获取与纵向阅读管线（2026-10-17 反爬实战版）——三层反爬模型（UA白名单→频率→长链/短链差异化封锁）、wx_fetch.py v2 免登录抓正文与合集枚举、wx_rescue
+- [win-shell-interop](skills/win-shell-interop/) — Windows 下 Git Bash/MSYS、PowerShell(5.1/7) 与 OpenSSH 互操作的坑与修法——$变量被吞、PS5.1 转义与编码、chmod 无效、Copy-Item 嵌
+- [windows-default-browser-guard](skills/windows-default-browser-guard/) — Windows 11 默认浏览器/文件关联的受支持改法与防篡改闭环（UCPD 封锁、UserChoiceLatest、设置页 UIA 驱动、夸克抢关联拆解、browser_guard 巡检）。触发条件
+- [winlator-android-pc](skills/winlator-android-pc/) — 在 Android 上安装/配置/排障 Winlator（跑 Windows 游戏与软件），以及鉴定来源不明的 winlator.apk（版本、官方原版比对、整合包改动与签名风险）。含驱动选择矩阵（T
+- [workbuddy-hunyuan-subagent](skills/workbuddy-hunyuan-subagent/) — 安装 WorkBuddy（腾讯 AI 办公工作台）并把它当免费混元 token 来源接入 ZCode 子代理；含官方直链 API、CLI 桥接、存储/内存/权限规划与踩坑（2026-12-06 WU 
 - [wps-cross-platform-compat](skills/wps-cross-platform-compat/) — WPS/Office 文档 Windows 正常、Linux 错位的诊断与修复；Windows 字体打包+Linux 一键安装工具链 winfonts-toolkit（分档/一键装/合法兜底别名）
+- [wps-ocr](skills/wps-ocr/) — "WPS Office 内置 OCR 的定位与用法：云端接口（api.wps.cn/office/v5/ai/ocr/*，需登录+会员，脚本不可直调）与端侧 PP-OCR 模型（已下载在用户目录）的取
+- [writing-plans](skills/writing-plans/) — Use when you have a spec or requirements for a multi-step task, before touching code
+- [writing-skills](skills/writing-skills/) — Use when creating new skills, editing existing skills, or verifying skills work before deployment
+- [yuwen-essay-grading](skills/yuwen-essay-grading/) — Use when an AI agent must SCORE, GRADE, 批改 or 打分 Gaokao 语文议论文/材料作文 (60分), compare essays against 一类文
+- [zcode-custom-model-provider](skills/zcode-custom-model-provider/) — 给 ZCode 桌面端/CLI 添加自定义模型 provider（含 MiniMax 实例）；覆盖配置真源、schema 陷阱、thinking 兼容与 app-server 连通性验证
+- [zcode-mcp-process-hygiene](skills/zcode-mcp-process-hygiene/) — ZCode MCP 泄漏进程（chrome-devtools 堆积）的根因、三层根治方案（配置收敛+看门狗脚本+计划任务）与 ZCode 全进程树分析方法。杀泄漏进程/查内存占用/配 MCP 时使用。
+- [zcode-model-prompt-adaptation](skills/zcode-model-prompt-adaptation/) — ZCode 提示词分层结构与分模型定制（qwen3.8 系 / MiniMax-M3.1-Flash）。任务涉及「ZCode 系统提示词怎么组成、为什么模型表现差、给某模型单独调提示词、收敛工具面、S
+- [zcode-plugins-workflows](skills/zcode-plugins-workflows/) — Use when 在 ZCode 中安装/启停/排查插件、插件装了但不生效、需要按任务选插件补能力、或用户点名要用 workflow/工作流 编排多子代理任务时
+- [zhipu-qingyan-glm54-api](skills/zhipu-qingyan-glm54-api/) — 用智谱清言 App 的登录态稳定调用 GLM-5.4（文本/深度思考/联网/视觉/多轮）。当需要免官方 API Key、以个人账号低成本调用 GLM-5.4，或需要逆向清言 App 协议、抓 Flut
