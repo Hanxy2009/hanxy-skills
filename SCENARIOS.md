@@ -256,4 +256,4 @@
 
 ---
 
-合计 217 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
+合计 217 个技能。绝大多数目录含 `SKILL.md`（name + description frontmatter）；`_rts-kit` 为多文件工具包（README.md + manifest.json + verify.py），无 SKILL.md。
