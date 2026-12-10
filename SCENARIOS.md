@@ -1,4 +1,4 @@
-# 按使用场景浏览（218 个技能）
+# 按使用场景浏览（217 个技能）
 
 > 完整仓库：<https://github.com/Hanxy2009/hanxy-skills> ｜ 游戏本体：<https://github.com/Hanxy2009/warfront>
 
@@ -23,7 +23,6 @@
 - [`godot-navigation-pathfinding`](skills/godot-navigation-pathfinding/)
 - [`godot-performance-optimization`](skills/godot-performance-optimization/)
 - [`rts-dev-kit`](skills/rts-dev-kit/)
-- [`rustwar-debug-playbook`](skills/rustwar-debug-playbook/)
 - [`warfront-dev-pipeline`](skills/warfront-dev-pipeline/)
 - [`warfront-master`](skills/warfront-master/)
 - [`warfront-promo-video`](skills/warfront-promo-video/)
@@ -257,4 +256,4 @@
 
 ---
 
-合计 218 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
+合计 217 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
