@@ -1,3 +1,8 @@
+---
+name: warfront-testlab
+description: 战争风云（Warfront）的无头浏览器测试基建：Testlab daemon、冒烟/回归脚本矩阵（s1 21 项、verify-r* 系列）、截图审计、移动端预览与错误计数口径。改渲染/动画/UI 前后跑回归、部署前验收时使用。
+---
+
 # Testlab 速查（移动端 / 无头 / 错误统计 / MCP）
 
 > 完整说明：`~/.zcode/workspace/default/warfront/testlab/README.md`。
