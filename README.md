@@ -2,7 +2,7 @@
 
 个人维护的 AI Agent 技能（Skills）合集：**217 个**可直接投入使用的 `SKILL.md` 技能包，覆盖 Blender 3D、达芬奇后期、Godot 游戏、AI 协作、教育内容生产、云服务工具、文档处理等方向。
 
-每个目录含一个 `SKILL.md`（开放格式 frontmatter：`name` + `description`），兼容 Claude Code / ZCode 等支持 Skills 规范的 Agent 环境。把需要的目录放进你的 skills 目录即可使用。
+每个目录含一个 `SKILL.md`（开放格式 frontmatter：`name` + `description`），兼容 Claude Code / ZCode 等支持 Skills 规范的 Agent 环境。把需要的目录放进你的 skills 目录即可使用（`_rts-kit` 为多文件工具包，无 SKILL.md）。
 
 ## 目录总览
 
