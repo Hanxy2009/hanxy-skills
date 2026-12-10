@@ -99,7 +99,7 @@ v5.0.1 后 m9/m10/m12（岩浆/黑嶂）单图墙钟从 30–45s 涨到 ~149s，
 | 通道 | RTT | WS 握手 | 687KB 首屏 |
 |---|---|---|---|
 | Tailscale 直连 <ts-ip> | 29–35ms | 78–88ms | **0.69s / 979KB/s** |
-| Funnel `<pi-node>.taildd411c.ts.net` | 185ms(v6)/1220ms(v4) | 2.6–6.4s | **47–59s / 11–14KB/s** |
+| Funnel `<pi-node>.<tailnet>.ts.net` | 185ms(v6)/1220ms(v4) | 2.6–6.4s | **47–59s / 11–14KB/s** |
 | IPv6 GUA:8088 | ICMP **28–30ms 通** | ✗ TCP 全封 | ✗ |
 
 **IPv6 分层判定法（复用价值最高）**：`ICMP 通 + TCP 不通 = 上游防火墙拦 TCP`（TP-Link `ipv6_firewall` 关掉也只能放 ICMP，TCP 依旧超时）→ 锁定光猫 **ZXHN F677V9**。路由器侧一键开关：`sudo /usr/local/bin/rw-ipv6-fw.sh on|off|status`（口令读 `<home>/.rw/router.pass` 600）。
@@ -140,7 +140,7 @@ v5.0.1 后 m9/m10/m12（岩浆/黑嶂）单图墙钟从 30–45s 涨到 ~149s，
 | `/online/` | node v1 `:8089`（client 文件 `战争风云Mini_v4.8.17-online.html`） | 战争风云 |
 | `/online5/` | node v5 `:8091`（`rw-v5-online.html`） | 战争风云 |
 | `/xjfy/` `/xjfy-ws` | 静态 `/opt/xjfy` + python `:8092` | 行健风云 |
-| Funnel | `https://<pi-node>.taildd411c.ts.net` → nginx `:8090` → 上面各路径 | 公网入口 |
+| Funnel | `https://<pi-node>.<tailnet>.ts.net` → nginx `:8090` → 上面各路径 | 公网入口 |
 
 **真实 bug**：两个游戏**同源**（同一 host），共用 localStorage 键 `rw_online_srv` —— 先玩铁锈再进战争风云，
 后者会继承 `/online/`（8089，v4 协议），表现为"另一个游戏连不上/进不去联机"；另外旧值若是 `ws://LAN`，
@@ -167,7 +167,7 @@ v5.0.1 后 m9/m10/m12（岩浆/黑嶂）单图墙钟从 30–45s 涨到 ~149s，
 - **断层定位法**：全量测试前先找「上次用户视角测到哪」（锚=PLAYTEST-FINDINGS-R20.md=R20.6 仅 m2），只补测 R21-R29 增量新功能——省算力且精准命中漏测区。
 - **亚洲图 P0 根因=注册表漏登非逻辑 bug**：`generateMap_m13..16`/`mapZones`/`planMapNodes` 三套实现齐备，但 `MAP_DEFS` 表止于 m12；六处 `!MAP_DEFS[id]` 守卫（setMapId L17551/generateMapById L1582/存档恢复 L12631/RW.setMap L21736/mapLabel/generateCurrentMap）把用户侧入口全拦死。**修法=单点补注册（m13 亚洲 mult4/m14 欧洲 mult4/m15 拉丁美洲 mult2/m16 地中海沿岸 mult4），一处修好六链**。看海 mapscan 当年直调 `generateMap_m13()` 绕过守卫→fails=0 全绿却漏掉「用户点不到」——**注册表类缺陷必须走 UI 点击链测，headless 直调内部函数不算用户视角**。
 - **托管经济 P1=节拍竞态**：v51CommanderGlobal 生产 tick 墙钟 0.1s 高频吃光资金、建造 tick 2.5s 低频抢不到（m13 实测 credits=20 bld 卡 2→2）。修法=沿用危机欠账范式加预留闸 `__ecoWant24`（缺研究站优先攒 lab+常规序列资金不足立意向+生产侧 credits<want+60 冻结战斗排队，工兵保底与受袭 20s 豁免），复验 bld 2→5。**「A 从不发生」先看 A 与竞争者 B 的调用频率差**。
-- **艺术双通道评审**：opus5.5（`ui-critic-opus55` agent，读截图+源码行号）+ **gemini-4-hydrogen**（=用户说的「gemini 氢」，8stoken 性价比组 key `workspace/1794409783392.../bench/8stoken_key_性价比.txt`，66 模型含 gemini-4 四款；非 ListModels 里的 flash，要 `/v1/models` 实测确认）。两模型独立命中同一 HUD 压盖→高置信实施；单模型报的（遮罩透字）对照源码证伪（vtree/workshop 本 0.98 近不透）不采纳。贵通道只喂 ≤3 图+≤2KB prompt。
+- **艺术双通道评审**：opus5.5（`ui-critic-opus55` agent，读截图+源码行号）+ **gemini-4-hydrogen**（=用户说的「gemini 氢」，<model-gateway-key-path>，66 模型含 gemini-4 四款；非 ListModels 里的 flash，要 `/v1/models` 实测确认）。两模型独立命中同一 HUD 压盖→高置信实施；单模型报的（遮罩透字）对照源码证伪（vtree/workshop 本 0.98 近不透）不采纳。贵通道只喂 ≤3 图+≤2KB prompt。
 - **gemini-4-hydrogen 图像两坑**：①双图 2.8MB→HTTP 400，拆单图；②C/E 空回=reasoning 吃光 token（skill §34 已记），max_tokens 2048→4096+prompt 强制「直接输出结论不要推理」。
 - **截图批次面板污染**：`#vTreePanel` `position:fixed inset:0 z-index:140` 不随 `hook('menu')` 关→从版本树镜起后续全被叠层盖住。修=每镜前 closeAll（remove open + display none 各面板）。
 - **幂等补丁重跑要干净 SKIP**：marker 检查必须在 assert 之前（否则重跑时 OLD 锚点 count=0 触发 assert 崩溃）；「幂等」≠「重跑不报错」，要「重跑干净退出」。
