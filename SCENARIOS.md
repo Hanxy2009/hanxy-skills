@@ -2,7 +2,7 @@
 
 > 完整仓库：<https://github.com/Hanxy2009/hanxy-skills> ｜ 游戏本体：<https://github.com/Hanxy2009/warfront>
 
-## 🎮 游戏开发（22）
+## 🎮 游戏开发（21）
 
 > 配套：游戏本体与联机服务端见 [warfront](https://github.com/Hanxy2009/warfront)，历史版本见 [warfront-releases](https://github.com/Hanxy2009/warfront-releases)，在线试玩 <https://hanxy2009.github.io/warfront/game5.html>
 
