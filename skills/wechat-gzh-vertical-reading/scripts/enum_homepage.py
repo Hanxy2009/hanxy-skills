@@ -7,7 +7,7 @@ import requests, re, json, time, html, datetime, sys
 
 UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.50"
 BIZ = "MzU3NTg0MzYzOQ=="
-BASE = r"C:\Users\WU\.zcode\workspace\1795620260764-e59d672c-baf7-4430-b278-e987abe7be94\zhanghongqiang"
+BASE = r"<home>\.zcode\workspace\1795620260764-e59d672c-baf7-4430-b278-e987abe7be94\zhanghongqiang"
 OUT = BASE + r"\urls\homepage_manifest.jsonl"
 
 s = requests.Session()

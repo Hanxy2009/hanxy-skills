@@ -13,8 +13,8 @@ import time
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-CFG = r"C:\Users\WU\.zcode\cli\config.json"
-bcfg = json.load(open(r"C:\Users\WU\.bailian\config.json", encoding="utf-8"))
+CFG = r"<home>\.zcode\cli\config.json"
+bcfg = json.load(open(r"<home>\.bailian\config.json", encoding="utf-8"))
 KEY = bcfg["aliyun-main"]["api_key"]
 assert KEY.startswith("sk-") and not KEY.startswith("sk-sp-"), "Harness 权益必须用 sk- 开头的百炼 API Key"
 

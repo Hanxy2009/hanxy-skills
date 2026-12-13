@@ -27,7 +27,7 @@ description: Use when an AI agent writes or revises Gaokao English 读后续写 
 | 场景 | 去处 |
 |---|---|
 | 官方量化细则（七档/五档+扣分项） | references/评分与素材指引.md + 评分标准全文指针 |
-| 句式素材库 | 本机 `C:/Users/WU/gaokao-resources/02_英语写作素材/读后续写/句式库/` |
+| 句式素材库 | 本机 `<home>/gaokao-resources/02_英语写作素材/读后续写/句式库/` |
 | 应用文框架语料 | 同目录 `../应用文小作文/` |
 
 ## Common Mistakes

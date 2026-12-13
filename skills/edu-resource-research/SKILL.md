@@ -29,7 +29,7 @@ description: 中文教育场景的教育资源搜集与调研流程。当用户�
 ### 第 0 步：查本机已有资产
 
 ```bash
-ls "C:/Users/MSI/.zcode/skills/"                     # 是否已有相关 skill
+ls "<home>/.zcode/skills/"                     # 是否已有相关 skill
 ls <work-drive>:/AI/files/                                       # 工作区素材
 grep -ril "关键词" <work-drive>:/AI/files --include="*.md" --include="*.docx" | head
 ```
@@ -61,7 +61,7 @@ grep -ril "关键词" <work-drive>:/AI/files --include="*.md" --include="*.docx"
 | A 权威一手 | 课程标准、考试院文件、官方考试说明、教材原文与教师用书 | 教育部《普通高中语文课程标准》、省教育考试院《考试说明》、人教社教师教学用书 |
 | B 专业二手 | 教研期刊、省市教研机构、名师工作室、高校师范专业课程资源 | 《中学语文教学》《语文建设》、各省教研网、国家中小学智慧教育平台 |
 | C 实践三手 | 教辅出版物、培训机构整理、名校内部讲义 | 五三、教材帮、衡水/华师一附中讲义 |
-| D 线索层 | 自媒体、问答社区、经验帖 | 知乎、小红书、贴吧、公众号 |
+| D 线索层 | 自媒体、问答社区、经验帖 | 知乎、小红书、社区论坛、公众号 |
 
 D 级**只用于发现线索**：在 D 级看到一个说法，回头去 A/B 级找依据；找不到就标 `[未核验]`。
 
@@ -82,7 +82,7 @@ D 级**只用于发现线索**：在 D 级看到一个说法，回头去 A/B 级
 | --- | --- | --- |
 | 会话内即时搜索 | 内置 `WebSearch` | 首选，中文效果好 |
 | 脚本化/批量/定时检索（监控、多措辞轮、管线） | Tavily `tvly` CLI / REST | key 已配（`~/.tavily/config.json`）；`tvly search --json` 含 published_date 便于时效过滤；`tvly extract` 直取正文；中文教育/政务站覆盖实测优 |
-| 结构化 JSON 批量查询 | 博查 `C:\Users\WU\bin\bocha_search.py` | 0.3s/次；**坑：中文 query 必须 `--query-file`（argv 会乱码）、`site:` 无效、教辅电商站污染重** → 只当发现层，A/B 级确认去官网定点搜 |
+| 结构化 JSON 批量查询 | 博查 `<home>\bin\bocha_search.py` | 0.3s/次；**坑：中文 query 必须 `--query-file`（argv 会乱码）、`site:` 无效、教辅电商站污染重** → 只当发现层，A/B 级确认去官网定点搜 |
 | 教研论文全文 | skill `gzlib-cnki` | 知网全文通道 |
 
 无论哪个通道，结果一律先进第 4 步来源分级再采信。

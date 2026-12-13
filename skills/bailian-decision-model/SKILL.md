@@ -22,7 +22,7 @@ description: 阿里云百炼决策模型（decision-model-preview，System One A
    ```bash
    DASHSCOPE_API_KEY="$KEY" bl decision --config token-plan --quiet --output json ...
    ```
-   （key 在 `~/.bailian/config.json` 的 `token-plan.api_key`，或 `C:\Users\WU\.zcode\v2\provider_config.json` 的 bailian-token-plan access.apiKey。凭据不得写进任何记录。）
+   （key 在 `~/.bailian/config.json` 的 `token-plan.api_key`，或 `<home>\.zcode\v2\provider_config.json` 的 bailian-token-plan access.apiKey。凭据不得写进任何记录。）
 
 ## 请求 schema
 

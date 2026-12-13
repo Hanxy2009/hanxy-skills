@@ -8,7 +8,7 @@ metadata:
 
 # a6700 照片后期管线 + QSV 视频转码（本地工作站）
 
-完整调研报告：`C:\Users\WU\.zcode\workspace\1793498282960-50a1c370-9d42-4eca-8b33-341c23a930ff\a6700-postlab\a6700调研与后期方案报告.md`
+完整调研报告：`<home>\.zcode\workspace\1793498282960-50a1c370-9d42-4eca-8b33-341c23a930ff\a6700-postlab\a6700调研与后期方案报告.md`
 脚本骨架：同目录 `scripts\a6700_develop.py`（直出+HDR融合+CPU监控三合一）
 
 ## 0. 先记四条结论

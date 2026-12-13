@@ -5,7 +5,7 @@ description: 夜航额度开发预约流程——利用 GLM-5.3 体验套餐夜�
 
 # 夜航额度开发流程（night-quota-dev-flow）
 
-> 实例首战：warfront 2026-11-10 夜（计划书 `C:\Users\WU\agent-output\night-dev\2026-11-10-warfront-night-plan.md`）。本 skill 是通用流程，任何项目按"五要素"套用。
+> 实例首战：warfront 2026-11-10 夜（计划书 `<home>\agent-output\night-dev\2026-11-10-warfront-night-plan.md`）。本 skill 是通用流程，任何项目按"五要素"套用。
 
 ## 流程总览（四阶段 + 收尾）
 

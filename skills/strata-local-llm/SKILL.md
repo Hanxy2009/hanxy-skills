@@ -10,11 +10,11 @@ description: MSI 用 Strata 引擎跑 Qwen4-35B-A3B（3060 12GB+32GB）当本地
 ## 一键入口（WU）
 
 ```bash
-python C:\Users\WU\bin\msi_subagent.py status   # 三级探针：MSI ssh / Strata:8085 / Gateway:18765
-python C:\Users\WU\bin\msi_subagent.py up       # 按需拉起（闸门开机→WMI 起 serve→网关），幂等
-python C:\Users\WU\bin\msi_subagent.py call tag_question payload.json   # 走网关任务端点
-python C:\Users\WU\bin\msi_subagent.py chat "问题" --max-tokens 400      # 直连 Strata OpenAI 端点
-python C:\Users\WU\bin\msi_subagent.py stop     # 停服务→跑 msi_autoshutdown 判定闭环（硬性）
+python <home>\bin\msi_subagent.py status   # 三级探针：MSI ssh / Strata:8085 / Gateway:18765
+python <home>\bin\msi_subagent.py up       # 按需拉起（闸门开机→WMI 起 serve→网关），幂等
+python <home>\bin\msi_subagent.py call tag_question payload.json   # 走网关任务端点
+python <home>\bin\msi_subagent.py chat "问题" --max-tokens 400      # 直连 Strata OpenAI 端点
+python <home>\bin\msi_subagent.py stop     # 停服务→跑 msi_autoshutdown 判定闭环（硬性）
 ```
 
 ## 部署配方（重装/换机时）

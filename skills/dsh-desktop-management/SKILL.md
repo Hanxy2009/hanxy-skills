@@ -81,7 +81,7 @@ ELECTRON_RUN_AS_NODE=1 node "<work-drive>:/AI/DSH/DSH Desktop/resources/app/lib/
 
 ## 与 ZCode 一体化（2026-10-10 已建成）
 
-- **技能共享**：`C:\Users\MSI\.dsh\skills` = junction → `C:\Users\MSI\.zcode\skills`（热加载免重启；skill-filesystem 对缺失根会探测直至出现）。同名冲突原生优先。
+- **技能共享**：`<home>\.dsh\skills` = junction → `<home>\.zcode\skills`（热加载免重启；skill-filesystem 对缺失根会探测直至出现）。同名冲突原生优先。
 - **知识共享**：DSH 全局 `~/.dsh/AGENTS.md`（2.9KB）指向统一知识库 `I:\AI\agent-knowledge\INDEX.md`（101 条记忆 12 领域索引+端口表+路由表）；记忆真源在 ZCode 侧只读不写。
 - **机制要点**：全局 AGENTS.md 预算 65536 字节（宽泛文件先丢弃，故保持精炼）；新会话才加载全局 AGENTS.md，运行中会话不受影响；QQ 桥会话 cwd 不定，全局层是唯一保证注入的层。
 - 桥接 skill：`agent-knowledge-hub`（ZCode skills 内，junction 自动同步）；完整架构与维护约定见记忆 `agent-knowledge-hub-integration`。

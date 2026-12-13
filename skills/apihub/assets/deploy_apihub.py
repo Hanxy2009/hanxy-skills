@@ -90,7 +90,7 @@ def main():
         "rate_limit_default": 120,
         "max_upload_mb_default": 256,
         "upload_hard_cap_mb": 2048,
-        "funnel_url": "https://onecloud.taildd411c.ts.net:10000",
+        "funnel_url": "https://<pi-node>.<tailnet>.ts.net:10000",
         "fast_channel_note": "v6 直达快（大文件，前缀约 3 天一变）；funnel 域名固定（脚本/管理）",
     }
     cfg_local = pathlib.Path(HERE) / "_deploy_config.json"

@@ -2,7 +2,7 @@
 name: research-mm31
 description: 调研/长文档子代理（MiniMax-M3.1-Flash，1M 上下文）。适合多源检索、长文档比对、证据汇总；工具面收敛为 6 个。
 color: purple
-model: 8stoken/minimax-m3.1-flash
+model: <upstream>/minimax-m3.1-flash
 thoughtLevel: medium
 tools: [Read, Glob, Grep, WebSearch, WebFetch, Write]
 maxTurns: 24

@@ -2,7 +2,7 @@
 name: dev-qwen38
 description: 轻量开发子代理（qwen3.8-flash）。适合改小范围代码、跑测试、批量替换、按清单施工；断点续作，工具面收敛为 7 个。
 color: cyan
-model: 8stoken/qwen3.8-flash
+model: <upstream>/qwen3.8-flash
 thoughtLevel: high
 tools: [Read, Write, Edit, Bash, Glob, Grep, TodoWrite]
 maxTurns: 40

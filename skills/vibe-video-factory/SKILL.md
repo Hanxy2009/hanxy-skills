@@ -6,12 +6,12 @@ description: Use when 要用 agent+代码驱动做「节拍对齐动效视频」
 # Vibe Video Factory：代码驱动节拍动效出片（2026-11-28 落地版）
 
 ## Overview
-对标「Antigravity+Gemini4 VibeMotion」工作流的本机实现：**渲染引擎=Remotion（已装，非云生成）**，听感理解=8stoken gemini-4 系（音频全模态实测通），拼装/审片沿用 av-capability-map 路由。一套源码 + N 份 JSON = N 条批量视频。**先读本 skill 再动手，勿重复调研。**
+对标「Antigravity+Gemini4 VibeMotion」工作流的本机实现：**渲染引擎=Remotion（已装，非云生成）**，听感理解=<upstream> gemini-4 系（音频全模态实测通），拼装/审片沿用 av-capability-map 路由。一套源码 + N 份 JSON = N 条批量视频。**先读本 skill 再动手，勿重复调研。**
 
 ## 环境事实（2026-11-28 实测，本地工作站）
 - Remotion：`remotion@4.0.547 + @remotion/cli` 装于工作区 `remotion-proj/`（`npx --prefix <dir> remotion render`）；全局 `@remotion/mcp@4.0.484` 已挂但**只有 `remotion-documentation` 一个查询工具**，渲染走 CLI
 - ffmpeg 9.0.2 / Node v26.13 / yt-dlp（`python -m yt_dlp`，pip 清华源装，PATH 无 shim）
-- **8stoken Gemini 4 通达性（性价比分组 key 独有，其余 4 组无 gemini）**：
+- **<upstream> Gemini 4 通达性（性价比分组 key 独有，其余 4 组无 gemini）**：
 
 | 模型 | 文本 | 音频 | 图像 | 延迟 | 注入量 |
 |---|---|---|---|---|---|
@@ -20,7 +20,7 @@ description: Use when 要用 agent+代码驱动做「节拍对齐动效视频」
 | **gemini-4-hydrogen** | ✅ | ✅ BPM 准 | ✅ | **最快 4-9s** | 文本~8.2K/音频 413 |
 | gemini-4-neon | ✅ | ⚠️ 音频易 reasoning 顶格空 content | ✅ | 5-29s | ~7.7K |
 
-- key：`C:\Users\WU\.zcode\workspace\1794409783392-9999bcbb-3834-428d-a24b-e0520a9ce4c4\bench\8stoken_key_性价比.txt`；端点 `https://8stoken.com/v1/chat/completions`（OpenAI 兼容）
+- key：`<home>\.zcode\workspace\1794409783392-9999bcbb-3834-428d-a24b-e0520a9ce4c4\bench\<upstream>_key_性价比.txt`；端点 `https://<upstream>.com/v1/chat/completions`（OpenAI 兼容）
 - 音频传法：content 数组 `{"type":"input_audio","input_audio":{"data":"data:audio/wav;base64,...","format":"wav"}}`（百炼同款）
 
 ## SOP 五步（源自 Vibe Video Factory 教程 + 本机适配）
@@ -33,11 +33,11 @@ description: Use when 要用 agent+代码驱动做「节拍对齐动效视频」
 ## 两机分工
 - WU：编排、gemini API 调用、librosa 打点、审片、轻量预览渲染
 - **MSI（成片渲染主战场 + agent 运行机）**：Remotion 渲染 CPU 密集 → `msi_heavytask.py` 闸门；人工审阅走 lan-screen-control 串流 MSI 桌面（MSI 无显示器）
-- Antigravity IDE：**已装 MSI**（1.107.0，`C:\Users\MSI\AppData\Local\Programs\Antigravity IDE\`，gvt1 CDN 免代理直下 `edgedl.me.gvt1.com`，`/VERYSILENT` 安装；GUI 登录仍卡在无代理，暂用不上 GUI）
-- **agy CLI：已装 MSI**（1.5.19，`C:\Users\MSI\AppData\Local\agy\antigravity.exe`，已入用户 PATH）——**免登录直连 8stoken**：
+- Antigravity IDE：**已装 MSI**（1.107.0，`<home>\AppData\Local\Programs\Antigravity IDE\`，gvt1 CDN 免代理直下 `edgedl.me.gvt1.com`，`/VERYSILENT` 安装；GUI 登录仍卡在无代理，暂用不上 GUI）
+- **agy CLI：已装 MSI**（1.5.19，`<home>\AppData\Local\agy\antigravity.exe`，已入用户 PATH）——**免登录直连 <upstream>**：
   ```powershell
-  $env:GEMINI_API_KEY=(Get-Content 'C:\Users\MSI\.config\8stoken_key.txt' -Raw).Trim()
-  $env:GOOGLE_GEMINI_BASE_URL='https://8stoken.com'
+  $env:GEMINI_API_KEY=(Get-Content '<home>\.config\<upstream>_key.txt' -Raw).Trim()
+  $env:GOOGLE_GEMINI_BASE_URL='https://<upstream>.com'
   & antigravity.exe --settings '{\"modelProvider\":\"gemini\",\"model\":\"gemini-4-hydrogen\"}' --print-timeout=180s --print='任务描述'
   ```
   （print 模式必须 `--print='prompt'` 连写；duration 带单位 s；github 二进制直连易断→断点续传循环 `curl -C -`）
@@ -54,4 +54,4 @@ description: Use when 要用 agent+代码驱动做「节拍对齐动效视频」
 8. GitHub 直连与 gh-proxy.org 均不通 → pip 包走清华源，exe 类走 npmmirror 或直链镜像
 
 ## 成本
-本链路边际成本≈0：渲染本地 CPU、打点 librosa 免费、gemini4 走 8stoken 性价比组、审片 qwen3-vl ¥0.005 级/次。只有时间成本。
+本链路边际成本≈0：渲染本地 CPU、打点 librosa 免费、gemini4 走 <upstream> 性价比组、审片 qwen3-vl ¥0.005 级/次。只有时间成本。

@@ -40,7 +40,7 @@ description: 战争风云 Mini 单文件 HTML5 RTS 的总控 skill（v5.0 主线
 - 逐条功能验证：`testlab/verify/verify-suite.mjs`（A–F 六部分，54/55 通过；报告 `testlab/docs/VERIFY-20261028.md`）
 - 本轮已修（v501fix2/3，两个文件同步）：存档循环引用、脱困/挤压丢单、亚格缝隙寻路、静默 toast；已知缺口：窄道 mass 吞吐（需通道预约制）
 - 旧记录：云端 `rw-online/` 最新只到 v4.8.13/14，**不是最新版**
-- **第二工作机（Windows WU@<lan-ip>）已就绪（2026-10-30）**：`C:\Users\WU\.zcode\workspace\default\warfront\`（v4.8.17 基线 + v5/cloud/v514 + testlab v1.1.0，与平板同构）；依赖 Node26/ffmpeg/Playwright 双浏览器全绿；testlab 已做 Windows 适配（浏览器路径回退 + `__LAB.hqPos`）；v5.1.4 回归本机 19/19。接手复盘见云端 `contexts/warfront/`「Windows接手环境部署」；`python` 是商店占位符，一律用 `C:\Program Files\Python312\python.exe`
+- **第二工作机（Windows WU@<lan-ip>）已就绪（2026-10-30）**：`<home>\.zcode\workspace\default\warfront\`（v4.8.17 基线 + v5/cloud/v514 + testlab v1.1.0，与平板同构）；依赖 Node26/ffmpeg/Playwright 双浏览器全绿；testlab 已做 Windows 适配（浏览器路径回退 + `__LAB.hqPos`）；v5.1.4 回归本机 19/19。接手复盘见云端 `contexts/warfront/`「Windows接手环境部署」；`python` 是商店占位符，一律用 `C:\Program Files\Python312\python.exe`
 
 ---
 

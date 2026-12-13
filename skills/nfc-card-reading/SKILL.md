@@ -28,7 +28,7 @@ export PATH="$(pwd)/libs:$(pwd)/libs/shell:$PATH"
 
 ## 本地工作站部署（2026-11-16 实测跑通：读卡机从 MSI 挪插 本地工作站）
 
-- 本地工作站无 I: 盘，客户端**不要**从 proxmarkbuilds 下最新构建（会与 2026-08-02 固件版本错配报协议错）。MSI 在线时直接取配平版：`python C:\Users\WU\bin\msi_fetch.py "I:\AI\nfc-toolkit\pm3-client" --dir --dest C:\Users\WU\AI\nfc-toolkit --no-shutdown`（194.7MB；MSI 本来就开着时加 `--no-shutdown` 保持原状——不是自己开的机不替它做关机决定）
+- 本地工作站无 I: 盘，客户端**不要**从 proxmarkbuilds 下最新构建（会与 2026-08-02 固件版本错配报协议错）。MSI 在线时直接取配平版：`python <home>\bin\msi_fetch.py "I:\AI\nfc-toolkit\pm3-client" --dir --dest <home>\AI\nfc-toolkit --no-shutdown`（194.7MB；MSI 本来就开着时加 `--no-shutdown` 保持原状——不是自己开的机不替它做关机决定）
 - 设备识别：`USB\VID_9AC4&PID_4B8F\ICEMAN`（CDC，Win11 免驱动直枚举）；COM 口每次先探
 - 无头配方同上节，仅路径换 `cd <home>/AI/nfc-toolkit/pm3-client/client`
 - **坑：连接后首条 mf 命令偶发 exit 127 崩溃**（报 `Failed to get current device debug level`）——设备没死，原命令重跑一遍即好（实测 `hf mf info` 第一把崩第二把成）

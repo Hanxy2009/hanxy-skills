@@ -17,7 +17,7 @@ description: "GLM-5.3体验套餐路由铁律与三机制实测结论。任何�
 
 ## 二、派发前三步验证 SOP（不过全绿禁止派真任务）
 
-1. **读定义**：`C:\Users\WU\.zcode\agents\dev-flash.md`（和 playtest-flash.md）frontmatter 的 `model:` 行——确认仍指向 start-plan 池。
+1. **读定义**：`<home>\.zcode\agents\dev-flash.md`（和 playtest-flash.md）frontmatter 的 `model:` 行——确认仍指向 start-plan 池。
 2. **查目录**：`ListModels` 工具——确认 `account:bigmodel-start-plan/GLM-5.3-Flash` 仍在 23+ 模型目录中。**目录里没有 = 池已消失**。
 3. **跑探针**：派一个 1 分钟小任务给 dev-flash（读自己的定义文件 + `echo` 探针 + 一行 JSON 汇报）。若返回 `Cannot start subagent: Provider unavailable / 供应商不存在或不可用 [reason=provider-not-found; selection=account:bigmodel-start-plan/GLM-5.3-Flash]` → **通道死路，禁止派任何真任务**。
 
@@ -92,4 +92,4 @@ CronCreate(cron="…", prompt="只做一件事：按以下任务书派发 dev-fl
 
 - [[exp-plan-dev-pipeline]]（分工：本 skill 管「派发前能不能派」——三机制路由/三步验证/死路处置；它管「派发后怎么编排」——断点纪律/并发探测/坑表 24 条）
 - [[night-quota-dev-flow]]（夜航额度开发预约流程，直接消费本 skill §6 的窗口规律：工作日夜 23:00-09:00 / 周末 5 亿）
-- [[opus-model-routing]]（分工：本 skill 管 **ZCode 内部模型池**——5.3-Flash 体验套餐/闲时池/会话定时任务三分辨；它管 **外部中转模型**——8sToken 优先/喵牛全禁，2026-11-15 用户定版。两套路由互补，涉及「调外部 opus/gemini/gpt」走它）
+- [[opus-model-routing]]（分工：本 skill 管 **ZCode 内部模型池**——5.3-Flash 体验套餐/闲时池/会话定时任务三分辨；它管 **外部中转模型**——<upstream> 优先/喵牛全禁，2026-11-15 用户定版。两套路由互补，涉及「调外部 opus/gemini/gpt」走它）

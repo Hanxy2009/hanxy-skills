@@ -29,28 +29,28 @@ metadata:
 
 ## 系统组成（真实文件路径）
 
-1. **温度读取**：`C:\Users\WU\bin\nightmode\vendor\lhm\LibreHardwareMonitorLib.dll`（LHM 0.9.6）+ **PawnIO** 已签名内核驱动。
+1. **温度读取**：`<home>\bin\nightmode\vendor\lhm\LibreHardwareMonitorLib.dll`（LHM 0.9.6）+ **PawnIO** 已签名内核驱动。
    - WinRing0 已被 Windows 驱动黑名单拦截，LHM 无 PawnIO 时只枚举传感器对象、值为空。
 2. **调频**：`powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX N` + `/setdcvalueindex` + `/setactive`。
-3. **控制器**：`C:\Users\WU\bin\nightmode\night_cpu_ctl.ps1`（-Action start/stop/status/auto/install/uninstall）。
+3. **控制器**：`<home>\bin\nightmode\night_cpu_ctl.ps1`（-Action start/stop/status/auto/install/uninstall）。
 4. **计划任务**（WU 用户、Interactive、Highest）：
    - `_NightCpu_Start` 每天 23:30 → start
    - `_NightCpu_Stop` 每天 06:40 → stop
    - `_NightCpu_BootCheck` 登录时 → auto（夜里重启后自动恢复夜间模式）
 5. **进程规则**：每 60 秒枚举 ZCode.exe 后代中的 `node.exe`、`zcode-runtime-host.exe`、`python.exe`、`pythonw.exe`、`rg.exe`、`ugrep.exe`，设为 BelowNormal + EcoQoS（Power Throttling EXECUTION_SPEED）；06:40 恢复 Normal/关闭 EcoQoS。
-6. **配置唯一事实源**：`C:\Users\WU\bin\power_policy.json` 的 `cpu_night` 段。改窗口/温度只改 JSON。
+6. **配置唯一事实源**：`<home>\bin\power_policy.json` 的 `cpu_night` 段。改窗口/温度只改 JSON。
 
 ## 常用命令
 
 ```powershell
 # 状态（非提权也能看 cap/频率；温度需提权）
-powershell -ExecutionPolicy Bypass -File C:\Users\WU\bin\nightmode\night_cpu_ctl.ps1 -Action status
+powershell -ExecutionPolicy Bypass -File <home>\bin\nightmode\night_cpu_ctl.ps1 -Action status
 
 # 立即进入夜间模式（窗口内）
-powershell -ExecutionPolicy Bypass -File C:\Users\WU\bin\nightmode\night_cpu_ctl.ps1 -Action start
+powershell -ExecutionPolicy Bypass -File <home>\bin\nightmode\night_cpu_ctl.ps1 -Action start
 
 # 恢复全速（停止 watcher + 恢复原始 cap + 恢复进程优先级）
-powershell -ExecutionPolicy Bypass -File C:\Users\WU\bin\nightmode\night_cpu_ctl.ps1 -Action stop
+powershell -ExecutionPolicy Bypass -File <home>\bin\nightmode\night_cpu_ctl.ps1 -Action stop
 
 # 重新注册/卸载计划任务（需提权）
 ... -Action install / -Action uninstall
@@ -59,7 +59,7 @@ powershell -ExecutionPolicy Bypass -File C:\Users\WU\bin\nightmode\night_cpu_ctl
 Start-ScheduledTask -TaskName _NightCpu_Start
 ```
 
-日志：`C:\Users\WU\bin\nightmode\logs\night-YYYY-MM-DD.jsonl`（每 20 秒一行，含 temp/temp_avg/perf/load/cap/action/throttled/fallback）与 `night-latest.log`。
+日志：`<home>\bin\nightmode\logs\night-YYYY-MM-DD.jsonl`（每 20 秒一行，含 temp/temp_avg/perf/load/cap/action/throttled/fallback）与 `night-latest.log`。
 
 ## 控制算法
 
@@ -79,7 +79,7 @@ Start-ScheduledTask -TaskName _NightCpu_Start
 - 设备：`麦克风 (USB PnP Sound Device)`，WASAPI，48 kHz，关闭音效后为 1 声道。
 - **必须在 设置 > 系统 > 声音 > 麦克风 > 音频增强 = 关**。原为 `Voice Clarity`，它把安静风扇当噪声门掉，录音会出现 -150 dBFS 数字静音，只偶尔“开闸”1 秒。关闭后底噪稳定在 band -62 dB / RMS -49 dBFS。
 - 麦克风采集音量原为 **0.0**（不是静音，是 scalar=0），录音只有 -79 dBFS；已调到 100。重装/换口后先查音量和音效。
-- 工具：`C:\Users\WU\bin\nightmode\fan_noise.py`；依赖 numpy/scipy/sounddevice（已装 user site）。
+- 工具：`<home>\bin\nightmode\fan_noise.py`；依赖 numpy/scipy/sounddevice（已装 user site）。
 
 ### 算法
 
@@ -110,7 +110,7 @@ Start-ScheduledTask -TaskName _NightCpu_Start
 ### 工具命令
 
 ```powershell
-cd C:\Users\WU\bin\nightmode
+cd <home>\bin\nightmode
 python fan_noise.py list
 python fan_noise.py level --seconds 20
 python fan_noise.py monitor --duration 60 --interval 5
@@ -165,7 +165,7 @@ python fan_noise.py fit --csv mic\fan_calibration_XXXX.csv --levels 6 --feature 
 ## 维护
 
 - 改窗口/目标温度：只改 `power_policy.json` 的 `cpu_night`，无需改脚本；重启任务生效。
-- 换机器：复制 `C:\Users\WU\bin\nightmode` 整个目录 + 安装 PawnIO + 以提权运行 `-Action install`；先跑 `calibrate.ps1` 重新标定。
+- 换机器：复制 `<home>\bin\nightmode` 整个目录 + 安装 PawnIO + 以提权运行 `-Action install`；先跑 `calibrate.ps1` 重新标定。
 - **白天标定前必须先 `-Action stop`**：否则标定脚本与夜间控制器会互相覆盖 `PROCTHROTTLEMAX`，数据作废。`calibrate.ps1` 已加检测，发现 `state/power_original.json` 存在会直接退出。
 - 设备驱动黑名单变化时，优先升级 LHM/PawnIO，不要退回 WinRing0。
 - 与 `power_policy.json` 的 WOL 窗口相互独立：WOL 仍是 23:00–06:40，CPU 静音是 23:30–06:40。

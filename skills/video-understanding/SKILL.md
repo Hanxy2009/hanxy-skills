@@ -83,7 +83,7 @@ dossier.md          ★ 视频档案 —— agent 从这里开始阅读
 - **--at 时间别超视频总长**：时间点（秒）超过视频时长会直接 RuntimeError 抽帧失败；换算时先 ffprobe 确认时长
 - **外语/双语授课视频**：转写里英文单词噪声极大（同音、连读误写，如"海獭→海塔""meal kits→Milkase""forbidding→verbiting"），正式提取知识点时**必须按转写时间戳回帧核对屏上原文**，并建 ASR 校正表随产物归档
 - **升级 large-v3 的三个坑**（2026-10-05 实测，RTX 3060 12GB）：
-  1. 首跑下载会走 hf.co 的 **xet 协议报 401**（hf-mirror 代理不了 cas-server.xethub.hf.co）→ 预下载时加 `HF_ENDPOINT=https://hf-mirror.com HF_HUB_DISABLE_XET=1`，且模型会落到 `C:\Users\MSI\.cache\huggingface` 而非 WHISPER_MODEL_ROOT，**下载完手动 mv 到 whisper-models 目录**，跑批时加 `HF_HUB_OFFLINE=1`
+  1. 首跑下载会走 hf.co 的 **xet 协议报 401**（hf-mirror 代理不了 cas-server.xethub.hf.co）→ 预下载时加 `HF_ENDPOINT=https://hf-mirror.com HF_HUB_DISABLE_XET=1`，且模型会落到 `<home>\.cache\huggingface` 而非 WHISPER_MODEL_ROOT，**下载完手动 mv 到 whisper-models 目录**，跑批时加 `HF_HUB_OFFLINE=1`
   2. 速度 **8.7-12.7x 实时**（small 的 22x 降一半多），英文术语识别明显更好（forbidding/can't resist/runway 等实测从 0 命中到命中），但同音字错（海獭→海棠）依旧——回帧核对不可省
   3. 桌面常态占用 ~8GB 显存时 large-v3 勉强塞进 11.7/12GB 能跑；若 OOM 再降 medium
 - **与 resource-watchdog 的冲突**（2026-10-05 事故）：长跑转写管线 python（GPU 推理时 CPU 空闲）会被 watchdog 判为"脚本残留"（孤儿+空闲+无socket，存活≥15min）直接清掉，批量任务无声死亡（退出码15）。**长批量前**把 `python.exe`/`ffmpeg.exe` 临时写进 `resource-watchdog/configs/keep.txt` 并重启 watchdog（改名单须重启生效），完毕后恢复名单再重启

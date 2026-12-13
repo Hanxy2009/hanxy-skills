@@ -69,7 +69,7 @@ cp hooks/model_prompt_patch.py ~/.zcode/hooks/
 cp packs/*.md ~/.zcode/model-packs/
 # 把 hooks/config-snippet.json 的 events 段并入 ~/.zcode/cli/config.json
 # 自测：
-echo '{"hook_event_name":"SessionStart","model":"8stoken/qwen3.8-flash"}' | python -I ~/.zcode/hooks/model_prompt_patch.py
+echo '{"hook_event_name":"SessionStart","model":"<upstream>/qwen3.8-flash"}' | python -I ~/.zcode/hooks/model_prompt_patch.py
 
 # L2 agent
 cp agents/*.md ~/.zcode/agents/

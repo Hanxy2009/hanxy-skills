@@ -14,7 +14,7 @@ description: 玩客云文件库 API Key 网关 apihub 的定案与运维——�
 | 数据源 | `/mnt/usb` 直读（不代理 filehub：key 范围落盘前强制、容器挂了不影响） |
 | Key | `ocapi_`+256bit 随机；**只存 SHA-256**；明文仅创建/换发时显示一次 |
 | Key 策略 | 目录范围(roots 前缀)、perm ro/rw、valid_from/expires_at（永久=空）、ip_allow、rate_limit(次/分)、max_upload_mb、enabled |
-| 通道 | v6 直达 `http://[GUA]:8096`（快，约 3 天漂）；**v6-TLS `https://[GUA]:8443`（2026-11-20，快+加密，客户端 pin 证书指纹）**；固定域名 `https://onecloud.taildd411c.ts.net:10000`（funnel，慢，管理/小文件）；LAN `http://<lan-ip>:8096`；CF api 隧道（标准 CA HTTPS，URL 随重启变，读 public.json `api` 字段）；`GET /api/v1/endpoint.json` 免 key 自动探测（每通道带 tls 字段+pin） |
+| 通道 | v6 直达 `http://[GUA]:8096`（快，约 3 天漂）；**v6-TLS `https://[GUA]:8443`（2026-11-20，快+加密，客户端 pin 证书指纹）**；固定域名 `https://<pi-node>.<tailnet>.ts.net:10000`（funnel，慢，管理/小文件）；LAN `http://<lan-ip>:8096`；CF api 隧道（标准 CA HTTPS，URL 随重启变，读 public.json `api` 字段）；`GET /api/v1/endpoint.json` 免 key 自动探测（每通道带 tls 字段+pin） |
 | TLS | apihub 原生双监听（8096 明文 + 8443 TLS 同进程）；自签 EC P-256 3650 天 `/opt/apihub/tls/api.{pem,key}`；SPKI pin `sha256//xrihny+Yph+ZqPQUnNNisTX7nPE3nnHiQzUmTelf9NE=`；证书指纹 `9707AFD99BD118317C553C863C5A166C05CD6303F951D80948C72B9B9250D576`；OCGuard 已放行 8443（`.bak-20261120-tls`） |
 | Agent 接入包 | 本地明文版 `tools/apihub/onecloud-api-access-kit.md`（front-matter 机器可读：key/全通道/pin/过期/FAQ）；云端脱敏版 `output:apihub/onecloud-api-access-kit.cloud.md`；现用 key=agent-kit-20261120（rw 全库 90 天，2027-02-18 到期，id k_984aa6b8d6） |
 | 后台 | `http://<lan-ip>:8096/admin/` 或 Tailnet `<ts-ip>:8096/admin/`；**仅可信源**（RFC1918/100.64/10/loopback/fe80），公网经 funnel 一律 403（XFF 裁决，实测留痕） |
@@ -64,6 +64,6 @@ python3 /opt/apihub/verify_apihub.py --base http://127.0.0.1:8096 \
 ## 相关
 
 - 云库：`skill:tool/wky-file-hub`（网页端 filehub/entry-gateway/oc-auth）、`skill:general/public-file-transfer`（IP 认证三层/dropgate/OCGuard 配方）
-- 本机：`C:\Users\WU\.zcode\skills\apihub\assets\`（源码+验证+部署+admin_tool+README+复盘）
+- 本机：`<home>\.zcode\skills\apihub\assets\`（源码+验证+部署+admin_tool+README+复盘）
 
 - 全场景调用指南（2026-11-19）：云库 `output:portal-sso/玩客云文件管理界面与API调用指南-v2.md`（apihub 为机器接入首选通道；发 Key 流程见本 skill「发 Key 流程」节）

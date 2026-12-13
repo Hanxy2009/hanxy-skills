@@ -18,9 +18,9 @@ metadata:
 ## 三层根治（2026-11-04 已落地）
 
 1. **配置收敛（治本）**：`~/.zcode/cli/config.json` → `mcp.servers.chrome-devtools.enabled: false`。效果：新会话不再自动 spawn（已实测：无头新会话零新增）。要用时 `/mcp connect chrome-devtools` 临时连。**已备份** `config.json.bak-mcpfix`。reaper（REAPER DAW 控制）未动，按需自行启用同样道理
-2. **看门狗脚本（兜底）**：`C:\Users\WU\bin\mcp-stale-reaper.ps1`——每类 MCP 模式只保留"最新一棵树"（root=父不在匹配集内的进程；root+其匹配子孙=树），其余与死父孤儿全清。带 `-DryRun`；日志 `bin\mcp-stale-reaper.log`
+2. **看门狗脚本（兜底）**：`<home>\bin\mcp-stale-reaper.ps1`——每类 MCP 模式只保留"最新一棵树"（root=父不在匹配集内的进程；root+其匹配子孙=树），其余与死父孤儿全清。带 `-DryRun`；日志 `bin\mcp-stale-reaper.log`
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\WU\bin\mcp-stale-reaper.ps1 [-DryRun] [-Patterns chrome-devtools-mcp,reaper]
+   powershell -NoProfile -ExecutionPolicy Bypass -File <home>\bin\mcp-stale-reaper.ps1 [-DryRun] [-Patterns chrome-devtools-mcp,reaper]
    ```
    ⚠️ 编写坑：PowerShell 5.1 按 ANSI 读 .ps1，脚本内**勿写中文**（UTF-8 无 BOM 会被读坏）；分组逻辑必须"先建树再分组"，按"父 PID"分组会把共父的多个 launcher 误归一组误杀
 3. **计划任务（保活）**：`schtasks /tn McpStaleReaper` 每 30 分钟跑一次（查询/删除 `schtasks /query|/delete /tn McpStaleReaper`）
@@ -59,7 +59,7 @@ Get-CimInstance Win32_Process | ? { $_.Name -match 'ZCode|node' } |
 - 强杀只留 "not shut down cleanly" 提示（Electron 常规，无碍）
 
 **两个调度任务（schtasks/注册表任务均 Interactive 桌面会话）**：
-1. `ZcodeWorkdayRestart`：周一至周六 09:15 跑 `C:\Users\WU\bin\zcode-restart.ps1`（杀全部 ZCode.exe 树→清孤儿 MCP→Start-Process 重拉→90s 内确认 ≥5 进程回来；日志 `bin\zcode-restart.log`；带 -StartWhenAvailable 漏跑补偿）
+1. `ZcodeWorkdayRestart`：周一至周六 09:15 跑 `<home>\bin\zcode-restart.ps1`（杀全部 ZCode.exe 树→清孤儿 MCP→Start-Process 重拉→90s 内确认 ≥5 进程回来；日志 `bin\zcode-restart.log`；带 -StartWhenAvailable 漏跑补偿）
 2. `McpStaleReaper`：每 30 分钟跑 `mcp-stale-reaper.ps1`（默认双模式：chrome-devtools-mcp + twelvetake-reaper-mcp，每类保最新 1 棵树）
 
 **reaper MCP 同样泄漏（当晚新发现）**：twelvetake-reaper-mcp.exe 是三层链树（exe→venv python→系统 python，每棵 ≈10-70MB），一晚 8-9 棵 ≈340MB——同一条会话 spawn 不回收路径，看门狗已覆盖。音乐工作时若遇通道断开，重连会话即自动 respawn 新树

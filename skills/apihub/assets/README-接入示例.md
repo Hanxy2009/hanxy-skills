@@ -6,7 +6,7 @@
 
 | 通道 | 网址 | 适用 |
 |---|---|---|
-| 固定域名（推荐起步） | `https://onecloud.taildd411c.ts.net:10000` | 任何网络可用；带宽小（管理/小文件/脚本） |
+| 固定域名（推荐起步） | `https://<pi-node>.<tailnet>.ts.net:10000` | 任何网络可用；带宽小（管理/小文件/脚本） |
 | 公网 IPv6 直达 | `http://[2408:832e:6490:8a41::1000]:8096` | 大文件（上行快）；前缀约 3 天一变，可自动探测 |
 | 内网直连 | `http://<lan-ip>:8096` | 家庭 LAN |
 
@@ -22,7 +22,7 @@ X-API-Key: <API Key>
 ## 3. curl 示例
 
 ```bash
-B="https://onecloud.taildd411c.ts.net:10000"   # 或 v6/内网网址
+B="https://<pi-node>.<tailnet>.ts.net:10000"   # 或 v6/内网网址
 K="你的API Key"
 
 # 我是谁（看这个 Key 的权限/范围/剩余有效期）
@@ -48,7 +48,7 @@ curl -s -X POST -H "Authorization: Bearer $K" "$B/api/v1/move?from=/devices/手�
 
 ```python
 import requests
-B = "https://onecloud.taildd411c.ts.net:10000"
+B = "https://<pi-node>.<tailnet>.ts.net:10000"
 H = {"Authorization": "Bearer 你的API Key"}
 
 items = requests.get(B + "/api/v1/list", params={"path": "/devices", "depth": 1}, headers=H).json()["entries"]

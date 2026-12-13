@@ -8,7 +8,7 @@ Actions:
   auto    - start if inside the night window, otherwise stop/restore
   install - register scheduled tasks (23:30 start, 06:40 stop, boot check)
   uninstall - remove scheduled tasks
-All log/config files live under C:\Users\WU\bin\nightmode.
+All log/config files live under <home>\bin\nightmode.
 #>
 param(
     [ValidateSet('start', 'stop', 'status', 'auto', 'install', 'uninstall')]
@@ -18,7 +18,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $Base = $PSScriptRoot
-if (-not $Base) { $Base = 'C:\Users\WU\bin\nightmode' }
+if (-not $Base) { $Base = '<home>\bin\nightmode' }
 $StateDir = Join-Path $Base 'state'
 $LogDir = Join-Path $Base 'logs'
 New-Item -ItemType Directory -Force -Path $StateDir, $LogDir | Out-Null
@@ -29,7 +29,7 @@ $ThrottleFile = Join-Path $StateDir 'throttled.json'
 $MicPidFile = Join-Path $StateDir 'mic.pid'
 $FanLevelFile = Join-Path $StateDir 'fan_level.json'
 $LatestLog = Join-Path $LogDir 'night-latest.log'
-$PolicyFile = 'C:\Users\WU\bin\power_policy.json'
+$PolicyFile = '<home>\bin\power_policy.json'
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 
 # ---------- defaults / config ----------

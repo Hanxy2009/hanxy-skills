@@ -11,7 +11,7 @@ metadata:
 
 ## 本机现状
 
-- **版本**：`@deepseek-ai/dsh` 0.2.1-rc.5（npm `latest`；alpha=0.2.2-alpha.3 不用），全局 npm 装于 `C:\Users\WU\AppData\Roaming\npm`
+- **版本**：`@deepseek-ai/dsh` 0.2.1-rc.5（npm `latest`；alpha=0.2.2-alpha.3 不用），全局 npm 装于 `<home>\AppData\Roaming\npm`
 - **模型**：内置 provider `deepseek-official`→`deepseek`（api.deepseek.com）；可用模型 `deepseek-flash`（V4.1-Flash，1M ctx，支持图片）、`deepseek-v4-pro`（纯文本）。默认已配 deepseek-flash
 - **数据目录**：`~/.dsh/`（.env、.credentials.yaml、profiles/、sessions/、skills/ junction、AGENTS.md）
 
@@ -45,8 +45,8 @@ echo "任务" | dsh headless -       # stdin 读任务
 
 ## skills 全量共享（已建成）
 
-- `C:\Users\WU\.dsh\skills` = junction → `C:\Users\WU\.zcode\skills`（193 个热同步）
-- `C:\Users\WU\.dsh\AGENTS.md` = 复制自 `C:\Users\WU\.zcode\AGENTS.md`（6.5KB<64KB 预算；**zcode 侧改完要手动 cp 同步**）
+- `<home>\.dsh\skills` = junction → `<home>\.zcode\skills`（193 个热同步）
+- `<home>\.dsh\AGENTS.md` = 复制自 `<home>\.zcode\AGENTS.md`（6.5KB<64KB 预算；**zcode 侧改完要手动 cp 同步**）
 - dsh skill 根探测顺序：`<cwd>/.dsh/skills`、`<cwd>/.agents/skills`、agentsHome、`~/.dsh/skills`
 
 ## web 手机远控（已验证）
@@ -63,11 +63,11 @@ dsh web --host <具体IP> --port 8790 --no-open   # 拒绝通配地址（防 RCE
 
 - **zcode→dsh**（已验证）：Bash/shell 里直接 `dsh headless "<子任务>"`，DeepSeek 干活回传
 - **dsh→zcode**（已验证）：
-  - 包装命令已建：`C:\Users\WU\bin\zcode.cmd`（cmd/PS 用）+ `C:\Users\WU\bin\zcode`（Git Bash 用）→ 内部调 `"C:\Program Files\ZCode\resources\glm\zcode.cjs"`
+  - 包装命令已建：`<home>\bin\zcode.cmd`（cmd/PS 用）+ `<home>\bin\zcode`（Git Bash 用）→ 内部调 `"C:\Program Files\ZCode\resources\glm\zcode.cjs"`
   - 无头：`zcode -p "任务" --no-color`（--mode 默认 yolo；另有 --json/--attach/--cwd/--resume <sess_>/-c）
   - ⚠️ **安全姿势**：从别的 agent 宿主里调 zcode 必须剥离宿主管道变量并显式指 home，否则 exit=1 甚至把 114MB home（含 credentials）迁移进 cwd：
     ```bash
-    env -u ZCODE_OFFICIAL_ENDPOINT ZCODE_HOME='C:\Users\WU\.zcode' zcode.cmd -p "任务" --no-color
+    env -u ZCODE_OFFICIAL_ENDPOINT ZCODE_HOME='<home>\.zcode' zcode.cmd -p "任务" --no-color
     ```
   - cwd 下出现 `.zcode-home/` 即中招：整目录删除（含 credentials.json，防泄漏），再按安全姿势重跑
 - 分工建议：dsh=deepseek-flash（1M ctx/看图/便宜）跑长文与图像任务；zcode=GLM 跑本机编排与浏览器/UI 任务

@@ -633,8 +633,8 @@ import numpy as np, soundfile as sf, torch
 
 # ---- 沙箱环境（必须在 import torch 之前）----
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
-os.environ["PYTHONPYCACHEPREFIX"] = r"C:\Users\MSI\.trae-cn\work\pycache"   # 防 .pyc 写入被拦截
-os.environ["NUMBA_CACHE_DIR"]      = r"C:\Users\MSI\.trae-cn\work\numba_cache"  # 防 librosa/numba 死锁
+os.environ["PYTHONPYCACHEPREFIX"] = r"<home>\.trae-cn\work\pycache"   # 防 .pyc 写入被拦截
+os.environ["NUMBA_CACHE_DIR"]      = r"<home>\.trae-cn\work\numba_cache"  # 防 librosa/numba 死锁
 os.environ["HF_HUB_OFFLINE"]       = "1"
 os.environ["TRANSFORMERS_OFFLINE"] = "1"
 

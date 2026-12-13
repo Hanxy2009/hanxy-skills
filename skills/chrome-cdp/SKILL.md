@@ -41,7 +41,7 @@ py -3 "<skill目录>\cdp.py" evalfile "/devtools/page/<id>" "<js文件>"
 
 ```python
 import sys, json
-sys.path.insert(0, r"C:\Users\WU\.zcode\skills\chrome-cdp")
+sys.path.insert(0, r"<home>\.zcode\skills\chrome-cdp")
 from cdp import WS
 ws = WS("127.0.0.1", 9222, "/devtools/page/<id>")
 ws.send_text(json.dumps({"id": 1, "method": "Page.reload", "params": {"ignoreCache": True}}))

@@ -5,7 +5,7 @@ description: 本地工作站本地 Qwen4 统一 API 网关（:18805，FastAPI）
 
 # qwen4api-gateway：本地 Qwen4 统一网关（2026-12-07 版）
 
-代码与数据：`C:\Users\WU\bin\qwen4api\`（qwen4api.py / weights.json / keys.json / admin.key / usage.jsonl）。
+代码与数据：`<home>\bin\qwen4api\`（qwen4api.py / weights.json / keys.json / admin.key / usage.jsonl）。
 后端：MSI Strata :8085（见 skill `strata-local-llm`）。完整协议：`docs/qwen4api-protocol.md`（已上云）。
 
 ## 为什么存在（口径结论，别重新调研）
@@ -20,8 +20,8 @@ description: 本地工作站本地 Qwen4 统一 API 网关（:18805，FastAPI）
 
 ## 启动/接入
 ```bat
-python C:\Users\WU\bin\qwen4api\qwen4api.py serve --port 18805    :: 常驻豁免进程
-python C:\Users\WU\bin\qwen4api\qwen4api.py key add <名> [日上限]  :: 明文只显示一次
+python <home>\bin\qwen4api\qwen4api.py serve --port 18805    :: 常驻豁免进程
+python <home>\bin\qwen4api\qwen4api.py key add <名> [日上限]  :: 明文只显示一次
 ```
 OpenAI SDK 直接设 `base_url=http://127.0.0.1:18805/v1`，密钥填 `key add` 返回的 q4a- 字符串；
 文字+图片：content 数组 `{"type":"image_url","image_url":{"url":"data:image/png;base64,..."}}`。

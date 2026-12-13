@@ -51,7 +51,7 @@ git clone --depth 1 --single-branch -b <默认分支> https://github.com/<owner>
 国内可达、速度稳定，是经实战验证的最可靠方案。使用本 skill 自带的脚本：
 
 ```bash
-python "C:/Users/MSI/.workbuddy/skills/github-downloader/scripts/download_via_jsdelivr.py" <owner/repo> <目标目录> [分支，默认main]
+python "<home>/.workbuddy/skills/github-downloader/scripts/download_via_jsdelivr.py" <owner/repo> <目标目录> [分支，默认main]
 ```
 
 原理：

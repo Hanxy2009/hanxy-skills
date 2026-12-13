@@ -20,7 +20,7 @@ Docker Desktop 启动时不再全量拉起容器；按需用分组脚本启动�
 
 ## 脚本用法
 
-全路径：`C:\Users\MSI\.zcode\skills\docker-selective-start\scripts\docker_pick.py`（零依赖，仅标准库 + docker CLI）
+全路径：`<home>\.zcode\skills\docker-selective-start\scripts\docker_pick.py`（零依赖，仅标准库 + docker CLI）
 
 | 命令 | 作用 |
 |---|---|

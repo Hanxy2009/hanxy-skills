@@ -66,7 +66,7 @@ os._exit(0)                        # 坑4：绕过关停挂起
 
 ### OpenCLI 2.0.1
 - 安装：`npm i -g @jackwener/opencli`；扩展从 GitHub Release `v2.0.1` 的 `opencli-extension-v1.0.26.zip` 下载，解压后 `chrome://extensions` → 开发者模式 → Load unpacked。
-- **Chrome 154 稳定版忽略 `--load-extension`**：要么用 Chrome for Testing（本机 `C:\Users\MSI\.agent-browser\browsers\chrome-154.0.8037.92\chrome.exe`，脚本 `deploy-test/opencli/manage_chrome.ps1`），要么在日常 Chrome 手动加载扩展。
+- **Chrome 154 稳定版忽略 `--load-extension`**：要么用 Chrome for Testing（本机 `<home>\.agent-browser\browsers\chrome-154.0.8037.92\chrome.exe`，脚本 `deploy-test/opencli/manage_chrome.ps1`），要么在日常 Chrome 手动加载扩展。
 - `opencli doctor` 成功标志：`extensionConnected:true`、`extensionVersion:1.0.26`、`profiles[].extensionCompatRange:>=1.7.0`、170 个 site adapter。
 - 实测耗时：HN top 5 4.3s；B站热榜 7.2s；GitHub Trending 2.2s；B站搜索 `web read` 9.1s/47.7KB；本地页 open 2.9s、state 1.2s、fill/click/get/close 各约 1.1–1.4s、screenshot 1583×938。
 - 交互原语：fill/click/check/select/跳转/get text/get url/eval/extract/screenshot 全部通过（本地表单实测）。
@@ -80,12 +80,12 @@ os._exit(0)                        # 坑4：绕过关停挂起
 - 坑：① 私有 IP 默认阻断（SSRF），本地测试加 `--allow-private-network`；② `fetch --stealth` 的 HTTP 头仍是 Linux Chrome 145（bug），只有 `serve --stealth` 才把 JS+HTTP 一致伪装成 Windows Chrome 143；③ 默认（非 stealth）Windows 二进制也上报 Linux UA；④ `fetch -e` 结果在 `--dump text/markdown` 下不打印，要 eval 用 CDP/MCP；⑤ 不适合登录/支付/复杂 SPA 生产。
 
 ### bb-browser 当前状态（2026-10-20）
-- 启动器 `C:\Users\MSI\.workbuddy\bin\bb-browser.cmd` 指向不存在的 `binaries\node\versions\22.22.2\node.exe`（当前 Node 22.23.3）。
+- 启动器 `<home>\.workbuddy\bin\bb-browser.cmd` 指向不存在的 `binaries\node\versions\22.22.2\node.exe`（当前 Node 22.23.3）。
 - 直接用当前 Node 跑 CLI 能出版本，但 daemon 报 `Cannot find package '@bb-browser/shared'`；补 junction 后又报 `ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`（`@pinixai/hub-client/src/index.ts`）。
 - 结论：**bb-browser 当前不可用**，需重新 `pnpm install && pnpm build` 或按官方包重装；修好前不要把 bb-browser 当作可用基线。
 
 ## 待办/未竟
 
-- chrome-devtools MCP 已写入 `C:\Users\MSI\.zcode\cli\config.json`（servers: exa/xiaohongshu/zread/vision/reaper/chrome-devtools），**下次会话生效**；playwright-mcp 未装（同法可加：npx @playwright/mcp@latest）。
+- chrome-devtools MCP 已写入 `<home>\.zcode\cli\config.json`（servers: exa/xiaohongshu/zread/vision/reaper/chrome-devtools），**下次会话生效**；playwright-mcp 未装（同法可加：npx @playwright/mcp@latest）。
 - GLM 直连剥围栏 wrapper 未写（10 行级工作，需要时按坑 5 的绕行①实现）。
 - invisible-playwright-mcp 只验证了 `--help`，首次真实启动会拉 StealthFox 引擎（需预留时间/流量）。

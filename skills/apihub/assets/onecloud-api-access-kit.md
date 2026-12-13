@@ -30,7 +30,7 @@ channels:
     transport: WireGuard（Tailscale）
     when: 设备装了 Tailscale（推荐，零配置加密）
   - id: funnel-tls
-    url: "https://onecloud.taildd411c.ts.net:10000"
+    url: "https://<pi-node>.<tailnet>.ts.net:10000"
     transport: TLS 标准（Tailscale 边缘）
     when: 任意公网环境；域名永久固定；带宽 ~12KB/s，只跑管理/小文件
   - id: v6-tls
@@ -60,7 +60,7 @@ KEY="ocapi_9x4ixje-Ok8ltz4JPAnI9mTkMU8AOEqEZtD1f8RhzrM"
 # 内网：
 curl -s -H "Authorization: Bearer $KEY" http://<lan-ip>:8096/api/v1/whoami
 # 公网零配置（固定域名，慢但到哪都能用）：
-curl -s -H "Authorization: Bearer $KEY" https://onecloud.taildd411c.ts.net:10000/api/v1/whoami
+curl -s -H "Authorization: Bearer $KEY" https://<pi-node>.<tailnet>.ts.net:10000/api/v1/whoami
 # 公网高速（IPv6 + TLS，指纹 pin 自签证书；-k 跳 CA、--pinnedpubkey 认公钥，二者必须搭配）：
 curl -s -k --pinnedpubkey sha256//xrihny+Yph+ZqPQUnNNisTX7nPE3nnHiQzUmTelf9NE= \
   -H "Authorization: Bearer $KEY" "https://[2408:832e:6494:e221::1000]:8443/api/v1/whoami"
@@ -100,8 +100,8 @@ def req(base, path, data=None, method=None, timeout=60):
         return json.loads(x.read())
 
 # 用法示例
-print(req("https://onecloud.taildd411c.ts.net:10000", "/api/v1/whoami"))
-ep = req("https://onecloud.taildd411c.ts.net:10000", "/api/v1/endpoint.json")
+print(req("https://<pi-node>.<tailnet>.ts.net:10000", "/api/v1/whoami"))
+ep = req("https://<pi-node>.<tailnet>.ts.net:10000", "/api/v1/endpoint.json")
 v6 = next((c for c in ep["channels"] if c["id"] == "ipv6-tls"), None)
 if v6:
     print("v6 高速通道:", v6["url"])          # 大文件改走 v6["url"]（自动含最新 GUA）

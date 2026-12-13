@@ -1,6 +1,6 @@
 import json, os, glob, collections
 
-ROOT = r"C:\Users\WU\.zcode\cli\rollout"
+ROOT = r"<home>\.zcode\cli\rollout"
 files = sorted(glob.glob(os.path.join(ROOT, "model-io-*.jsonl")))
 recs = []
 for f in files:

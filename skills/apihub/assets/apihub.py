@@ -67,7 +67,7 @@ DEFAULT_CONFIG = {
     "rate_limit_default": 120,        # req/min
     "max_upload_mb_default": 256,
     "upload_hard_cap_mb": 2048,
-    "funnel_url": "https://onecloud.taildd411c.ts.net:10000",
+    "funnel_url": "https://<pi-node>.<tailnet>.ts.net:10000",
     "fast_channel_note": "v6 直达速度快（大文件）；funnel 域名固定（脚本/管理）",
     # TLS 高速公网通道（2026-11-20）：自签证书，客户端 pinned pubkey 校验（pin 非机密可公开分发）
     "tls_port": 8443,

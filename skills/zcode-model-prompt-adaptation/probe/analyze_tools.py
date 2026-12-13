@@ -1,6 +1,6 @@
 import json, os, glob, collections, re
 
-ROOT = r"C:\Users\WU\.zcode\cli\rollout"
+ROOT = r"<home>\.zcode\cli\rollout"
 recs = []
 for f in glob.glob(os.path.join(ROOT, "model-io-*.jsonl")):
     for line in open(f, encoding="utf-8", errors="replace"):

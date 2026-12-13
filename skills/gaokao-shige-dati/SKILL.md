@@ -7,15 +7,15 @@ description: 高考古代诗歌鉴赏答题技法的调研-验证-迭代流水�
 
 ## 产物基线（v1.0 真题验证 → v1.1 题库训练 → 作答方案 v1，2026-10-31）
 
-- **最终交付《高三诗歌作答方案 v1》**（`C:\Users\WU\qbank-wu\07_高三诗歌作答方案_v1.md`，云端 outputs/edu/gaokao-shige-fangan-v1）：全局作战图+六大题型单元（标志词/思考导引/公式/采分点/术语/例题精讲带批注）+选择题五查+比较类专节+术语总库+实战示范+失分十条。学生用版转 PPT/DOCX 时按用户偏好（16:9、每页一题、题目答案顺序动画）走 exercise-ppt-generator。
+- **最终交付《高三诗歌作答方案 v1》**（`<home>\qbank-wu\07_高三诗歌作答方案_v1.md`，云端 outputs/edu/gaokao-shige-fangan-v1）：全局作战图+六大题型单元（标志词/思考导引/公式/采分点/术语/例题精讲带批注）+选择题五查+比较类专节+术语总库+实战示范+失分十条。学生用版转 PPT/DOCX 时按用户偏好（16:9、每页一题、题目答案顺序动画）走 exercise-ppt-generator。
 
 - 模板 v1.1（当前版）：v1.0 全部内容 + 选择题五查清单（手法有据/手法方向/情感定性词/内容概括词/细节推断）+ 四项全检流程 + 主观题 2 修订（咏物诗"对物直接情感"拆层、比较题"写作目的归结"）。
 - 训练实测（本机 qbank-wu，100 组古诗题）：选择题 86/94=91.5%；主观抽样 12 题≈96%。核心教训：4/8 选择错题源于"找到一个可疑项就停"。
-- 产物：远程工作站 `shige-dati/01-03`（v0.1框架/验证记录/v1.0）；本地工作站 `C:\Users\WU\qbank-wu\`（04_v1.1、05_训练报告、SQLite 题库 479 题、scripts/）。云端 outputs/edu 有 v1.0 与验证记录副本。
+- 产物：远程工作站 `shige-dati/01-03`（v0.1框架/验证记录/v1.0）；本地工作站 `<home>\qbank-wu\`（04_v1.1、05_训练报告、SQLite 题库 479 题、scripts/）。云端 outputs/edu 有 v1.0 与验证记录副本。
 
 ## 本机题库 qbank-wu（本地工作站，2026-10-31 建成）
 
-- 路径 `C:\Users\WU\qbank-wu\`：`qbank_wu.db`（SQLite+FTS5，479 题：古诗193/默写作文31/数学55/物理70/化学50/生物80）+ `data/*_questions.jsonl`（交换格式，可导入 qbank-studio）+ scripts/（parse_docx/build_db/export_train）+ train/（分片/作答/评分）。
+- 路径 `<home>\qbank-wu\`：`qbank_wu.db`（SQLite+FTS5，479 题：古诗193/默写作文31/数学55/物理70/化学50/生物80）+ `data/*_questions.jsonl`（交换格式，可导入 qbank-studio）+ scripts/（parse_docx/build_db/export_train）+ train/（分片/作答/评分）。
 - 学科网 DOCX 解析器要点（踩坑全集）：
   - 状态机 SECTION/ANSWER/ANALYSIS；【答案】tag 到达时若上组未落库先 flush（防材料直入组截断导致**答案串位**）；fallback 分配前校验答案块题号与组题号邻接，**宁空勿错**。
   - "N．本题考查"=详解回指非新题；题号正则 `(\d{1,3})[．.](?!\d)` 防小数/年份；作文组禁题号切组；古诗类文件用 `--analysis-exit read`。

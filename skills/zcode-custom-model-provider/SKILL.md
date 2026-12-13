@@ -15,10 +15,10 @@ ZCode 桌面端读取 `provider_config.json`，路径由 `dataBaseDir` 决定：
 
 - 默认：`C:\Users\<user>\.zcode\v2\provider_config.json`
 - 远程工作站（2026-10 起）：`setting.json` 里 `dataBaseDir = I:\AI` → 真源是 `I:\AI\.zcode\v2\provider_config.json`
-- 本地工作站（2026-10-31）：无 dataBaseDir 重定向，真源即默认 `C:\Users\WU\.zcode\v2\provider_config.json`
+- 本地工作站（2026-10-31）：无 dataBaseDir 重定向，真源即默认 `<home>\.zcode\v2\provider_config.json`
 - 判断方法：看 `.zcode\v2\runtime\provider\windows-x86_64\` 最新版本号目录在哪个盘、`logs\YYYY-MM-DD.log` 是否在更新
 
-`C:\Users\MSI\.zcode\v2` 里的旧副本改了不生效。改前先备份。
+`<home>\.zcode\v2` 里的旧副本改了不生效。改前先备份。
 
 headless CLI 默认按 `~/.zcode/v2` 解析，测试时要显式指定：
 
@@ -134,7 +134,7 @@ provider 规则示例（MiniMax）：
 
 **同步三件套**（`server-stack\cloud\` 下，幂等、自动备份目标机原配置）：
 1. `sync_models_msi.py`：合并 provider 规则（保留目标机独有 provider）→ 原子替换；
-   同步 `~/.config/{8stoken_max,dashscope,stepfun}` 与 `model-packs`；远端只回计数不回密钥。
+   同步 `~/.config/{<upstream>_max,dashscope,stepfun}` 与 `model-packs`；远端只回计数不回密钥。
 2. `sync_skills_msi.py`：按清单补缺失 skill（已存在的跳过，避免覆盖目标机本地改动）。
 3. `verify_models_msi.py`：**在目标机本机**用其自己的密钥做最小真实调用（/models、1-token chat、
    Anthropic messages、生图/生视频供应商模型列表），只打印 PASS/FAIL 与模型名。
@@ -217,15 +217,15 @@ reasoningLevel == "disabled" || reasoningLevel == "none" || reasoningLevel == "o
 
 ### app-server 探活脚本模式（修 stdin EOF 坑）
 
-`timeout N node zcode.cjs app-server --stdio < requests.jsonl` 会因 stdin 读尽即 EOF 而在响应返回前退出（报 `Protocol input closed`），`(cat ...; sleep N) |` 也可能因 grep 过滤踩空。**可靠做法**：node 子进程 spawn，等 4s ready 再按 id 发请求/等响应（见工作区 `probe_client.mjs`，用法 `node probe_client.mjs <modelId>...`，多模型顺序探活，实测三模型各 ~30-60s）。本地工作站脚本留存：`C:\Users\WU\.zcode\workspace\1794409783392-9999bcbb-3834-428d-a24b-e0520a9ce4c4\probe_client.mjs`。
+`timeout N node zcode.cjs app-server --stdio < requests.jsonl` 会因 stdin 读尽即 EOF 而在响应返回前退出（报 `Protocol input closed`），`(cat ...; sleep N) |` 也可能因 grep 过滤踩空。**可靠做法**：node 子进程 spawn，等 4s ready 再按 id 发请求/等响应（见工作区 `probe_client.mjs`，用法 `node probe_client.mjs <modelId>...`，多模型顺序探活，实测三模型各 ~30-60s）。本地工作站脚本留存：`<home>\.zcode\workspace\1794409783392-9999bcbb-3834-428d-a24b-e0520a9ce4c4\probe_client.mjs`。
 
 ### Git Bash curl 中文乱码坑（本机）
 
 Git Bash 里 curl `-d '{"content":"中文"}'` 发出的 UTF-8 会被模型端判为乱码（模型自述"garbled bytes"）。**中文请求体一律先写 UTF-8 文件再 `-d @file.json`**。
 
-## 8sToken 使用策略（2026-11-15 定稿，硬性，本地工作站默认模型）
+## <upstream> 使用策略（2026-11-15 定稿，硬性，本地工作站默认模型）
 
-**默认模型 = `claude-opus-5-5` @ 8stoken-claude provider（毛子满血低价 5.5，与 Claude满血 0.6x 同渠道）**。三 provider 已接入：`8stoken-claude`（13 claude）/ `8stoken`（46 模型全分组，剔 gemini）/ `8stoken-codex`（8 gpt）。key 存 `bench/8stoken_key_*.txt`。
+**默认模型 = `claude-opus-5-5` @ <upstream>-claude provider（毛子满血低价 5.5，与 Claude满血 0.6x 同渠道）**。三 provider 已接入：`<upstream>-claude`（13 claude）/ `<upstream>`（46 模型全分组，剔 gemini）/ `<upstream>-codex`（8 gpt）。key 存 `bench/<upstream>_key_*.txt`。
 
 ### 默认 + 2 个回退（附实测数据，2026-11-15 终极对决 35+ 发）
 
@@ -254,7 +254,7 @@ Git Bash 里 curl `-d '{"content":"中文"}'` 发出的 UTF-8 会被模型端判
 
 ## 喵牛通道使用策略（2026-11-14 定稿，硬性，每次任务自动适用）
 
-> **2026-11-15 下午复验（本地工作站）**：喵牛 opus-5-5 文本 9 探针 **8 个空文本**（TLOGIC/T8/T7/tfont 全空——200+空文本=上游死，勿当模型答错）、effort 无效（low 126.9s 空 / max 240s 挂）、stream 0 chunk 伪流、2×`upstream_circuit_open` 熔断——**文本能力全挂，仅视觉偶通，喵牛整体降级为应急**。opus 需求主用源改 **8sToken**（B7FM/0.6x 性价比 key：Veridrop 81/100 通过，本机 TLOGIC 蓝盒/T7 健康/T8 自报干净/审美 3/3·批评最具体/tfont 不点自透 Fraunces+思源宋，2.7-13.5s 稳定；BASE `https://8stoken.com/v1/chat/completions`，key 在 `1794409783392…/bench/8stoken_key_*.txt`；坑：纯文本消息 content 必须纯字符串，dict 格式报 `all messages have empty content`）。
+> **2026-11-15 下午复验（本地工作站）**：喵牛 opus-5-5 文本 9 探针 **8 个空文本**（TLOGIC/T8/T7/tfont 全空——200+空文本=上游死，勿当模型答错）、effort 无效（low 126.9s 空 / max 240s 挂）、stream 0 chunk 伪流、2×`upstream_circuit_open` 熔断——**文本能力全挂，仅视觉偶通，喵牛整体降级为应急**。opus 需求主用源改 **<upstream>**（B7FM/0.6x 性价比 key：Veridrop 81/100 通过，本机 TLOGIC 蓝盒/T7 健康/T8 自报干净/审美 3/3·批评最具体/tfont 不点自透 Fraunces+思源宋，2.7-13.5s 稳定；BASE `https://<upstream>.com/v1/chat/completions`，key 在 `1794409783392…/bench/<upstream>_key_*.txt`；坑：纯文本消息 content 必须纯字符串，dict 格式报 `all messages have empty content`）。
 
 - **默认模型 = `deepseek-v4.1-flash`，不是 opus-5-5**：掺水检测实锤 deepseek-v4.1-flash 是喵牛质量最好的经济通道（真身疑似 Claude 3.5 Sonnet，omni/审美/代码全绿、8.3s 最快、注入仅≈47 tok）；opus-5-5 已判定掺水降级（逻辑题 4/4 错、thinking 被剥、effort 无效、写通道挂），只用于短聊天/短代码。数学/逻辑推理用 `glm-5.3-flash` 补位（无注入）。
 - **每次调用先做 omni 探针（例行）**：套壳后端随时会换（11-11→11-14 opus 通道就被换过一次），每次会话**首次**调用喵牛前，先发固定小图 `bench/omni_test.png`（本地工作站 workspace）问「蓝框里的数字是多少？只答数字」——

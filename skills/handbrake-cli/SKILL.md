@@ -16,7 +16,7 @@
 2. `-Z` 预设名**大小写敏感**，含空格加引号；`-z` 列出全部预设（输出也在 stderr）
 3. 质量模式用 `-q`（RF 值，x264 22 / nvenc_h264 22 / nvenc_h265 26 附近），与 `-b` 码率模式二选一
 4. NVENC 速度档：`--encoder-preset fastest|faster|fast|medium|slow|slower|slowest`（x264/x265 是 ultrafast…placebo）；`--encoder-tune-list` / `--encoder-profile-list` 可查同族参数
-5. `--preset-import-gui` 可导入 GUI 建的预设（存于 `C:\Users\MSI\AppData\Roaming\HandBrake\presets.json`），之后 `-Z "我的预设"` 直接用
+5. `--preset-import-gui` 可导入 GUI 建的预设（存于 `<home>\AppData\Roaming\HandBrake\presets.json`），之后 `-Z "我的预设"` 直接用
 
 ## 常用命令模板
 

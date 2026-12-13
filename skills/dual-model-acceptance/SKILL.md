@@ -88,7 +88,7 @@ python "$SKILL/scripts/hydrogen_review.py" --prompt "描述这张图的构图/�
 python "$SKILL/scripts/omni_review.py"     --prompt "这段配音有没有爆音/齿音/响度问题" --audio take.wav --json
 ```
 
-氢返回 `HYDROGEN_UNAVAILABLE` 时：改用 omni，并在记录里写 `fallback_reason: "hydrogen model_not_found (8stoken max group)"`。
+氢返回 `HYDROGEN_UNAVAILABLE` 时：改用 omni，并在记录里写 `fallback_reason: "hydrogen model_not_found (<upstream> max group)"`。
 氢与 omni 都失败时：视觉回退 `ui-critic-qwen38`（ZCode 内视觉模型），音频回退纯 DSP 指标并判 `UNCERTAIN`，明确告知用户。
 
 ## 3. 完成验收（Post-flight）
@@ -210,16 +210,16 @@ python "$SKILL/scripts/acceptance.py" finish \
 | 角色 | 模型 ID | 通道/密钥 | 状态 |
 |---|---|---|---|
 | 默认验收 | `deepseek/deepseek-flash` | ZCode 当前模型（agent `verifier-deepseek`） | ✅ 可用 |
-| 视觉/高难咨询 | `8stoken-claude/claude-opus-5-5` | ZCode 8stoken provider（agent `consult-opus55`） | ✅ 可用 |
+| 视觉/高难咨询 | `<upstream>-claude/claude-opus-5-5` | ZCode <upstream> provider（agent `consult-opus55`） | ✅ 可用 |
 | 架构咨询 | `account:bigmodel-individual-coding-plan/GLM-5.4` | ZCode coding plan（agent `consult-glm54`） | ✅ 可用 |
 | 架构备选 | `zai-standard-api/GLM-5.4` | ZCode zai provider（`scorer-glm54zai`） | ✅ 可用 |
-| 视觉备选 | `8stoken/qwen3.8-flash` | ZCode 8stoken（`ui-critic-qwen38`） | ✅ 可用 |
-| 音频首选 | `gemini-4-hydrogen` | 8stoken **性价比分组** key：`EIGHTSTOKEN_API_KEY` 或 `<cred-dir>/8stoken_key.txt` | ⚠️ WU 当前只有 max 分组 key，`model_not_found`；有性价比 key 即自动启用 |
+| 视觉备选 | `<upstream>/qwen3.8-flash` | ZCode <upstream>（`ui-critic-qwen38`） | ✅ 可用 |
+| 音频首选 | `gemini-4-hydrogen` | <upstream> **性价比分组** key：`EIGHTSTOKEN_API_KEY` 或 `<cred-dir>/<upstream>_key.txt` | ⚠️ WU 当前只有 max 分组 key，`model_not_found`；有性价比 key 即自动启用 |
 | 视觉/音频复验 | `qwen3.8-omni-flash` | DashScope 兼容端点；key `~/.config/dashscope/api_key` | ✅ 文/图/音实测全绿 |
 
 **2026-12-08 探针事实**：
 
-- `~/.config/8stoken_max/api_key` 的 `/v1/models` 只有 32 个 Claude/GPT 系模型，**无 gemini、无 qwen**；氢请求返回 `model_not_found: 可用分组未配置模型 gemini-4-hydrogen`。
+- `~/.config/<upstream>_max/api_key` 的 `/v1/models` 只有 32 个 Claude/GPT 系模型，**无 gemini、无 qwen**；氢请求返回 `model_not_found: 可用分组未配置模型 gemini-4-hydrogen`。
 - `qwen3.8-omni-flash`：文本 1.8s、纯色图 3.4s、5s 440Hz 纯音 6.3s（1024 tokens）/21.8s（4096 tokens，含 reasoning），均正确描述内容。
 - omni 的频率读数不可信（440Hz 报"约 1000Hz"）；数值必须走 librosa/ffprobe。
 - `bl` CLI 已装（`bl omni --help`），可作为 omni 的备用调用方式。
@@ -234,7 +234,7 @@ python "$SKILL/scripts/acceptance.py" finish \
 
 1. **氢 `model_not_found` 不是模型名错**：是当前 key 的分组没配该模型；先 `GET /v1/models` 看真实可用列表，再决定降级或换 key。
 2. **"听到了"≠真听见**：探针必须要求描述具体内容并与已知真值对照；prompt 禁写"听不到就直说"的逃逸条款（qwen3.8 会顺杆答"听不到"造成假死）。
-3. **8stoken `usage.audio_tokens` 恒为 0**：不能当"真听了"的证据；用真值探针或内容描述验证。
+3. **<upstream> `usage.audio_tokens` 恒为 0**：不能当"真听了"的证据；用真值探针或内容描述验证。
 4. **omni 数值不可信**：BPM/调性/频率只做语义旁证；权威值用 librosa/ffprobe/频谱。
 5. **omni 偶发空对象/缺字段**：校验 `choices[0].message.content` 非空；空则重试一次，仍空判 UNCERTAIN。
 6. **长音频 >10min 严重退化**：必须分块 + 相对时间戳；不要整段硬塞。omni 的 reasoning 会吃 token（5s 音频实测约 1.4K completion），默认 `--max-tokens 4096`，长音频分块后再调大。

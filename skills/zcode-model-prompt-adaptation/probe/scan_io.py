@@ -1,6 +1,6 @@
 import json, os, glob, collections, statistics
 
-ROOT = r"C:\Users\WU\.zcode\cli\rollout"
+ROOT = r"<home>\.zcode\cli\rollout"
 files = glob.glob(os.path.join(ROOT, "model-io-*.jsonl"))
 print("files:", len(files))
 

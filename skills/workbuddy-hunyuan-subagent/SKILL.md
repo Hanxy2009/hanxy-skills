@@ -31,7 +31,7 @@ GET https://copilot.tencent.com/v2/update?platform=workbuddy-win32-x64-user
 ```
 - platform 可选值（Tauri/electron-builder 通道名）：`workbuddy-win32-x64-user` / `workbuddy-darwin-arm64` / `workbuddy-darwin-x64` / `workbuddy-linux-{x64,arm64}-{deb,rpm}`。
 - 国内站官网 www.workbuddy.cn、国际站 www.workbuddy.ai；前端 JS 只含 APK 直链（`download.codebuddy.cn/web/workbuddy/workbuddy-latest.apk`），exe/dmg 全走 /v2/update API。
-- **CDN 单连接限速 ~0.25MB/s、波动大、总包 ~470MB**：用多线程分片（已沉淀 `C:\Users\WU\bin\dl_wb_parallel.py`，16 分片×8 并发实测 ~1MB/s，断点续跑：已完整分片自动 skip）。
+- **CDN 单连接限速 ~0.25MB/s、波动大、总包 ~470MB**：用多线程分片（已沉淀 `<home>\bin\dl_wb_parallel.py`，16 分片×8 并发实测 ~1MB/s，断点续跑：已完整分片自动 skip）。
 - 坑：curl `--retry` 传输中途失败会**截断重来**而非续传；大文件必须用 -C - 或分片器。
 - 坑：旧下载任务的 bash 重试循环没杀干净会反复拉起新 curl 锁文件，`rm` 报 Device or resource busy 时先 TaskStop 任务链 + `taskkill //IM curl.exe //F`。
 
@@ -54,11 +54,11 @@ GET https://copilot.tencent.com/v2/update?platform=workbuddy-win32-x64-user
 1. **`Start-Process cmd -ArgumentList '/k','cd /d X && codebuddy'` 的 `&&` 会被转义吃掉**，窗口只显示「系统找不到指定的路径」且 codebuddy 不启动。改用 `-WorkingDirectory` 参数或直接启动 `codebuddy.cmd`。
 2. **启动后 TUI 黑屏但进程已退出**：检查 `~/.codebuddy/logs/<日期>/*.log` 尾部——若是 `AuthenticationRequiredError` + `ProcessExit code=0`，说明它在未登录时自我退出，不是崩溃。
 3. **已有多个残留 cmd/黑屏窗口时**：先用 EnumWindows 枚举标题定位真正的 TUI 窗口（标题通常是工作目录或 "CodeBuddy"），`ShowWindow(SW_RESTORE)` + `SetForegroundWindow` 前置，再用 `SendKeys` 发 `{ENTER}` 推进 TUI 步骤（后台模拟鼠标点击会被 Windows 前台锁定拦掉，键盘 SendKeys 对已前置窗口有效）。
-- 登录后先跑 `bash C:\Users\WU\bin\wb_probe.sh hy3` 验证免费通道。
+- 登录后先跑 `bash <home>\bin\wb_probe.sh hy3` 验证免费通道。
 
 ## 第五步：接入 ZCode（两条路线）
 - **路线 A（provider 直连）**：登录后用 `codebuddy -d api -p "..."` 抓实际请求的 endpoint+token；若是标准 OpenAI/Anthropic 兼容 + Bearer，按 skill `zcode-custom-model-provider` 配 `provider_config.json`（providerId 如 `workbuddy-hunyuan`）。
-- **路线 B（CLI 桥接，已落地）**：agent 定义 `C:\Users\WU\.zcode\agents\wb-hunyuan.md`（tools=[Bash,Read]，maxTurns=8），子代理用 `codebuddy -p --model hy3 --max-turns 4 "<任务>"` 执行；中文提示词先写 UTF-8 文件再 `$(cat)` 防 Git Bash 乱码。
+- **路线 B（CLI 桥接，已落地）**：agent 定义 `<home>\.zcode\agents\wb-hunyuan.md`（tools=[Bash,Read]，maxTurns=8），子代理用 `codebuddy -p --model hy3 --max-turns 4 "<任务>"` 执行；中文提示词先写 UTF-8 文件再 `$(cat)` 防 Git Bash 乱码。
 - 免费额度保护契约：单任务 CLI 调用 ≤3 次、每次 ≤4 turn、失败 2 次换法不重试、限额报错如实上报。
 
 ## 内存与权限

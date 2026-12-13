@@ -36,8 +36,8 @@ Harness 权益 = **百炼 AgentStudio 官方 MCP 服务**的每月免费额度 +
 
 ## 2. 本机（本地工作站）已落地状态
 
-- key 来源：`C:\Users\WU\.bailian\config.json` → `aliyun-main.api_key`（`sk-ws-` 开头，百炼通用 key，可直接用于 Harness）。Token Plan 模型 key 在同文件 `token-plan.api_key`（`sk-sp-`）。
-- 写入位置（ZCode 用户级真源）：`C:\Users\WU\.zcode\cli\config.json` 的 `mcp.servers`，6 个 server：
+- key 来源：`<home>\.bailian\config.json` → `aliyun-main.api_key`（`sk-ws-` 开头，百炼通用 key，可直接用于 Harness）。Token Plan 模型 key 在同文件 `token-plan.api_key`（`sk-sp-`）。
+- 写入位置（ZCode 用户级真源）：`<home>\.zcode\cli\config.json` 的 `mcp.servers`，6 个 server：
   `bailian-enhanced-search` / `bailian-web-search` / `bailian-vertical-search` / `bailian-image` / `bailian-code-interpreter` / `bailian-video`
 - 备份：`config.json.bak-20261204-123114-bailian-harness`
 - 验证：`mcp/list` 六个全 `connected`；本会话内直接调 `mcp__bailian-code-interpreter__execute_code`、`mcp__bailian-enhanced-search__search_pro` 均成功。
@@ -85,7 +85,7 @@ curl -s -m 20 -o - -w "\n%{http_code}" \
 | 坑 | 表现 | 处置 |
 |---|---|---|
 | `bl mcp connect --agent zcode` HTTP 404 | 该命令先查服务详情 OpenAPI，需 console 登录态；`endpoint: null` | 别绕这条路，按 §2 手写 `config.json`（文档「手动接入」同义） |
-| `bl` 是 npm shell 垫片 | Python `subprocess(["bl", ...])` 报 `[WinError 2] 系统找不到指定的文件` | 用全路径 `C:\Users\WU\AppData\Roaming\npm\bl.cmd`，或改走 curl 打 MCP 端点 |
+| `bl` 是 npm shell 垫片 | Python `subprocess(["bl", ...])` 报 `[WinError 2] 系统找不到指定的文件` | 用全路径 `<home>\AppData\Roaming\npm\bl.cmd`，或改走 curl 打 MCP 端点 |
 | PowerShell 直读 bl 的 JSON | 中文变乱码 + `ConvertFrom-Json` 报"传入的对象无效"（GBK 控制台 + bl 尾部附加行） | 先重定向到文件，再用 Python `json.JSONDecoder().raw_decode()` 容错解析 |
 | 中文参数给 `bl mcp call` | 经 Python `bl.cmd` 传参正常；Git Bash 里 curl `-d '中文'` 会被端上判乱码 | 中文一律 `--data-binary @file.json`（UTF-8 文件）或走 bl.cmd |
 | 拿 `/models` 清单判定模型下线 | `qwen4-max-preview` 已从 23 项清单消失，但实际调用 **HTTP 200 正常返回** | 清单 ≠ 可调用集合；判下线必须真实发一次请求（反向验证） |

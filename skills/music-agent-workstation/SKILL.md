@@ -18,7 +18,7 @@ description: I盘音乐AI工作站（REAPER/LMMS/SonicPi/SurgeXT/pyvenv）路径
 
 ## 模型选型速查（详见 I:\AI\files\音乐AI调研报告.md；**2026-11-21 增量实测更新，路由 v2**）
 
-- **音频理解路由 v3（2026-11-26 重测定版，取代 v2）**：主力=**qwen3.8-omni-flash@百炼官方直连**——双曲重测调性零漂移（06_defeat=Am✓ 58-62BPM、warfront_02_battle=Dm✓ 120BPM，判据描述与 librosa chroma 逐音互证），延迟 40-44s，计费实测 **≈×5.6-6.5/s**（远低于官方口径 ×12.5；预算上限按 ×12.5、下限按 ×7），单曲成本 ≈¥0.01 级；质量备胎=gemini-3-flash/4-hydrogen@8stoken（灰色通道，仅疑难慢曲/专辑审听）；客观锚=librosa（保留）+MERT（待接）。**StepAudio 3 Music 是生成模型不是理解模型**（11-26 纠偏，勿路由给它）；qwen-audio-3.1-asr-flash 只做歌词转写支线；qwen4 系无音频输入（维持出局）；`use_multichannel` 立体声影响待补测。重测数据：WU 工作区 research/_omni_*.md（06-Phase1实测报告.md）
+- **音频理解路由 v3（2026-11-26 重测定版，取代 v2）**：主力=**qwen3.8-omni-flash@百炼官方直连**——双曲重测调性零漂移（06_defeat=Am✓ 58-62BPM、warfront_02_battle=Dm✓ 120BPM，判据描述与 librosa chroma 逐音互证），延迟 40-44s，计费实测 **≈×5.6-6.5/s**（远低于官方口径 ×12.5；预算上限按 ×12.5、下限按 ×7），单曲成本 ≈¥0.01 级；质量备胎=gemini-3-flash/4-hydrogen@<upstream>（灰色通道，仅疑难慢曲/专辑审听）；客观锚=librosa（保留）+MERT（待接）。**StepAudio 3 Music 是生成模型不是理解模型**（11-26 纠偏，勿路由给它）；qwen-audio-3.1-asr-flash 只做歌词转写支线；qwen4 系无音频输入（维持出局）；`use_multichannel` 立体声影响待补测。重测数据：WU 工作区 research/_omni_*.md（06-Phase1实测报告.md）
 - 全曲带人声：**YuE2-3B**（开源第一,10.7k★,HF mrfakename/YuE2-3B）/ 云端 Suno v6、天工（中文国风+可商用,API 0.15元/次起）
 - 纯音乐/loop：ACE-Step（4.9k★,本地可跑）、MusicGen；**生成侧云端主力=Mureka API（2026-11-26 定版直充 mureka.cn ¥200 起充最优：器乐口径 $0.045/首≈626首/200元，唯一商用+分轨+V9.5/O2/O3 齐备通道；价目=模型×接口矩阵：器乐$0.045/歌词歌$0.15/描述歌$0.50/stems 12轨$0.70每套/歌词$0.009；每次充值续期全部余额；尾部强制水印不可裁剪；替代通道均已评估淘汰——apiframe 无V9.5/O3无分轨无商用条款、DMXAPI 实价黑箱、useapi ToS高危总成本更贵；详见云端 outputs/ai-music 或 av-agent-pipeline 的 07/09 报告）**；DiffRhythm 2（Apache2.0,50倍速全曲）
 - 音效素材：Stable Audio Open
@@ -58,13 +58,13 @@ description: I盘音乐AI工作站（REAPER/LMMS/SonicPi/SurgeXT/pyvenv）路径
 
 ## gemini-4-neon 审听通道（2026-11-28 实测定版）
 
-- **key 必须用性价比分组**：`~/.zcode/workspace/1794409783392-*/bench/8stoken_key_性价比.txt`（67 模型含 gemini-4-argon/carbon/hydrogen/**neon**）；`~/.config/8stoken_max` 是满血分组**没有 gemini**——错 key 时报 HTTP 503 model_not_found（**503 不一定是宕机，先 GET /v1/models 查路由**，别按"重试即止"放弃）。
+- **key 必须用性价比分组**：`~/.zcode/workspace/1794409783392-*/bench/<upstream>_key_性价比.txt`（67 模型含 gemini-4-argon/carbon/hydrogen/**neon**）；`~/.config/<upstream>_max` 是满血分组**没有 gemini**——错 key 时报 HTTP 503 model_not_found（**503 不一定是宕机，先 GET /v1/models 查路由**，别按"重试即止"放弃）。
 - 调用：`scripts/neon_listen.py <mp3> <prompt文件> <out.md> [model]`；78s 曲≈10.3k audio tokens、16.5s 返回；212s 曲≈7.3k in/9.4k out tokens、100-185s 返回，128k mp3 3.4MB 透传无碍。
 - 能力画像：neon 深听报告质量高（逐段时间点+可执行 dB 级修法），但**高频伪影指控仍不可靠**（01 主题曲 7kHz"毛刺"被谱证伪 0.0003；02"7k 过载耳鸣"证伪）——与 omni/hydrogen 同款边界：**指控一律先过 flatness/频段份额仲裁**。
 - **跨源鼓轨替换第 3 次证伪**：StepFun 独立生成的 128BPM 战鼓轨（bpm 实测 129.2 匹配）与 02 曲 onset 相关 0.008，atempo+±3s 滑窗对齐后仍 0.055——节奏型结构不相容与 BPM 匹配无关。彻底解决只剩：同源重生成、Mureka stems 或真军鼓采样库。
 - **曙 v8 应用验证（2026-11-29）**：neon 时间窗经 librosa RMS 10s 曲线证实可用（能量跳变点对齐，旧 omni 结构表偏差 15-20s 作废）；**同题同裁判三连**（v7/v8b/v8c 各听一次）读"哪些抱怨消失/哪些残留"是可行的收敛判据；其"低频不足/高频拥挤"指控部分源于编曲级限制，它不知道 demucs 把 kick 低频归进 bass 轨——**跨源诊断必须以分轨实测校正后再转指令**。
-- **通道故障降级（2026-11-29 晚实测）**：8stoken gemini-4-neon 音频通道可被上游单边限死（`UNSUPPORTED_CONTENT_TYPE`，5s 切片即 400、文本探针正常）——音频 400 先跑 5s 切片探针定位是通道故障还是体积问题；gemini 系音频审听通不了时的兜底主路由=qwen3.8-omni@百炼。
-- **音频通道可用性矩阵（2026-11-30/12-01 双日复测，探针脚本 probe_audio_models.py）**：稳定可用=**qwen3.8-omni-flash@百炼（主力，5s/全曲 3-40s）**、**gemini-4-neon@8stoken（11-29 晚 400→11-30 超时→12-01 恢复，逐日会变，用前先探针）**、gemini-4-carbon@8stoken（双日全绿，灰色备耳）；gemini-4-hydrogen=8stoken→Google 通道把 audio 以 inline_data 送、上游拒 `audio/mp3`（`only raster image`）→ **hydrogen 经此 key 审听不可用，其历史"成功"报告全判编造作废（reasoning-only 假阳性）**；qwen3.5-omni-plus 可用；gemini-3.5-flash 假可用（自述听不到）；argon/3-flash-preview 超时。**探针判真伪纪律（12-01 定）**：①要求"描述你听到了什么"并与已知内容对照，OK 状态码≠真听见，reasoning-only/与真值矛盾一律判不可用；②**prompt 禁放"听不到就直说"逃逸条款**——qwen3.8 会顺杆答"听不到"造成假死误判（同文件中性 prompt 立即正确），neon/carbon 不受影响；③通道故障形态逐日漂移（400→超时→mimeType 改判），按日先测边界。**生成通道**：StepFun 全绿（85s 出片，query 偶发读超时重试即过）；Mureka 未配置（充值决策停在用户环节）。
+- **通道故障降级（2026-11-29 晚实测）**：<upstream> gemini-4-neon 音频通道可被上游单边限死（`UNSUPPORTED_CONTENT_TYPE`，5s 切片即 400、文本探针正常）——音频 400 先跑 5s 切片探针定位是通道故障还是体积问题；gemini 系音频审听通不了时的兜底主路由=qwen3.8-omni@百炼。
+- **音频通道可用性矩阵（2026-11-30/12-01 双日复测，探针脚本 probe_audio_models.py）**：稳定可用=**qwen3.8-omni-flash@百炼（主力，5s/全曲 3-40s）**、**gemini-4-neon@<upstream>（11-29 晚 400→11-30 超时→12-01 恢复，逐日会变，用前先探针）**、gemini-4-carbon@<upstream>（双日全绿，灰色备耳）；gemini-4-hydrogen=<upstream>→Google 通道把 audio 以 inline_data 送、上游拒 `audio/mp3`（`only raster image`）→ **hydrogen 经此 key 审听不可用，其历史"成功"报告全判编造作废（reasoning-only 假阳性）**；qwen3.5-omni-plus 可用；gemini-3.5-flash 假可用（自述听不到）；argon/3-flash-preview 超时。**探针判真伪纪律（12-01 定）**：①要求"描述你听到了什么"并与已知内容对照，OK 状态码≠真听见，reasoning-only/与真值矛盾一律判不可用；②**prompt 禁放"听不到就直说"逃逸条款**——qwen3.8 会顺杆答"听不到"造成假死误判（同文件中性 prompt 立即正确），neon/carbon 不受影响；③通道故障形态逐日漂移（400→超时→mimeType 改判），按日先测边界。**生成通道**：StepFun 全绿（85s 出片，query 偶发读超时重试即过）；Mureka 未配置（充值决策停在用户环节）。
 
 ## 曙 v8 分离打磨实战坑（2026-11-29，本地工作站）
 
@@ -222,7 +222,7 @@ I:\AI\music\ace-step\venv\Scripts\python.exe I:\AI\music\ace-step\test_gen.py
 
 ## 本地工作站复现（C:\AI\music，2026-10-30 全链路端到端验证）
 
-远程工作站（DESKTOP-VKOAE16，I:\AI\music 原部署）工具链在无独显的 本地工作站（<hostname>，仅 C 盘）上的复现布局：
+远程工作站（<hostname>，I:\AI\music 原部署）工具链在无独显的 本地工作站（<hostname>，仅 C 盘）上的复现布局：
 
 | 组件 | 本地工作站路径 | 备注 |
 |---|---|---|
@@ -252,7 +252,7 @@ I:\AI\music\ace-step\venv\Scripts\python.exe I:\AI\music\ace-step\test_gen.py
 
 ## 音乐制作技能库 bitwize-music（2026-11-11 装入，本地工作站实测）
 
-- 位置 `C:\Users\WU\.zcode\skills\bitwize-music\`（整仓 git，入口 SKILL.md 路由 53 子 skill；源自 github bitwize-music-studio/claude-ai-music-skills，CC0，Windows CI 全量验证）
+- 位置 `<home>\.zcode\skills\bitwize-music\`（整仓 git，入口 SKILL.md 路由 53 子 skill；源自 github bitwize-music-studio/claude-ai-music-skills，CC0，Windows CI 全量验证）
 - **分工定位**：后段制作（混音→母带→QC→乐谱）用 bitwize；审听/理解用 omni+librosa 双路；全曲生成走云端 Mureka API/远程工作站 ACE-Step；音效素材用 sound skill（Freesound）
 - **已实测（2026-11-11）**：`tools/mastering/analyze_tracks.py`（响度/频段/专辑一致性建议）、`master_tracks.py --genre pop`（两曲 -22/-17.2 → 统一 -14.0 LUFS，range 0.00dB；预设自动高中频驯化+1.5:1 胶水压缩+24bit -1dBTP）✓
 - 依赖已补进音乐 venv：pyloudnorm、matchering、pyyaml（venv 原有 numpy/scipy/soundfile/librosa）

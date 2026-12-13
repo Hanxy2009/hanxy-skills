@@ -25,11 +25,11 @@ description: Use when 任务涉及剪辑/生成/配音/配乐/看视频/音频�
 | 数字人口播 | Wan2.2-S2V（音频驱动）/ Animate（角色替换） | 先云 API 验证价值再上 MSI |
 | 教学示意图 | excalidraw（已装） | 位图后期装 photocraft（23MB，同手动安装法） |
 | 长文档校对/设计代码生成（V5 终判 2026-12-07） | **MiniMax-M4**：教材↔题库校对 ✅放行（探针 10/10，¥1.6/本）；审片候选 ✅（帧模式 2/2+0幻觉+细粒度超 vl-plus）；设计生成**限单焦点任务**（Logo/单场景 SVG/组件页，盲评胜氖 26:9、32:30）；**多篇章大页面单轮不可达**（三档 effort thinking 均吃满 100-120k 预算 0 交付）→ 走 `longtask-m4` agentic 多轮 | 硬约束：强制思考(关=400)/长生成必 stream:true(非流式 660s 被网关掐)/thinking 量随任务复杂度暴涨(effort 降档救不了复杂任务，须拆小任务书或走多轮)/核 stop_reason=end_turn 防静默失败/慢(单发 6-19min)；禁裁决禁即时审查；官方 API `api.minimaxi.com/anthropic`，¥5/¥20/缓存¥0.3 每百万 |
-| 视觉初审（图，V5 候选） | gemini-4-hydrogen（待探针） | 兜底 GLM-4.6V-Flash；8stoken 性价比 key（WU 在 bench/8stoken_key_性价比.txt，67 模型含 gemini-4 全家族） |
+| 视觉初审（图，V5 候选） | gemini-4-hydrogen（待探针） | 兜底 GLM-4.6V-Flash；<upstream> 性价比 key（WU 在 bench/<upstream>_key_性价比.txt，67 模型含 gemini-4 全家族） |
 
 ## 装插件/开源项目的坑
 - 市场插件 CLI `plugins install` 静默空转 → 手动落盘法见 `zcode-plugins-workflows`（soundcraft 2026-11-11 二次验证：下载→sha256→剥前缀解压→登记→enabled→冒烟 `node dist/server.mjs` initialize+tools/list）
-- 插件冒烟测试脚本：`C:\Users\WU\.zcode\skills\zcode-plugins-workflows\scripts\plugin-mcp-smoke.mjs`（通用版，传 server.mjs 路径即可）
+- 插件冒烟测试脚本：`<home>\.zcode\skills\zcode-plugins-workflows\scripts\plugin-mcp-smoke.mjs`（通用版，传 server.mjs 路径即可）
 - 会话中途装的插件重启会话才挂载
 - 测试残留：Windows 下 Node 子进程 kill 不彻底，收尾用 PowerShell `Stop-Process` 过滤 CommandLine 核查
 

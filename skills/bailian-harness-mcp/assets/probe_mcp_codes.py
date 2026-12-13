@@ -6,7 +6,7 @@ import sys
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
-cfg = json.load(open(r"C:\Users\WU\.bailian\config.json", encoding="utf-8"))
+cfg = json.load(open(r"<home>\.bailian\config.json", encoding="utf-8"))
 KEY = cfg["aliyun-main"]["api_key"]
 BASE = "https://dashscope.aliyuncs.com/api/v1/mcps"
 

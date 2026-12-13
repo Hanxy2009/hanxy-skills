@@ -68,7 +68,7 @@ $win = RootElement.FindFirst(Children, Name='设置')
 
 ## 防篡改闭环（browser_guard）
 
-`C:\Users\WU\bin\browser-guard\browser_guard.ps1`
+`<home>\bin\browser-guard\browser_guard.ps1`
 
 ```powershell
 ... browser_guard.ps1 status    # 期望 vs 实际（AssocQueryString 友好名）
@@ -91,7 +91,7 @@ $win = RootElement.FindFirst(Children, Name='设置')
 7. **`reset all` 后立刻查可能短暂无关联**：等 1-2s 再查，或到设置页看 `.png, 照片, PNG 文件` 确认。
 8. **非提权 `schtasks /query` 有盲区（假阴性）**：看不到 `\QuarkUpdaterSystem\` 等 SYSTEM 任务文件夹。夸克复活的真通道是隐藏计划任务 `QuarkUpdaterTaskSystem1.0.0.23{GUID}`（2026-11-29 已提权删除，验证以二次 query 为准）。排查"删了又回来"必须提权差分查询。
 9. **夸克有进程保护**：`taskkill /F /T /PID` 对主进程报"成功"但进程仍在；提权 `Stop-Process -Force` 才彻底。提权运行的 `clouddrive_desktop_widget.exe` 在 WMI 里 Owner/Path/CommandLine 全返回空（查询受限≠进程异常）。
-10. **夸克全家桶复活三通道全断（2026-11-29 现状）**：更新计划任务已删 + 两更新服务 Disabled + 网盘挂件进程已清；`DailyReboot-WU-PostCheck`（SYSTEM，onstart+3min）每次开机自动处置复活（杀进程/删任务/禁服务）并写 `C:\Users\WU\bin\daily-reboot\logs\`。
+10. **夸克全家桶复活三通道全断（2026-11-29 现状）**：更新计划任务已删 + 两更新服务 Disabled + 网盘挂件进程已清；`DailyReboot-WU-PostCheck`（SYSTEM，onstart+3min）每次开机自动处置复活（杀进程/删任务/禁服务）并写 `<home>\bin\daily-reboot\logs\`。
 
 ## 验收清单（改完必跑）
 

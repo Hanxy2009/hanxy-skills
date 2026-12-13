@@ -1,7 +1,7 @@
 import json, glob, os
 
 rows = []
-for f in glob.glob(r"C:\Users\WU\.zcode\cli\rollout\model-io-*.jsonl"):
+for f in glob.glob(r"<home>\.zcode\cli\rollout\model-io-*.jsonl"):
     for line in open(f, encoding="utf-8", errors="replace"):
         line = line.strip()
         if not line:

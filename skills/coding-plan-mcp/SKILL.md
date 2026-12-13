@@ -49,7 +49,7 @@ MCP 调用与模型调用**共用套餐同一个积分池**，无独立的 MCP �
 | 一切搜索（尤其中文） | 内置 `WebSearch` | 后端即 webSearchPrime，勿用 curl 抓搜索引擎 |
 | 英文技术内容补充 | exa MCP（用户级已配） | **实测常超时失败**（版本协商 5s 探测超时），失败即回退 WebSearch |
 | 内置 WebSearch 不可用 / 脚本化搜索（管线、RAG、定时任务） | **Tavily `tvly` CLI / REST**（2026-11-21 已配） | key 落 `~/.tavily/config.json`（CLI 读）+ `<cred-dir>/tavily`（脚本读）；中文覆盖优（教育/政务站全命中），结果含 answer/follow_up/images；命令 `tvly search/extract/map/crawl/research`，REST `api.tavily.com`；已装 tavily-* skills ×6（tavily-search/research/sdk/entity/list/monitor，重启会话后可见） |
-| 纯结构化 JSON 备用搜索 | **博查 `bocha_search.py`**（2026-11-21 已配） | `python -I C:\Users\WU\bin\bocha_search.py`，key 落 `<cred-dir>/bocha`；0.3s/次；**坑：site: 运算符无效、doc88 系文库站污染重、中文 query 必须 --query-file（argv 会 GBK 化）**——详见脚本头注释实测校准；"公众号 site: 检索"用途已被否定，改走 Tavily/WebSearch |
+| 纯结构化 JSON 备用搜索 | **博查 `bocha_search.py`**（2026-11-21 已配） | `python -I <home>\bin\bocha_search.py`，key 落 `<cred-dir>/bocha`；0.3s/次；**坑：site: 运算符无效、doc88 系文库站污染重、中文 query 必须 --query-file（argv 会 GBK 化）**——详见脚本头注释实测校准；"公众号 site: 检索"用途已被否定，改走 Tavily/WebSearch |
 
 ### 视觉理解
 | 场景 | 首选 | 理由 |

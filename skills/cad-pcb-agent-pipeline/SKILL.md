@@ -62,7 +62,7 @@ description: 本机 agent 端到端出三维模型与 PCB 的管线与坑表（F
 - **本机非管理员**：CAD/EDA 装机 portable .zip/.7z 优先；NSIS 安装器试 `/S /D=目标目录`（KiCad 9 OK；/D 必须是最后一个参数且不加引号）。
 - **Git Bash 吃反斜杠**：7-Zip 的 `-o` 参数必须加引号用正斜杠（`-o"Z:/path"`）。本次 `-oI:\AI\FreeCAD` 被转义成 `-oI:AIFreeCAD`，2.3GB 解压进了 CWD（I:\AI\files），靠 `mv` 抢救。
 - **kicad-cli 输出随系统 locale 汉化**（如"封装库不存在或无法访问"），脚本里 grep 错误关键词别写死英文。
-- **npx skills add -g 对 ZCode 报错** "PromptScript does not support global skill installation"——skill 安装走 git clone（gh-proxy）+ 拷贝到 `C:\Users\MSI\.zcode\skills\<name>\`，frontmatter 保留 name/description 即可（本 skill 与 kicad/jlcpcb/freecad-scripts 均如此装入）。
+- **npx skills add -g 对 ZCode 报错** "PromptScript does not support global skill installation"——skill 安装走 git clone（gh-proxy）+ 拷贝到 `<home>\.zcode\skills\<name>\`，frontmatter 保留 name/description 即可（本 skill 与 kicad/jlcpcb/freecad-scripts 均如此装入）。
 - winget 存在但机器级包会触发 UAC，非交互 shell 下不可用。
 
 ## 坑表 B：pcbnew 脚本自动布板（2026-10-25 实测，AquaCtrl 板 6 轮迭代全踩）

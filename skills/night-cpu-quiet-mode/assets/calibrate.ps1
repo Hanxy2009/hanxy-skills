@@ -1,14 +1,14 @@
 #requires -Version 5.1
 # Night mode calibration: steady-load temperature at different PROCTHROTTLEMAX caps
 $ErrorActionPreference = 'Stop'
-$base = 'C:\Users\WU\bin\nightmode'
+$base = '<home>\bin\nightmode'
 $logDir = Join-Path $base 'logs'
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $txt = Join-Path $logDir 'calibrate.log.txt'
 Set-Content -Path $txt -Value '' -Encoding UTF8
 
 # refuse to run while the night controller is active: both would overwrite PROCTHROTTLEMAX
-if (Test-Path 'C:\Users\WU\bin\nightmode\state\power_original.json') {
+if (Test-Path '<home>\bin\nightmode\state\power_original.json') {
     Write-Host 'ERROR: night controller is active. Run night_cpu_ctl.ps1 -Action stop first.'
     exit 1
 }

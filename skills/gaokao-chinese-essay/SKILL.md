@@ -26,8 +26,8 @@ description: Use when an AI agent writes or revises Gaokao Chinese 议论文 (ar
 ## Quick Reference
 | 场景 | 去处 |
 |---|---|
-| 官方量化细则（三维+扣分项+来源） | `C:/Users/WU/gaokao-resources/05_产物/写作评分标准_严格版_v1.md`（语文作文节） |
-| 立意方案锚点样例 | `C:/Users/WU/gaokao-resources/04_做题训练/写作实验/评分参照/`（Z1/Z2/Z3） |
+| 官方量化细则（三维+扣分项+来源） | `<home>/gaokao-resources/05_产物/写作评分标准_严格版_v1.md`（语文作文节） |
+| 立意方案锚点样例 | `<home>/gaokao-resources/04_做题训练/写作实验/评分参照/`（Z1/Z2/Z3） |
 
 ## Common Mistakes
 - 并列式三段铺排当"结构清晰"→二类天花板；一类要求递进（是什么→为什么→怎么办 / 个人→行业→国家）。

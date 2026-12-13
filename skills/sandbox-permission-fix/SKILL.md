@@ -72,7 +72,7 @@ $p = Start-Process -Verb RunAs -FilePath 'powershell.exe' `
 
 ```powershell
 # 启动（explorer.exe 立即返回，无论目标是否启动成功）
-explorer.exe 'C:\Users\MSI\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe'
+explorer.exe '<home>\AppData\Local\Programs\DockerDesktop\Docker Desktop.exe'
 Start-Sleep 8
 # 验证：进程存在 + 进程树正常（避免误把 Electron 子进程当双实例）
 Get-CimInstance Win32_Process | Where-Object {$_.Name -eq 'Docker Desktop.exe'} |

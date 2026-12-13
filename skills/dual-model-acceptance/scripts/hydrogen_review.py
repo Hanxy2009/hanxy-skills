@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""gemini-4-hydrogen（氢）多模态审听/看图（8stoken 性价比分组）。
+"""gemini-4-hydrogen（氢）多模态审听/看图（<upstream> 性价比分组）。
 
 用途：双模型验收的音频首选耳、视觉感知备选。氢不可用时返回
 HYDROGEN_UNAVAILABLE（退出码 3），调用方应自动降级 qwen3.8-omni-flash。
 
-密钥顺序：EIGHTSTOKEN_API_KEY -> <cred-dir>/8stoken_key.txt -> ~/.config/8stoken_max/api_key
+密钥顺序：EIGHTSTOKEN_API_KEY -> <cred-dir>/<upstream>_key.txt -> ~/.config/<upstream>_max/api_key
 注意：max 分组 key 只有 Claude/GPT 系，没有 gemini；要真用氢必须提供性价比分组 key。
 """
 from __future__ import annotations
@@ -18,8 +18,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _common as C  # noqa: E402
 
-ENDPOINT = "https://api.8stoken.com/v1/chat/completions"
-MODELS_ENDPOINT = "https://api.8stoken.com/v1/models"
+ENDPOINT = "https://api.<upstream>.com/v1/chat/completions"
+MODELS_ENDPOINT = "https://api.<upstream>.com/v1/models"
 DEFAULT_MODEL = "gemini-4-hydrogen"
 
 
@@ -68,13 +68,13 @@ def main(argv: list[str] | None = None) -> int:
 
     key = C.load_key(
         ["EIGHTSTOKEN_API_KEY", "STOKEN_API_KEY"],
-        ["<cred-dir>/8stoken_key.txt", "~/.config/8stoken_max/api_key"],
+        ["<cred-dir>/<upstream>_key.txt", "~/.config/<upstream>_max/api_key"],
     )
     if not key:
         return C.emit({
             "ok": False,
             "error": "EIGHTSTOKEN_KEY_MISSING",
-            "detail": "设置 EIGHTSTOKEN_API_KEY 或写入 <cred-dir>/8stoken_key.txt",
+            "detail": "设置 EIGHTSTOKEN_API_KEY 或写入 <cred-dir>/<upstream>_key.txt",
         }, args.json, 2)
 
     try:
@@ -98,9 +98,9 @@ def main(argv: list[str] | None = None) -> int:
             "error": "HYDROGEN_UNAVAILABLE",
             "status": status,
             "latency_s": round(dt, 2),
-            "detail": "当前 8stoken key 的分组未配置 gemini-4-hydrogen",
+            "detail": "当前 <upstream> key 的分组未配置 gemini-4-hydrogen",
             "gemini_models": models,
-            "hint": "提供性价比分组 key（EIGHTSTOKEN_API_KEY 或 <cred-dir>/8stoken_key.txt）；否则降级 qwen3.8-omni-flash",
+            "hint": "提供性价比分组 key（EIGHTSTOKEN_API_KEY 或 <cred-dir>/<upstream>_key.txt）；否则降级 qwen3.8-omni-flash",
         }, args.json, 3)
 
     if status == 400 and any(k in raw.lower() for k in ("audio", "only raster image", "unsupported content")):
@@ -130,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
         "latency_s": round(dt, 2),
         "content": content,
         "usage": C.usage_of(raw),
-        "note": "8stoken usage.audio_tokens 恒报 0，不能作为真听了的证据",
+        "note": "<upstream> usage.audio_tokens 恒报 0，不能作为真听了的证据",
     }, args.json, 0)
 
 

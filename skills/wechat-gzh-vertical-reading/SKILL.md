@@ -16,7 +16,7 @@ metadata:
 - **内置 WebSearch（智谱）返回的 mp.weixin URL 可能是陈年旧文**：实测搜 11-21 新文返回的是 2019 年链接——近期文章不能依赖搜索引擎直链。
 - webReader 直读微信 URL 仍可用，且本次**保留了 mmbiz 图片 URL**——10-17 旧结论"剥图"已不成立（reader 输出格式随版本变化，用前打样一篇）。
 - **决策模型预过滤**：大号日更 7-10 篇，先用百炼决策模型对标题批量打分（15 题/批，~120ms/批，questions 硬上限 16）再定精读清单——2026-11-21 量子位 30→8 篇全链路已验证，见 skill `bailian-decision-model`。
-- Bocha 通道**不引入**（2026-11-21 Key 到位后实测否决）：`site:mp.weixin.qq.com` 运算符无效（带/不带对照结果相同，公众号域 0 条），且 doc88/豆丁系文库站权重污染重。脚本保留 `C:\Users\WU\bin\bocha_search.py` 作通用结构化 JSON 备用搜索（坑表见脚本头注释）；公众号文章发现改走内置 WebSearch + Tavily（`tvly` CLI，中文覆盖实测优）。
+- Bocha 通道**不引入**（2026-11-21 Key 到位后实测否决）：`site:mp.weixin.qq.com` 运算符无效（带/不带对照结果相同，公众号域 0 条），且 doc88/豆丁系文库站权重污染重。脚本保留 `<home>\bin\bocha_search.py` 作通用结构化 JSON 备用搜索（坑表见脚本头注释）；公众号文章发现改走内置 WebSearch + Tavily（`tvly` CLI，中文覆盖实测优）。
 
 ## 一、反爬三层模型（先读，决定一切策略）
 

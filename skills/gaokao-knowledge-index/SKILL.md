@@ -1,6 +1,6 @@
 ---
 name: gaokao-knowledge-index
-description: 高中六科知识点索引库（C:\Users\WU\gaokao-resources\06_知识库）的查询、维护与补缺流程。当任务涉及六科按知识点找资源、查某考点有没有题/讲义、统计缺口、组卷补源、重建索引时使用。
+description: 高中六科知识点索引库（<home>\gaokao-resources\06_知识库）的查询、维护与补缺流程。当任务涉及六科按知识点找资源、查某考点有没有题/讲义、统计缺口、组卷补源、重建索引时使用。
 ---
 
 # 高中六科知识点索引库
@@ -17,7 +17,7 @@ description: 高中六科知识点索引库（C:\Users\WU\gaokao-resources\06_�
 ## 库的位置与结构
 
 ```
-C:\Users\WU\gaokao-resources\06_知识库\
+<home>\gaokao-resources\06_知识库\
 ├── README.md                     入口
 ├── 00_总索引\
 │   ├── 六科知识树_v1.yaml        52 L1 / 249 L2（ID 规则 <科>-<L1>-<L2>[-<L3>]）

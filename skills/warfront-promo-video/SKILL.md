@@ -6,8 +6,8 @@ description: 战争风云（HTML5 RTS）实机宣传片全流程技术管线—�
 # 战争风云实机宣传片管线（v5.8.x · 2026-12-04 定版）
 
 > 一句话架构：**仿真端只管"发生了什么"，渲染端只管"看起来怎样"，索引端管"能不能用"，模型端管"好不好"**。
-> 工作区：`C:\Users\WU\.zcode\workspace\1795445370684-35cc8c0b-b6c7-4c91-86a1-0c9a36a0fb14\promo\`
-> 游戏：`C:\Users\WU\.zcode\workspace\default\warfront\v5\cloud\`（主线 `v520/mainline.html` 禁改；支线 `v56/`）
+> 工作区：`<home>\.zcode\workspace\1795445370684-35cc8c0b-b6c7-4c91-86a1-0c9a36a0fb14\promo\`
+> 游戏：`<home>\.zcode\workspace\default\warfront\v5\cloud\`（主线 `v520/mainline.html` 禁改；支线 `v56/`）
 
 ## 0. 资产地图
 

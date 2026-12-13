@@ -60,9 +60,9 @@ description: 高考古诗词单篇精读的固定解析流程（四段式）：�
 
 ## 常用来源与工具
 
-- **题库素材**：本机 `C:\Users\WU\qbank-wu\`（`data/语文古诗_questions.jsonl` 含 poem/poem_note/stem/answer/analysis/knowledge_point；`train/reference.json` 为参考答案+详解）。
+- **题库素材**：本机 `<home>\qbank-wu\`（`data/语文古诗_questions.jsonl` 含 poem/poem_note/stem/answer/analysis/knowledge_point；`train/reference.json` 为参考答案+详解）。
 - **取素材命令**：`python -I -c "import json;recs=[json.loads(l) for l in open('data/语文古诗_questions.jsonl',encoding='utf-8')];r=[x for x in recs if x['qnum']==196][0];print(r['poem'],r['poem_note'],r['stem'],sep='\n---\n')"`
-- **样例参考**：`C:\Users\WU\qbank-wu\08_四段式解析样例.md`（196 柳宗元《南中荣橘柚》+ 182 张炎《南浦·春水》两篇完整示范）。
+- **样例参考**：`<home>\qbank-wu\08_四段式解析样例.md`（196 柳宗元《南中荣橘柚》+ 182 张炎《南浦·春水》两篇完整示范）。
 - **答题技法配套**：`gaokao-shige-dati` skill（六大题型模板、采分点规律、术语库、失分清单）。本 skill 管"单篇怎么讲透"，那个 skill 管"学生怎么答得分"。
 - **课内名篇**：课内篇目的作者生平、典故原文，用 chinese-poetry 库或课本注释；不确定的典故出处在文中标"[待核]"而非编造。
 

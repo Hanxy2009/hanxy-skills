@@ -1,7 +1,7 @@
 ---
 name: exp-plan-dev-pipeline
 description: >
-  凡是用 zcode 体验套餐 5.3-Flash（account:bigmodel-start-plan）跑开发/审查/测试子代理任务时加载本 skill：渠道核实矩阵、并发实时探测、断点续作编排、常见坑规避。素材=rustwar v5.2.0 全夜班真实案例（2026-11-04~06）。
+  凡是用 zcode 体验套餐 5.3-Flash（account:bigmodel-start-plan）跑开发/审查/测试子代理任务时加载本 skill：渠道核实矩阵、并发实时探测、断点续作编排、常见坑规避。素材=warfront v5.2.0 全夜班真实案例（2026-11-04~06）。
 metadata:
   type: project
   version: "2026-11-06.2"
@@ -11,7 +11,7 @@ metadata:
 
 # 体验套餐 5.3-Flash 开发管线（渠道核实 / 并发探测 / 断点编排）
 
-证据基准：`C:\Users\WU\.zcode\workspace\default\rustwar\v5\cloud\v520\`（下称 v520/）的 STATE.md 与 S1~S4-progress.md，及 `C:\Users\WU\.zcode\agents\dev-flash.md`。所有坑均为实测案例，无虚构。
+证据基准：`<home>\.zcode\workspace\default\warfront\v5\cloud\v520\`（下称 v520/）的 STATE.md 与 S1~S4-progress.md，及 `<home>\.zcode\agents\dev-flash.md`。所有坑均为实测案例，无虚构。
 
 ## §0 一句话路由
 
@@ -39,11 +39,11 @@ metadata:
 
 ## §2 编排模式（主会话=编排者）
 
-- 主会话只做编排（读断点→派 dev-flash→验收→勾选 STATE），执行全在子代理；PLAN_v5.2.0.md L74 的六班续传制、L78 的"死代理不 SendMessage，直接派新代理读 STATE.md 续作"（rustwar-master SKILL.md L13 同范式）。
+- 主会话只做编排（读断点→派 dev-flash→验收→勾选 STATE），执行全在子代理；PLAN_v5.2.0.md L74 的六班续传制、L78 的"死代理不 SendMessage，直接派新代理读 STATE.md 续作"（warfront-master SKILL.md L13 同范式）。
 - **断点纪律四件套**（dev-flash.md 纪律 1/3）：
   1. `STATE.md` = 唯一进度事实源：阶段表勾选 + Next Action + 决策日志（每条带时间戳与结论）。
   2. `S{n}-progress.md` = 阶段断点：STATUS 行、sha256 演进表（每补丁一行，前 8 位，S1-progress.md L8-17 范式）、坑表、遗留、Next Action。
-  3. 幂等补丁：锚点 assert 计数 + skipif，重跑全 SKIP 才算合格（S2-progress.md L16；锚点是 new 文本前缀时重跑会重复追加，必须 skipif 化——rustwar-master L13）。
+  3. 幂等补丁：锚点 assert 计数 + skipif，重跑全 SKIP 才算合格（S2-progress.md L16；锚点是 new 文本前缀时重跑会重复追加，必须 skipif 化——warfront-master L13）。
   4. 语法门：抽出全部 `<script>` 块逐块 node --check（patches/check_syntax.py，5 块全 PASS 才收口）。
 - **先红后绿**：专项 verify 先对旧基线跑出红灯（S2 0/2、S4 0/2），再对改后文件跑绿——证明断言真的在测新功能（S2-progress.md L37、S4-progress.md L26）。
 - **回归口径**：verify-v520-s{n-1} 对当前文件跑（真回归门）；冻结文件（v515 两套）永远对冻结 sha 跑并逐字节复核（S2-progress.md L41、S4-progress.md L42）。
@@ -56,7 +56,7 @@ metadata:
 
 ## §3 并发实时探测
 
-- **k=2/3/4 微探针并行法**：主会话同时派 k 个"只回 OK"微代理，观察报错。实测（2026-11-06 凌晨，本 skill 固化任务书记录的主会话编排实测）：k=4 时 3 个成功、1 个返回 "user concurrency limit exceeded" → **当前体验套餐并发上限 = 3**。历史数据点：v5.1.5 时代上限 2，超载曾致 ZCode 崩溃（rustwar-master SKILL.md L13）。
+- **k=2/3/4 微探针并行法**：主会话同时派 k 个"只回 OK"微代理，观察报错。实测（2026-11-06 凌晨，本 skill 固化任务书记录的主会话编排实测）：k=4 时 3 个成功、1 个返回 "user concurrency limit exceeded" → **当前体验套餐并发上限 = 3**。历史数据点：v5.1.5 时代上限 2，超载曾致 ZCode 崩溃（warfront-master SKILL.md L13）。
 - **并发使用原则**：
   - mainline.html / 单工件**恒单写者**（S4-progress.md L5 工作文件唯一编辑目标）。
   - 读侧可并行占位：review、docs、verify 脚本编写不落同一文件。
@@ -75,7 +75,7 @@ metadata:
 | 5 | zcode CLI 跑了半天日志空，误判已死 | CLI stdout 只在结束时一次性吐出 | 判存活看工作文件 mtime/体积增长，不凭日志空判断 | run_cli_driver.sh 全程重定向 run_n.log；任务书案例 |
 | 6 | 429 重试无效 | `insufficient_quota "reset at 11-18 16:00 UTC"`=月配额耗尽，retry-after≈14 天，重试无意义 | 驱动 fast-fail（<120s 且 rc!=0）连续 3 次判死停机；等重置或换渠道 | STATE.md L49；run_cli_driver.sh L30-35；driver.log 实录 run 28 rc=1 dur=14s→caretaker 03:06 quota-dead stop |
 | 7 | 同目录多会话并行写同一文件互相覆盖 | 双通道（CLI+会话内）同时开工 | 单写者纪律（§3）+切渠道先删旧定时任务 | STATE.md L38/L53 |
-| 8 | 浏览器会话互踩/吃旧缓存 | testlab 单会话槽；daemon 缓存插桩 HTML | 开新前 `node lab.mjs close`；改盘后必须 close+launch | dev-flash.md 纪律 4；rustwar-master L13 |
+| 8 | 浏览器会话互踩/吃旧缓存 | testlab 单会话槽；daemon 缓存插桩 HTML | 开新前 `node lab.mjs close`；改盘后必须 close+launch | dev-flash.md 纪律 4；warfront-master L13 |
 | 9 | `python` 命令落商店占位符 | Windows 商店 stub | 全路径 `"C:\Program Files\Python312\python.exe"` | dev-flash.md 纪律 5 |
 | 10 | schtasks 定时任务没跑 | 未加 /ru 时仅交互式登录才触发，夜班无人值守不启动 | 依赖断点文件+人工/看护班续作，不赌计划任务 | register_tasks.bat L3-4（无 /ru）；任务书案例 |
 | 11 | 油漆桶专项 A/7 红而 A/8 绿 | rAF 分帧在 `opts.sync=true` 无头测试模式只跑一帧即 commit；默认大 chunk 单帧路径掩盖缺陷（假绿） | sync 虚拟帧循环必须在实现里显式成环；专项必须含小 chunk 多帧用例 | S4-progress.md 坑 1 + L15 s4f |
@@ -111,8 +111,8 @@ metadata:
 
 ## §6 与本机其它 skill 的关系
 
-- `rustwar-master`：项目总控（SPEC/PLAN/testlab 范式、子代理接力）。本 skill 只管"体验套餐渠道与编排"这一层，工程细节以它为准。
-- `deepseek-harness-cli`：zcode CLI 安全姿势——从别的 agent 宿主调 zcode 必须 `env -u ZCODE_OFFICIAL_ENDPOINT ZCODE_HOME='C:\Users\WU\.zcode' zcode.cmd -p ...`（其 SKILL.md L70），否则 exit=1 甚至把 114MB home（含 credentials）迁移进 cwd；cwd 出现 `.zcode-home/` 即中招，整目录删除后按安全姿势重跑（L72）。已实装于 run_cli_driver.sh L22-23。
+- `warfront-master`：项目总控（SPEC/PLAN/testlab 范式、子代理接力）。本 skill 只管"体验套餐渠道与编排"这一层，工程细节以它为准。
+- `deepseek-harness-cli`：zcode CLI 安全姿势——从别的 agent 宿主调 zcode 必须 `env -u ZCODE_OFFICIAL_ENDPOINT ZCODE_HOME='<home>\.zcode' zcode.cmd -p ...`（其 SKILL.md L70），否则 exit=1 甚至把 114MB home（含 credentials）迁移进 cwd；cwd 出现 `.zcode-home/` 即中招，整目录删除后按安全姿势重跑（L72）。已实装于 run_cli_driver.sh L22-23。
 - `dispatching-parallel-agents`：并发派发通用法；本 skill §3 是体验套餐配额下的具体约束。
 - `verification-before-completion` / `executing-plans`：断点与验证纪律的通用版；本 skill §2/§5 是其在多渠道子代理场景的特化。
 - `glm53-trial-quota-routing`：派发前路由铁律（三机制谁能真调体验套餐 + 三步验证 SOP + 池死亡处置）。分工：它管「派发前能不能派」，本 skill 管「派发后怎么编排」。

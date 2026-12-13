@@ -33,7 +33,7 @@ metadata:
 | 匿名真实 Chrome 开空间页 + 页面内 wbi fetch | ❌ 列表 XHR 被 vgate 拦，页面显示"还没投过视频"空态 |
 | **Firefox cookies.sqlite 明文提取 SESSDATA+buvid 全套 → 注入脚本** | ✅ 全量拉取（本机 profile cuaak2ah.default） |
 
-Firefox cookie 提取：复制 `C:\Users\MSI\AppData\Roaming\Mozilla\Firefox\Profiles\<profile>\cookies.sqlite` 后 `SELECT name,value FROM moz_cookies WHERE host LIKE '%bilibili%'`，拼 name=value（去重）。Edge/Chrome 的 B 站登录态本机不存在（edge 仅 buvid3/b_nut/sid；Chrome app-bound 加密 yt-dlp 解不开）。
+Firefox cookie 提取：复制 `<home>\AppData\Roaming\Mozilla\Firefox\Profiles\<profile>\cookies.sqlite` 后 `SELECT name,value FROM moz_cookies WHERE host LIKE '%bilibili%'`，拼 name=value（去重）。Edge/Chrome 的 B 站登录态本机不存在（edge 仅 buvid3/b_nut/sid；Chrome app-bound 加密 yt-dlp 解不开）。
 
 **风控时的备用路线：合集/系列 API（polymer 端点族，风险域不同，2026-10-03 实测空间端点 -352/-412/-403 全灭时依然 code=0）**：
 - ⚠️ **2026-10-18 实测 polymer 端点族已失效**：`seasons_series_list` 无登录 cookie 返 -400、带过期 cookie 返 404——不要再走此路线

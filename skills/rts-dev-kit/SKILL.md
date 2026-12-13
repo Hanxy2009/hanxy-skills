@@ -5,7 +5,7 @@ description: RTS 游戏开发 12 件套路由入口——11 个上游 skill（Go
 
 # RTS 开发套件路由 rts-dev-kit
 
-2026-10-30 于 <hostname> 按 `context:rts-skill-kit/20261027-2256-RTS技能包调研安装` 记录的上游仓库与 commit 重建（原装于 DESKTOP-VKOAE16，云端无副本）。
+2026-10-30 于 <hostname> 按 `context:rts-skill-kit/20261027-2256-RTS技能包调研安装` 记录的上游仓库与 commit 重建（原装于 <hostname>，云端无副本）。
 
 ## 路由表
 
@@ -31,4 +31,4 @@ description: RTS 游戏开发 12 件套路由入口——11 个上游 skill（Go
 ## 关键判断（沿袭 2026-10-27 调研结论）
 
 - 没有现成 HTML5 Canvas RTS 完整开发 skill；Godot 参考实现需移植数据流，不能直接运行
-- 《铁锈战争 Mini》项目主流程沿用 rustwar 三件套（dev-playbook / headless-debug / spectate-watch，在 DESKTOP-VKOAE16）——本 kit 只补通用 RTS 知识
+- 《战争风云 Mini》项目主流程沿用 warfront 三件套（dev-playbook / headless-debug / spectate-watch，在 <hostname>）——本 kit 只补通用 RTS 知识

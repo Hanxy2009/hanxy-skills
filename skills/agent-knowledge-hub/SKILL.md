@@ -20,9 +20,9 @@ metadata:
 ## 检索流程
 
 1. read `I:\AI\agent-knowledge\INDEX.md`，按领域定位条目
-2. 条目内含记忆原文的 `file:///C:/Users/MSI/.zcode/cli/memories/.../xxx.md` 绝对链接，read 打开获取配方细节（命令、坑表、参数）
-3. 需要全文搜索时 grep 记忆目录：`C:\Users\MSI\.zcode\cli\memories\projects\files-29df2273b6e3ae0a\memory\`
-4. 技能本体在 `C:\Users\MSI\.zcode\skills\<skill-name>\SKILL.md`（DSH 侧经 `~/.dsh/skills` junction 同源可见）
+2. 条目内含记忆原文的 `file:///<home>/.zcode/cli/memories/.../xxx.md` 绝对链接，read 打开获取配方细节（命令、坑表、参数）
+3. 需要全文搜索时 grep 记忆目录：`<home>\.zcode\cli\memories\projects\files-29df2273b6e3ae0a\memory\`
+4. 技能本体在 `<home>\.zcode\skills\<skill-name>\SKILL.md`（DSH 侧经 `~/.dsh/skills` junction 同源可见）
 
 ## 维护约定
 
