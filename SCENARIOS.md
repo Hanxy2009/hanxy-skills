@@ -1,4 +1,4 @@
-# 按使用场景浏览（217 个技能）
+# 按使用场景浏览（224 个技能）
 
 > 完整仓库：<https://github.com/Hanxy2009/hanxy-skills> ｜ 游戏本体：<https://github.com/Hanxy2009/warfront>
 
@@ -163,13 +163,17 @@
 - [`tavily-search`](skills/tavily-search/)
 - [`zhipu-qingyan-glm54-api`](skills/zhipu-qingyan-glm54-api/)
 
-## 📚 教育 / 文档生产（28）
+## 📚 教育 / 文档生产（34）
 
 - [`argument-structure-scaffold-generator`](skills/argument-structure-scaffold-generator/)
 - [`bookln-listen2docx`](skills/bookln-listen2docx/)
 - [`critical-thinking-task-designer`](skills/critical-thinking-task-designer/)
 - [`disciplinary-writing-scaffold`](skills/disciplinary-writing-scaffold/)
 - [`edu-resource-research`](skills/edu-resource-research/)
+- [`exam-chunk-digitization`](skills/exam-chunk-digitization/)
+- [`exam-chunk-marking`](skills/exam-chunk-marking/)
+- [`exam-layout-compact`](skills/exam-layout-compact/)
+- [`exam-typeset-auto`](skills/exam-typeset-auto/)
 - [`exercise-ppt-generator`](skills/exercise-ppt-generator/)
 - [`foldread-pdf-reader`](skills/foldread-pdf-reader/)
 - [`gaokao-chinese-essay`](skills/gaokao-chinese-essay/)
@@ -178,6 +182,7 @@
 - [`gaokao-liaoning-score-lookup`](skills/gaokao-liaoning-score-lookup/)
 - [`gaokao-shige-dati`](skills/gaokao-shige-dati/)
 - [`gaokao-shige-jiexi`](skills/gaokao-shige-jiexi/)
+- [`gaokao-solving-playbook`](skills/gaokao-solving-playbook/)
 - [`homework-grading-pipeline`](skills/homework-grading-pipeline/)
 - [`humanizer-zh`](skills/humanizer-zh/)
 - [`knowledge-explainer`](skills/knowledge-explainer/)
@@ -186,6 +191,7 @@
 - [`oxr-document-parsing`](skills/oxr-document-parsing/)
 - [`ppt-content-preserving-redesign`](skills/ppt-content-preserving-redesign/)
 - [`pptx`](skills/pptx/)
+- [`question-bank-studio`](skills/question-bank-studio/)
 - [`reading-comprehension-strategy-selector`](skills/reading-comprehension-strategy-selector/)
 - [`text-complexity-analyser`](skills/text-complexity-analyser/)
 - [`turboocr-local-api`](skills/turboocr-local-api/)
@@ -208,7 +214,7 @@
 - [`mindmap`](skills/mindmap/)
 - [`ui-ux-pro-max`](skills/ui-ux-pro-max/)
 
-## 🖥️ 系统 / 运维 / 自动化（23）
+## 🖥️ 系统 / 运维 / 自动化（24）
 
 - [`android-dev-env`](skills/android-dev-env/)
 - [`android-lut-player-dev`](skills/android-lut-player-dev/)
@@ -219,6 +225,7 @@
 - [`github-device-auth-cn`](skills/github-device-auth-cn/)
 - [`k40-acc-charging`](skills/k40-acc-charging/)
 - [`local-deploy-troubleshooting`](skills/local-deploy-troubleshooting/)
+- [`msi-task-scheduling`](skills/msi-task-scheduling/)
 - [`nfc-card-reading`](skills/nfc-card-reading/)
 - [`night-cpu-quiet-mode`](skills/night-cpu-quiet-mode/)
 - [`night-quota-dev-flow`](skills/night-quota-dev-flow/)
@@ -256,4 +263,4 @@
 
 ---
 
-合计 217 个技能。绝大多数目录含 `SKILL.md`（name + description frontmatter）；`_rts-kit` 为多文件工具包（README.md + manifest.json + verify.py），无 SKILL.md。
+合计 224 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
