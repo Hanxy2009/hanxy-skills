@@ -1,4 +1,4 @@
-# 按使用场景浏览（224 个技能）
+# 按使用场景浏览（225 个技能）
 
 > 完整仓库：<https://github.com/Hanxy2009/hanxy-skills> ｜ 游戏本体：<https://github.com/Hanxy2009/warfront>
 
@@ -261,6 +261,10 @@
 - [`source-credibility-evaluation-protocol`](skills/source-credibility-evaluation-protocol/)
 - [`vuln-scan-fix`](skills/vuln-scan-fix/)
 
+## 📦 其他（1）
+
+- [`mock-exam-answering`](skills/mock-exam-answering/)
+
 ---
 
-合计 224 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
+合计 225 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
