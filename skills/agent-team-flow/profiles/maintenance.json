@@ -1,0 +1,34 @@
+{
+  "id": "maintenance",
+  "name": "定期维护（基础设施 + 知识库）",
+  "kind": "maintenance",
+  "logs_dir": "<home>\\bin\\logs",
+  "daily_check": {
+    "tasks": ["WP_DailyCheck_0645", "WP_DailyCheck_0800", "WP_DailyCheck_1000"],
+    "script": "<home>\\bin\\qwen4api\\daily_check.py",
+    "outputs": ["daily_check.log", "daily_check_YYYYMMDD_HHMM.json"]
+  },
+  "dsf_maintainer": {
+    "tasks": ["WP_AgentCheck_0800", "WP_AgentCheck_1000"],
+    "script": "<home>\\bin\\qwen4api\\agent_check.py",
+    "trigger_rule": "读 daily_check JSON；仅 warnings 或 smoke=FAIL 且开机窗允许才启动 headless zcode -p --mode yolo；否则写'未启动代理'",
+    "outputs": ["agent_check.log", "agent_check_YYYYMMDD_HHMM.md"],
+    "default_model": "provider_config defaultModelSelection 当前为 qwen4-portal/auto（2026-12-14 实测）"
+  },
+  "watch_tasks": ["WP_Supervisor_5min", "WP_Watch_15min", "WP_GPU_Hourly", "WP_HourlyPerf", "WP_Check_12_Daily", "WP_Check_2245_Daily"],
+  "zcode_sessions": {
+    "skill_audit": "automation-d8c6c709 周三/周六 03:00（sess_78c38866…）",
+    "open_source": "每周一/四 10:00（sess_954749d6…）",
+    "knowledge_topics": "周三/周日 20:00（sess_fd0521b1…）",
+    "genshin_handoff": "每晚 20:30（sess_8b535545…）",
+    "warfront_round": "23:00（sess_223b64a4…）"
+  },
+  "dedupe_policy": [
+    "Agent Team maintenance flow 只读既有报告做分诊，不另起第二套 daily 检查 / 第二个 headless 维护员",
+    "daily_check clean 且 smoke != FAIL 时：不启动任何模型修复；同一 slot 已有 agent_check 启动则 flow 不重复派单",
+    "知识维护类（skill 巡检 / 开源更新 / 知识专题）可由 flow 统一触发；旧会话保留 2 周作对照/回滚，再决定下线",
+    "禁止自动删除/停用旧计划任务或会话——需用户确认人工门"
+  ],
+  "hard_rules": ["不改电源策略/凭证/AGENTS.md", "wkycloud 上云失败重试一次并记录", "23:00–06:40 禁 WOL；不重启 MSI/<phone>"],
+  "skills": ["agent-team-flow", "wky-agent-cloud", "skill-registry", "remote-wake-control"]
+}

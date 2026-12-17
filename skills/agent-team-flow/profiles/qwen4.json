@@ -1,0 +1,28 @@
+{
+  "id": "qwen4",
+  "name": "MSI 本地 Qwen4 任务分配（单槽）",
+  "kind": "local-llm-dispatch",
+  "gateway": "http://127.0.0.1:18805",
+  "frontdoor": "http://127.0.0.1:18807",
+  "tasks_api": "http://127.0.0.1:18806",
+  "engine": "http://<lan-ip>:8085/v1",
+  "model": "qwen4-35b-a3b-ud-iq4_xs",
+  "engine_context": 131072,
+  "runner": {
+    "task": "WP_WU_RunnerD_5min",
+    "script": "<home>\\.zcode\\workspace\\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\\llm_bench_20261206\\runner_dual_wu.py --loop --lanes 1",
+    "batch": 8,
+    "ledger": "<home>\\.zcode\\workspace\\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\\llm_bench_20261206\\unified_ledger.jsonl",
+    "quarantine": "<home>\\.zcode\\workspace\\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\\llm_bench_20261206\\quarantine_cards.json"
+  },
+  "watch_tasks": ["WP_Supervisor_5min", "WP_Watch_15min", "WP_GPU_Hourly", "WP_HourlyPerf", "WP_Check_12_Daily", "WP_Check_2245_Daily"],
+  "route_tool": "<home>\\bin\\qwen4api\\qwen4_route.py",
+  "rules": [
+    "单槽：同一时刻只允许 1 个本地 Qwen 请求/批；禁止两路 qwen4 子代理并发",
+    "子代理 prompt ≤80K（系统+工具约 40K，服务端硬上限 128K）；大文件用 Read 分段/grep/tail",
+    "机械/按清单/摘要/离线 → qwen4-local（deep）或 qwen4-runner（fast）；判断/视觉/联网/严格 JSON/上下文 >90K/凭据/不可逆/终审 → 云端 DSF",
+    "前台 ≤8 步、后台 ≤30 步；Qwen 返回 BLOCKED / 同调用失败 2 次 / 超预算 → STATUS: ESCALATE 回主代理",
+    "23:00–06:40 禁 WOL；09:00 重启窗口前收口；不杀用户进程；不重启 MSI"
+  ],
+  "skills": ["qwen4-local-dispatcher", "qwen4api-gateway", "strata-local-llm", "msi-task-scheduling", "agent-team-flow"]
+}

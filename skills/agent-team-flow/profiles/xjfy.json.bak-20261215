@@ -1,0 +1,37 @@
+{
+  "id": "xjfy",
+  "name": "行健风云（xjfy / 原神联动季）",
+  "kind": "game-dev",
+  "root": "C:\\Users\\WU\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy",
+  "engine_root": "C:\\Users\\WU\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\xjfy-game",
+  "workspace": "C:\\Users\\WU\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1",
+  "ledger": "C:\\Users\\WU\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-LEDGER.md",
+  "secondary_ledgers": [
+    "C:\\Users\\WU\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\LEDGER_v111_offpeak.md",
+    "C:\\Users\\WU\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\HANDOFF-PART2.md"
+  ],
+  "taskbooks": [
+    "C:\\Users\\WU\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-TASKBOOK.md",
+    "C:\\Users\\WU\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-PART2-TASKBOOK.md"
+  ],
+  "sentinel": "C:\\Users\\WU\\.zcode\\idle-intake\\sentinel-genshin.txt",
+  "dedicated_session": "sess_8b535545-8683-4206-b70f-07e38cfc049e",
+  "state_note": "2026-12-14 实测：GENSHIN-LEDGER 头部 ✅ALL-DONE（SEG-0~8 全绿，SEG-9 无限复测 seq=12）；sentinel-genshin：G seq=12 remaining=0 done=true；GENSHIN-PART2-TASKBOOK v1.1 状态=未开工（等你口令）。",
+  "test_commands": ["tsc 0 + vitest 绿（每段收尾）", "新逻辑 flag 隔离、其余四季逐字节等价（baseline-hash 复验）", "check-full / net-e2e / 公网 wss 真局（按任务书）"],
+  "deploy_rule": "用户常设规则：任务完成即自动部署 + 公网验证（仅当 profile.auto_deploy=true 且任务书授权）",
+  "auto_deploy": true,
+  "model_routing": {
+    "planner": "主会话 / consult-glm54",
+    "dev": "dev-flash（体验套餐）；遵守账本规则",
+    "verify": "verifier-deepseek",
+    "local_qwen4": "禁用（GENSHIN-LEDGER 硬约束：本轮绝不用 MSI Qwen4 / 任何本地大模型；贵通道不入票）"
+  },
+  "hard_rules": [
+    "本轮绝不用 MSI Qwen4 / 任何本地大模型；贵通道不入票（如改规则需用户明示后更新 profile）",
+    "新逻辑 flag 隔离；其余四季逐字节等价",
+    "每段收尾：tsc 0 + vitest 绿 + 账本 + wkycloud + 哨兵",
+    "08:50 前收口"
+  ],
+  "next_actions": ["等用户口令启动 GENSHIN-PART2-TASKBOOK", "SEG-9 复测可由 game-dev-round/maintenance 低频轮询"],
+  "skills": ["agent-team-flow", "offpeak-relay", "dual-model-acceptance"]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "xjfy",
+  "name": "行健风云（xjfy / 原神联动季）",
+  "kind": "game-dev",
+  "root": "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy",
+  "engine_root": "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\xjfy-game",
+  "workspace": "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1",
+  "ledger": "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-LEDGER.md",
+  "secondary_ledgers": [
+    "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\LEDGER_v111_offpeak.md",
+    "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\HANDOFF-PART2.md"
+  ],
+  "taskbooks": [
+    "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-TASKBOOK.md",
+    "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-PART2-TASKBOOK.md"
+  ],
+  "sentinel": "<home>\\.zcode\\idle-intake\\sentinel-genshin.txt",
+  "dedicated_session": "sess_8b535545-8683-4206-b70f-07e38cfc049e",
+  "state_note": "2026-12-15 12:40 实测：build 81ee2a69 已上公网（双机一致）；20 文件 204 passed；氢最终复验 27 条已出（有效 PASS 24 / FAIL 3：#10 #18 #19 留待下一轮）；复验中修 5 处缺陷已部署。",
+  "test_commands": [
+    "tsc 0 + vitest 绿（每段收尾）",
+    "新逻辑 flag 隔离、其余四季逐字节等价（baseline-hash 复验）",
+    "check-full / net-e2e / 公网 wss 真局（按任务书）"
+  ],
+  "deploy_rule": "用户常设规则：任务完成即自动部署 + 公网验证（仅当 profile.auto_deploy=true 且任务书授权）",
+  "auto_deploy": true,
+  "model_routing": {
+    "planner": "主会话 / consult-glm54（仅叫不准时小 turn）",
+    "dev": "wb-hunyuan（混元4flash 免费池优先）；次选 dsf（主代理/verifier-deepseek）",
+    "verify": "verifier-deepseek",
+    "local_qwen4": "禁用（GENSHIN-LEDGER 硬约束：本轮绝不用 MSI Qwen4 / 任何本地大模型；贵通道不入票）"
+  },
+  "hard_rules": [
+    "本轮绝不用 MSI Qwen4 / 任何本地大模型；贵通道不入票（如改规则需用户明示后更新 profile）",
+    "新逻辑 flag 隔离；其余四季逐字节等价",
+    "每段收尾：tsc 0 + vitest 绿 + 账本 + wkycloud + 哨兵",
+    "08:50 前收口",
+    "默认优先混元4flash 免费子代理（可排队）；贵通道只做小 turn 裁决"
+  ],
+  "next_actions": [
+    "下一轮：修 FAIL 3 项（#10 图鉴筛选项 nowrap / #18 shortBar 截断 / #19 空废牌堆虚线框）",
+    "等用户：冰淇淋/乐事效果文案、替换名、季显示名、OCR 12 项数值"
+  ],
+  "skills": [
+    "agent-team-flow",
+    "dual-model-acceptance",
+    "wky-agent-cloud"
+  ]
+}
