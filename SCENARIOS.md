@@ -1,4 +1,4 @@
-# 按使用场景浏览（225 个技能）
+# 按使用场景浏览（233 个技能）
 
 > 完整仓库：<https://github.com/Hanxy2009/hanxy-skills> ｜ 游戏本体：<https://github.com/Hanxy2009/warfront>
 
@@ -91,7 +91,7 @@
 - [`tts-deploy`](skills/tts-deploy/)
 - [`tts-infer`](skills/tts-infer/)
 
-## 🤖 AI Agent 工程（31）
+## 🤖 AI Agent 工程（32）
 
 - [`analyzing-app-principles`](skills/analyzing-app-principles/)
 - [`brainstorming`](skills/brainstorming/)
@@ -124,6 +124,7 @@
 - [`zcode-mcp-process-hygiene`](skills/zcode-mcp-process-hygiene/)
 - [`zcode-model-prompt-adaptation`](skills/zcode-model-prompt-adaptation/)
 - [`zcode-plugins-workflows`](skills/zcode-plugins-workflows/)
+- [`zcode-resource-reserve`](skills/zcode-resource-reserve/)
 
 ## 🔌 AI 平台 / API 集成（35）
 
@@ -261,10 +262,17 @@
 - [`source-credibility-evaluation-protocol`](skills/source-credibility-evaluation-protocol/)
 - [`vuln-scan-fix`](skills/vuln-scan-fix/)
 
-## 📦 其他（1）
+## 📦 其他（8）
 
+- [`agent-team-flow`](skills/agent-team-flow/)
+- [`edu-layout-agent-team`](skills/edu-layout-agent-team/)
 - [`mock-exam-answering`](skills/mock-exam-answering/)
+- [`night-task-stagger`](skills/night-task-stagger/)
+- [`rule-decision-criteria`](skills/rule-decision-criteria/)
+- [`scanned-worksheet-retype`](skills/scanned-worksheet-retype/)
+- [`session-context-mining`](skills/session-context-mining/)
+- [`wu-hardware-stability-audit`](skills/wu-hardware-stability-audit/)
 
 ---
 
-合计 225 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
+合计 233 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
