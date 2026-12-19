@@ -1,4 +1,4 @@
-# 按使用场景浏览（233 个技能）
+# 按使用场景浏览（238 个技能）
 
 > 完整仓库：<https://github.com/Hanxy2009/hanxy-skills> ｜ 游戏本体：<https://github.com/Hanxy2009/warfront>
 
@@ -80,8 +80,9 @@
 - [`video-understanding`](skills/video-understanding/)
 - [`video-use`](skills/video-use/)
 
-## 🎵 音频 / 语音（8）
+## 🎵 音频 / 语音（9）
 
+- [`asr-homophone-lexicon`](skills/asr-homophone-lexicon/)
 - [`gpt-sovits`](skills/gpt-sovits/)
 - [`music-agent-workstation`](skills/music-agent-workstation/)
 - [`qwen-omni-tts-loop`](skills/qwen-omni-tts-loop/)
@@ -91,10 +92,11 @@
 - [`tts-deploy`](skills/tts-deploy/)
 - [`tts-infer`](skills/tts-infer/)
 
-## 🤖 AI Agent 工程（32）
+## 🤖 AI Agent 工程（35）
 
 - [`analyzing-app-principles`](skills/analyzing-app-principles/)
 - [`brainstorming`](skills/brainstorming/)
+- [`cross-session-coordination`](skills/cross-session-coordination/)
 - [`degenerate-loop-guard`](skills/degenerate-loop-guard/)
 - [`dispatching-parallel-agents`](skills/dispatching-parallel-agents/)
 - [`dual-model-acceptance`](skills/dual-model-acceptance/)
@@ -109,11 +111,13 @@
 - [`quality-refinement-autoloop`](skills/quality-refinement-autoloop/)
 - [`receiving-code-review`](skills/receiving-code-review/)
 - [`requesting-code-review`](skills/requesting-code-review/)
+- [`session-title-hygiene`](skills/session-title-hygiene/)
 - [`skill-creator`](skills/skill-creator/)
 - [`skill-registry`](skills/skill-registry/)
 - [`subagent-driven-development`](skills/subagent-driven-development/)
 - [`systematic-debugging`](skills/systematic-debugging/)
 - [`test-driven-development`](skills/test-driven-development/)
+- [`token-budget-hygiene`](skills/token-budget-hygiene/)
 - [`using-git-worktrees`](skills/using-git-worktrees/)
 - [`using-superpowers`](skills/using-superpowers/)
 - [`verification-before-completion`](skills/verification-before-completion/)
@@ -215,7 +219,7 @@
 - [`mindmap`](skills/mindmap/)
 - [`ui-ux-pro-max`](skills/ui-ux-pro-max/)
 
-## 🖥️ 系统 / 运维 / 自动化（24）
+## 🖥️ 系统 / 运维 / 自动化（25）
 
 - [`android-dev-env`](skills/android-dev-env/)
 - [`android-lut-player-dev`](skills/android-lut-player-dev/)
@@ -225,6 +229,7 @@
 - [`env-manager`](skills/env-manager/)
 - [`github-device-auth-cn`](skills/github-device-auth-cn/)
 - [`k40-acc-charging`](skills/k40-acc-charging/)
+- [`local-cron-system`](skills/local-cron-system/)
 - [`local-deploy-troubleshooting`](skills/local-deploy-troubleshooting/)
 - [`msi-task-scheduling`](skills/msi-task-scheduling/)
 - [`nfc-card-reading`](skills/nfc-card-reading/)
@@ -275,4 +280,4 @@
 
 ---
 
-合计 233 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
+合计 238 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。

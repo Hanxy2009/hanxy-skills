@@ -1,4 +1,4 @@
-# 技能总目录（233 个）
+# 技能总目录（238 个）
 
 > 按场景浏览见 [SCENARIOS.md](SCENARIOS.md)
 
@@ -17,6 +17,7 @@
 - [`anim-video-router`](skills/anim-video-router/)
 - [`apihub`](skills/apihub/)
 - [`argument-structure-scaffold-generator`](skills/argument-structure-scaffold-generator/)
+- [`asr-homophone-lexicon`](skills/asr-homophone-lexicon/)
 - [`atlas-uv-fitting`](skills/atlas-uv-fitting/)
 - [`av-capability-map`](skills/av-capability-map/)
 - [`bailian-cli`](skills/bailian-cli/)
@@ -60,6 +61,7 @@
 - [`coding-plan-mcp`](skills/coding-plan-mcp/)
 - [`comfyui-mcp-server`](skills/comfyui-mcp-server/)
 - [`critical-thinking-task-designer`](skills/critical-thinking-task-designer/)
+- [`cross-session-coordination`](skills/cross-session-coordination/)
 - [`davinci-resolve-audio-cleanup-podcast`](skills/davinci-resolve-audio-cleanup-podcast/)
 - [`davinci-resolve-automation`](skills/davinci-resolve-automation/)
 - [`davinci-resolve-color-grade-webcam`](skills/davinci-resolve-color-grade-webcam/)
@@ -130,6 +132,7 @@
 - [`kicad`](skills/kicad/)
 - [`knowledge-explainer`](skills/knowledge-explainer/)
 - [`lan-video-streaming`](skills/lan-video-streaming/)
+- [`local-cron-system`](skills/local-cron-system/)
 - [`local-deploy-troubleshooting`](skills/local-deploy-troubleshooting/)
 - [`markitdown-skill`](skills/markitdown-skill/)
 - [`media-literacy-deconstruction-protocol`](skills/media-literacy-deconstruction-protocol/)
@@ -172,6 +175,7 @@
 - [`sandbox-permission-fix`](skills/sandbox-permission-fix/)
 - [`scanned-worksheet-retype`](skills/scanned-worksheet-retype/)
 - [`session-context-mining`](skills/session-context-mining/)
+- [`session-title-hygiene`](skills/session-title-hygiene/)
 - [`shopping-link`](skills/shopping-link/)
 - [`silent-install`](skills/silent-install/)
 - [`skill-creator`](skills/skill-creator/)
@@ -195,6 +199,7 @@
 - [`text-complexity-analyser`](skills/text-complexity-analyser/)
 - [`text-to-blender`](skills/text-to-blender/)
 - [`tiny-container-android`](skills/tiny-container-android/)
+- [`token-budget-hygiene`](skills/token-budget-hygiene/)
 - [`tts-assistant`](skills/tts-assistant/)
 - [`tts-deploy`](skills/tts-deploy/)
 - [`tts-infer`](skills/tts-infer/)
