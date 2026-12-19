@@ -382,3 +382,93 @@ ticket expired; automatic retake disabled + terminal writeback dropped (already 
 
 **额度耗尽时的处置**：① 先分清是哪道闸；② 额度闸→等 next_refresh_at，**不要反复重试烧调用**；
 ③ 资格/未知→改界面点建；④ 界面也不可用→**退回主会话直接干**（按任务清单顺序，不压队列）。
+
+### 11b. 禁止「下一票」语言（2026-12-08 用户指令，硬性）
+**票内和账本中出现任何「下一票」「留给后面」「从这里接」的语言，agent 都会正确但错误地提前收口。**
+- 账本中**禁止**写「下一票从这里接」「留给下一张票」「T4/T5/T6 留给后面」
+- 票面 prompt 中**禁止**写 PHASE-9 "收尾"暗示终点
+- 正确做法：所有任务都在**本票内**完成。PHASE-9 之后加 PHASE-10 永续模式：
+  "回到 WIP-list 检查所有未完成项并继续做。如果全部完成，用玩家视角打一局完整游戏
+  （从开局到结束），记录所有体验问题。然后继续打下一局。**持续直到被迫中断**。"
+- 账本中只写「已完成」和「未闭环」，**不写「留给后面」**
+
+### 13. 并行调度 v3：任务池 + 资源标签（2026-12-11 用户指令，硬性，**覆盖此前 PHASE 串行模式**）
+
+**用户原话**：闲时 agent 不应该空闲，应该自动进行其他不阻塞的任务。不要低估完成速度，每次安排时按照**至少两倍以上的任务量**再安排。不要让他擅自划分轮数，一直工作，直到终止。
+
+**核心变更：废弃 PHASE 串行模式，改用任务池 + 资源标签调度。**
+
+#### 任务池结构
+```
+任务池 = [
+  { id:'T01', res:'B', desc:'orbit-stall 验证', pri:1 },
+  { id:'T02', res:'S', desc:'手稿15项代码实施', pri:2 },
+  { id:'T03', res:'B', desc:'三档双指行为测试', pri:3 },
+  ...
+]
+```
+每个任务标注**资源类**：
+- `B` = 浏览器独占（daemon/单实例）
+- `S` = 静态代码（grep/写补丁/读码/分析）
+- `N` = 网络远端（ssh/curl/上云/WS 客户端）
+- `M` = 模型调用（opus/GLM 设计裁决）
+- `D` = 文档账本（ledger/skill/memory）
+
+#### 调度算法
+```
+1. 按优先级排序任务池
+2. 取第一个 B 类任务 → 后台启动
+3. 立即取第一个 S/N/M/D 类任务 → 前台做
+4. S/N/M/D 做完 → 取下一个 S/N/M/D
+5. B 类完成通知到达 → 检查结果 → 取下一个 B 类
+6. 回到步骤 3
+7. 任务池空 → 用玩家视角游玩填充（常设项）
+```
+
+#### 任务量 ×2 规则
+- 估计 4h 有效期能完成 N 项 → 准备 **≥2N 项**
+- 例：估计 4h 做 8 项 → 准备 ≥16 项
+- 任务池空 = 调度失败（利用率 <100% = 有空闲窗口）
+- **宁可做不完被切断，不可做完后空闲**
+
+#### 禁止事项
+- **禁止 PHASE 串行模式**（"做完 PHASE-1 才能做 PHASE-2"）
+- **禁止**"等待 B 类任务完成后再继续"
+- **禁止**"先做 B 类，做完再做其他"
+- **禁止**"这一段做完了，让我检查一下进度"
+- **禁止**任何形式的 sleep/wait/poll（用通知回调）
+- **禁止**"时间不够留给下一票/下一轮"
+
+### 14. 配额硬红线：票截止即收口（2026-12-11 R40 教训，用户裁定，硬性）
+
+**事实**：R40 票 01:52 开工、名义 4h 有效期，实际干到 08:06（6h+），大量浏览器验证/部署重活落在高峰时段，
+**烧穿周额度**。闲时票的价值只在免费窗口内；窗口外的重活按正常计费。
+
+**硬性规则**：
+1. **票截止 = 硬红线**：到点即收口（账本终稿+上云+验收），哪怕任务没做完。未完成项如实写账本移交。
+2. **按窗口倒排**：窗口内只排重活（B 浏览器 / 部署 / 模型调用）；静态施工、文档、上云等轻活可溢出（成本低）。
+3. **过期禁 B 类**：UI 显示失败或时间已过 → 严禁启动任何浏览器/部署任务，只做 S/D 类收尾。
+4. **收口检查点前移**：截止前 45min 必须开始收口，不要「再做一项」。
+5. **每小时自检**：`date` 对照截止时刻；剩余 <1h 停止新开工。
+
+**自检命令**：开工时记下 `T_DEADLINE`（票面有效期截止），每次开工新任务前 `date` 比对。
+相关 memory：`offpeak-quota-discipline`。
+
+### 15. 自动派发（14:00 派发 + 20:00 非侵入巡检，2026-12-17 落地）
+
+**用户决策**：每天 14:00 检查当天额度是否使用；未用则衡量近 3 日高 token 开发任务，一次性列全任务池调 OffPeakCreate；**不截断票有效期**；每日 20:00 只做**非侵入巡检** + 定向交接；允许 `SendToSession` 主动唤醒目标会话但严格控制被控会话 token。
+
+**状态目录（机器级）**：`<home>\.zcode\idle-intake\offpeak-dispatch\`
+- `policy.json`：阈值（min_bundle_hours=2、min_items=3、pool_multiplier=2、recent_days=3、active_lock_minutes=120、min_triage_score=8、notify_max_chars=300、dry_run）
+- `scripts/audit.py`：只读审计（`quota`：当日 `take ticket ok` / `bizCode 3103`；`tickets`：生命周期；`recent_sessions`：SQLite `model_usage`+`session` 聚合 + 工作区账本/任务书扫描 + 活跃锁；`resources`：zguard；`sentinels`）
+- `templates/`：`ticket-prompt.md` / `dispatch-ledger.md` / `handoff.md` / `cron-1400-prompt.txt` / `cron-2000-prompt.txt`
+- `runs/<YYYY-MM-DD>/`：`audit.json`、`candidates.json`、`dispatch-ledger.md/json`、`ticket-prompt.md`、`closeout.md`
+- 交接：`<home>\.zcode\idle-intake\handoffs\YYYYMMDD\<task-id>.md` + `HANDOFF-INDEX.md`
+
+**14:00 派发器**：前置对账（补上一票收尾，幂等）→ 额度闸门（当日 take/3103、全局 active、zguard 资源）→ 候选评估（六维分诊≥8、有现成账本/任务书、确定性施工、无活跃锁、无黑名单、真实 output/requests 排序）→ Go/No-Go（总≥2h 且≥3 项；不足不建票）→ 组池 ≥2× 容量且每项写死路径/改法/判据/产物/HANDOFF/目标会话 → OffPeakCreate 一次（默认全自动/默认模型，不传 model）→ 写 ledger + 结束回合保持空闲。禁止自创任务/编造判据；首日 `dry_run=true` 只出草案并自动置 false。
+
+**20:00 非侵入巡检**：不截断票、不停止/取消/重试票、不向运行中/排队中的绑定会话发消息。queued/running → 只读已落盘产物写 partial handoff 到 closeout.md；终态 → 双指标核验（日志终态 + 账本/哨兵/产物）+ HANDOFF + 上云 + SendToSession 短指针（仅 idle、非当前/非在飞、≤300 字、每会话每日≤1 条、只给路径+"按需取用无需回复"）。未收尾次日 14:00 对账。
+
+**平台坑（2026-12-17 实测）**：一个会话只能绑定一个定时任务（`Cannot create a scheduled task inside a session that already belongs to a scheduled task`）；ForkSession（`fault.conversation.rowsRangeConnectionUntrusted`）/ CreateSession（outside trusted scope / Project unavailable）均不可用。第二条自动化改走 **ZCode Desktop UI「自动化 → 创建定时任务」表单**（AXSetValue 填标题/指令，计划 每天 20:00，模式完全访问，模型 DeepSeek/deepseek-flash 最高）；因表单强制要求本地项目，新建项目「闲时任务运维」指向工作区 `draft-1b8dbe48...`（`project_id=0a645250-5fe9-4b62-ac85-2bb288d9d660`），该自动化 `target_task_id=None`（每次运行按项目工作区新建会话）。两条 prompt 统一用绝对机器级路径，使执行会话所在工作区无关。当前：14:00=`automation-fa147991-3f89-4e49-9418-f4c5281c3417`（绑定本会话）；20:00=`automation-93238240-4b6c-41c6-8eca-222fdf3a9a7c`（UI 创建，CronList/DB 已核）。CUA 对 ZCode 独立窗口物理输入（type/paste/scroll/右键）被禁，只有 AXSetValue/AXPress/命中 AX 元素的点击可用。
+
+相关方案全文：`<home>\.zcode\workspace\draft-1b8dbe48-3aaa-40c8-94e2-e387e18c4101\闲时任务自动派发方案-20261216.md`（云 `zcode-ops/闲时任务自动派发方案-20261216`）。

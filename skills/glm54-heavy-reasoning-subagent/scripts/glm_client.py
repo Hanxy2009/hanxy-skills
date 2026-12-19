@@ -2,7 +2,7 @@
 
 Verified 2026-12-05 against app 3.9.0:
   endpoint : POST https://chatglm.cn/chatglm/agent-api/chat/stream
-  sign     : md5(f"{timestamp}-{nonce}-8a1317a7468aa3ad86e997d08f3f31cb")
+  sign     : md5(f"{timestamp}-{nonce}-<app-secret>")
   model    : meta_data.selected_model = glm-5.4 -> server model moe_54
   think    : meta_data.reasoning_effort = max
   search   : meta_data.is_networking = true
@@ -19,7 +19,7 @@ import uuid
 
 import requests
 
-SECRET = "8a1317a7468aa3ad86e997d08f3f31cb"
+SECRET = "<app-secret>"
 BASE = "https://chatglm.cn/chatglm/"
 DEFAULT_DEVICE = "28aef1561a5aaaaa"
 DEFAULT_ASSISTANT = "65940acff94777010aa6b796"

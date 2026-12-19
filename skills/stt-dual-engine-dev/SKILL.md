@@ -7,6 +7,8 @@ description: "本地语音转写(STT/ASR)系统开发手册：Whisper/FunASR双�
 
 适用：本地 GPU 语音转写（STT/ASR）系统的搭建、调优、排障。经验来自双引擎改造、大视频（>2GB）转写优化与服务生命周期治理。
 
+> **⚠️ 平台边界（2026-12-16 新增）**：本 skill 只适用于 MSI/GPU 机或手机端本地部署，**本地工作站（8GB 内存/无独显）禁止本地 STT/ASR**（faster-whisper/FunASR/SenseVoice/whisper.cpp 等）——会内存紧张、夜间噪音大、甚至导致 ZCode 进程重启。本地工作站上转写一律走云端：`bl speech recognize --url <本地路径> --model fun-asr`（长音频/多说话人 `--diarization`）/ `qwen3-asr-flash`（≤5min 低延迟）。详见 `AGENTS.md`「本地工作站本地高算力禁令与云端卸载」。
+
 ## 何时调用
 
 - 搭建/改造本地 STT 服务（Whisper、FunASR、Paraformer、VAD、标点）

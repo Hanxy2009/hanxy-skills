@@ -11,6 +11,7 @@ HYDROGEN_UNAVAILABLE（退出码 3），调用方应自动降级 qwen3.8-omni-fl
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -36,6 +37,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--temperature", type=float, default=0.0)
     p.add_argument("--timeout", type=float, default=120.0)
     p.add_argument("--json", action="store_true")
+    p.add_argument("--text-only", action="store_true",
+                   help="纯文本咨询（艺术设计方向/方案），不需要图片或音频")
+    p.add_argument("--list-models", action="store_true",
+                   help="只查当前 key 分组的模型列表（诊断氢是否可用），不需要 prompt/media")
     return p
 
 
@@ -61,10 +66,6 @@ def main(argv: list[str] | None = None) -> int:
     if args.prompt_file:
         with open(args.prompt_file, encoding="utf-8") as f:
             prompt = f.read().strip()
-    if not prompt:
-        return C.emit({"ok": False, "error": "PROMPT_REQUIRED"}, args.json, 2)
-    if not args.image and not args.audio:
-        return C.emit({"ok": False, "error": "NO_MEDIA", "detail": "至少给 --image 或 --audio"}, args.json, 2)
 
     key = C.load_key(
         ["EIGHTSTOKEN_API_KEY", "STOKEN_API_KEY"],
@@ -76,6 +77,29 @@ def main(argv: list[str] | None = None) -> int:
             "error": "EIGHTSTOKEN_KEY_MISSING",
             "detail": "设置 EIGHTSTOKEN_API_KEY 或写入 <cred-dir>/<upstream>_key.txt",
         }, args.json, 2)
+
+    if args.list_models:
+        status, raw = C.get_json(MODELS_ENDPOINT, key)
+        try:
+            data = json.loads(raw).get("data") or []
+        except Exception:
+            data = []
+        ids = sorted(str(m.get("id", "")) for m in data)
+        gems = [i for i in ids if "gemini" in i.lower()]
+        return C.emit({
+            "ok": status == 200,
+            "status": status,
+            "key_fp": hashlib.sha256(key.encode()).hexdigest()[:10],
+            "total": len(ids),
+            "gemini": gems,
+            "has_hydrogen": "gemini-4-hydrogen" in ids,
+            "detail": "" if status == 200 else raw[:500],
+        }, args.json, 0 if status == 200 else 3)
+
+    if not prompt:
+        return C.emit({"ok": False, "error": "PROMPT_REQUIRED"}, args.json, 2)
+    if not args.text_only and not args.image and not args.audio:
+        return C.emit({"ok": False, "error": "NO_MEDIA", "detail": "至少给 --image/--audio，或显式 --text-only"}, args.json, 2)
 
     try:
         messages = C.build_messages(prompt, args.image, args.audio, args.text)
@@ -130,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
         "latency_s": round(dt, 2),
         "content": content,
         "usage": C.usage_of(raw),
-        "note": "<upstream> usage.audio_tokens 恒报 0，不能作为真听了的证据",
+        "note": "usage 的 audio_tokens 字段不保证准确；真听证据仍以内容描述与真值探针为准",
     }, args.json, 0)
 
 

@@ -1,0 +1,45 @@
+{
+ "_note": "通用语言类纠偏样例。涉及私有设备名/站点/账号的条目已略去——接入时按自身语料补充（结构：canonical/variants/confidence/note）。",
+ "entries": [
+  {
+   "canonical": "待办",
+   "variants": [
+    "代办"
+   ],
+   "confidence": "low",
+   "note": "通用语言类纠偏样例"
+  },
+  {
+   "canonical": "登录",
+   "variants": [
+    "登陆"
+   ],
+   "confidence": "low",
+   "note": "通用语言类纠偏样例"
+  },
+  {
+   "canonical": "会话",
+   "variants": [
+    "绘画"
+   ],
+   "confidence": "high",
+   "note": "通用语言类纠偏样例（Agent 会话语境）"
+  },
+  {
+   "canonical": "复用",
+   "variants": [
+    "服用"
+   ],
+   "confidence": "high",
+   "note": "通用语言类纠偏样例"
+  },
+  {
+   "canonical": "中断",
+   "variants": [
+    "终端"
+   ],
+   "confidence": "medium",
+   "note": "通用语言类纠偏样例（开发中断语境）"
+  }
+ ]
+}

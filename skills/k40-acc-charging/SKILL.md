@@ -1,12 +1,14 @@
 ---
 name: k40-acc-charging
-description: K40游戏版(ares/MTK天玑1200) ACC充电保护运维——状态巡检、失效排查、修复与验证的机器级手册
+description: <phone>游戏版(ares/MTK天玑1200) ACC充电保护运维——状态巡检、失效排查、修复与验证的机器级手册
 ---
 
 # <phone> (ares) ACC 充电保护运维手册
 
 机型：Redmi <phone> 游戏增强版（ares，MT6893，Magisk 31.1 root，MIUI 12.5）。ACC v2023.10.16。
 目标：长期插电驻留 55-60%（充电到 60 停、掉到 55 恢复），acc 路径 `/data/adb/vr25/acc/`，数据 `/data/adb/vr25/acc-data/`。
+
+> 2026-12-11 <site-b>常驻档：`capacity=(15 50 50 60 false false)`（到 60 停、掉到 50 复充）。改档必须双写 `config.txt` 与 `/data/local/tmp/acclogs/.config` 后重启 accd；详见 skill `k40-bhouse-node`。
 
 ## 快速巡检（1 分钟判定健康度）
 

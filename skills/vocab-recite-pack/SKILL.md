@@ -57,3 +57,11 @@ description: 教材词汇/背诵/默写资料包生产管线（docx+pdf 成品�
 - [[exam-typeset-auto]]（试卷排版域；本 skill 管词汇资料包，题型排版走它）
 - [[wps-ocr]] [[turboocr-local-api]] [[oxr-document-parsing]]（OCR 引擎层）
 - [[scanned-worksheet-retype]]（整卷重打录入；本 skill 管单元词汇资料包）
+
+## A5 速记册变体（2026-12-13 实测）
+
+- 白本 b1u1 30 词（`v3_b1u1.json`）→ A5 14.8×21cm、双栏、页边距约 0.8cm；4 页（封面/摘要/30词速览 + 3 组词条 + 双例句）。
+- 入口：`<home>\.zcode\workspace\baiben_auto_test\build_a5.py --unit b1u1 --summary <摘要.txt>`；docx + soffice PDF。
+- A5 页宽窄，词条用 9.4pt 词头、7.0pt IPA（DejaVu Serif）、7.2pt 搭配/例句；30 词速览用 2 列 15 行表格，避免封面页空白。
+- 验收：`pdfinfo` Pages=4、Page size=419.556×595.304；`pdftotext` 命中 30 词；pdffonts 有 Liberation/DejaVu；逐页目检无溢出。
+- 摘要页建议 350–500 字：主题词群 → 构词/词性/重音 → 3 条滚动复习策略；Qwen 被长卡占用时先用本地摘要兜底，空闲后替换重跑。

@@ -22,7 +22,7 @@ python glm_gateway.py --port 8099          # OpenAI 兼容 /v1/chat/completions
 
 ## 协议要点
 
-- **签名**：`X-Sign = md5(f"{ts}-{nonce}-8a1317a7468aa3ad86e997d08f3f31cb")`；ts 为 13 位毫秒，倒数第二位替换为各位数字和的校验位（`(sum(digits)-digit[-2])%10`）。
+- **签名**：`X-Sign = md5(f"{ts}-{nonce}-<app-secret>")`；ts 为 13 位毫秒，倒数第二位替换为各位数字和的校验位（`(sum(digits)-digit[-2])%10`）。
 - **端点**：`https://chatglm.cn/chatglm/agent-api/chat/stream`（**不是** `agent-api/stream`，也不是 `engine/stream`）。
 - **模型**：`meta_data.selected_model`：`glm-5.4`→回包 `moe_54`；`glm-5.3`→`moe_53`；`glm-5.3-flash`→`moe_5turbo`。
 - **思考**：`reasoning_effort:"max"` 才出 `think`；`deep_thinking`/`thinking` 在该端点返回空。

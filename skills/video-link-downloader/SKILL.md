@@ -74,6 +74,20 @@ ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_n
 Copy-Item "<原文件>" "<目标目录>\<平台>_<标题>.mp4" -Force
 ```
 
+## 提速技巧（2026-12-13 实测，重要）
+
+**微信视频号必须限死解析器，否则全量轮询超时**：videodl 默认会串行尝试所有解析器（每个都带网络超时），sph 链接常在后台卡 5 分钟+ 无输出。加 `-a` 只跑视频号解析器，实测 ~1 秒出片：
+
+```bash
+videodl.exe -i "https://weixin.qq.com/sph/AwlEcuSpie" -a "GVVideoClient,GVVIPVideoClient" \
+  -c '{"work_dir": "<工作目录>/videodl_work"}'
+```
+
+- 解析器类名查法：`grep -n "source = " <venv>/Lib/site-packages/videodl/modules/common/gv*.py`（GV=GreenVideo，视频号通道）
+- videofetch 0.9.1 在 PyPI 有包但 pip 直装常失败（files.pythonhosted 拉不动）：先从阿里云镜像 `https://mirrors.aliyun.com/pypi/packages/...` 用 curl 下 whl（注意本地文件名必须保留完整 `xxx-py3-none-any.whl` 格式，否则 pip 报 "not a valid wheel filename"），再 `pip install ./xxx.whl -i https://mirrors.aliyun.com/pypi/simple/`
+- 产物默认落在 **CWD 下的 `videodl_outputs/<解析器名>/`**，不是 work_dir 里（work_dir 只放日志/缓存），别找错地方
+- 网页端兜底：`channels.weixin.qq.com/finder-preview/pages/sph?id=<id>` 可拿到标题/封面/作者（用 chrome-cdp 调页面内 `POST /finder-preview/api/feed/get_feed_info`，body `{"baseReq":{"generalToken":""},"shortUri":"<id>"}`），但网页预览**不给视频流**（只给扫码提示），下载仍需 videodl
+
 ## 故障排查速查表
 
 | 现象 | 原因 | 解法 |

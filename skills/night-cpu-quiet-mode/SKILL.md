@@ -1,6 +1,6 @@
 ---
 name: night-cpu-quiet-mode
-description: 夜间（23:30-06:40）CPU 限频模式：PROCTHROTTLEMAX 固定 70% 封顶（2026-11-19 由 40% 自适应降档改为 70% 固定，性能优先不影响夜间开发；LHM/PawnIO 温度与 USB 麦克风风扇档位仅记录不降档），ZCode 子进程 BelowNormal/EcoQoS；含实测标定数据、计划任务与全部踩坑。触发：用户要求夜间降频/风扇静音/CPU 温度限制/夜间低负载规则/用麦克风测风扇噪声。
+description: 夜间分时段 CPU 限频模式（23:00-00:20 固定 100%，00:20-06:40 固定 50%，06:40 恢复；2026-12-16 用户调整，phases 由 power_policy.json 定义）；LHM/PawnIO 温度与 USB 麦克风风扇档位仅记录不降档，ZCode 子进程 BelowNormal/EcoQoS；含实测标定数据、计划任务与全部踩坑。触发：用户要求夜间降频/风扇静音/CPU 温度限制/夜间低负载规则/用麦克风测风扇噪声。
 metadata:
   type: project
 ---
@@ -10,8 +10,9 @@ metadata:
 ## 效果与适用
 
 - 机器：本地工作站（Intel i3-9100T，Macmini8,1/Hackintosh，Windows 11；风扇 6 档）
-- 窗口：每天 23:30–06:40（跨零点）
-- 目标（2026-11-19 调整）：性能优先，**cap 固定 70%**，不再追求 ≤50°C/≤3 档；温度/风扇仅记录不降档。70% 下 4 线程满载线性插值约 57–59°C（50%=49.9°C、100%=71.8°C）。
+- 窗口：每天 23:00–06:40（跨零点；**分时段**，2026-12-16 用户调整）
+- 目标：**23:00–00:20 固定 100%（全速不降频）；00:20–06:40 固定 50%**；06:40 恢复 100%。温度/风扇仅记录不降档。实测 4 线程满载：50%≈49.9–51°C、100%≈71.8–72°C。
+- **⚠️ 本地 ASR/whisper 全天禁令（2026-12-16 新增）**：限频不替代禁令——本地 faster-whisper/FunASR/whisper.cpp 在 50% 下仍会爆 8GB 内存、夜间风扇噪音大甚至重启 ZCode，**全时段禁止在 本地工作站运行**；语音转写一律云端 `bl speech recognize`。详见 `AGENTS.md`「本地工作站本地高算力禁令与云端卸载」。
 - 2026-11-19 凌晨 4 线程满载实测：
 
 | PROCTHROTTLEMAX | 平均温度 | 最高温度 | 实际频率 |
@@ -34,9 +35,10 @@ metadata:
 2. **调频**：`powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX N` + `/setdcvalueindex` + `/setactive`。
 3. **控制器**：`<home>\bin\nightmode\night_cpu_ctl.ps1`（-Action start/stop/status/auto/install/uninstall）。
 4. **计划任务**（WU 用户、Interactive、Highest）：
-   - `_NightCpu_Start` 每天 23:30 → start
-   - `_NightCpu_Stop` 每天 06:40 → stop
-   - `_NightCpu_BootCheck` 登录时 → auto（夜里重启后自动恢复夜间模式）
+   - `_NightCpu_Start` 每天 23:00 → start（进入 23:00–00:20 100% 阶段）
+   - `_NightCpu_Phase2` 每天 00:20 → start（安全网：若主控制器已跑则 mutex 退出；否则以 00:20–06:40 50% 阶段启动）
+   - `_NightCpu_Stop` 每天 06:40 → stop（恢复原始 cap）
+   - `_NightCpu_BootCheck` 登录时 → auto（夜里重启后按当前时段自动恢复/恢复 100%）
 5. **进程规则**：每 60 秒枚举 ZCode.exe 后代中的 `node.exe`、`zcode-runtime-host.exe`、`python.exe`、`pythonw.exe`、`rg.exe`、`ugrep.exe`，设为 BelowNormal + EcoQoS（Power Throttling EXECUTION_SPEED）；06:40 恢复 Normal/关闭 EcoQoS。
 6. **配置唯一事实源**：`<home>\bin\power_policy.json` 的 `cpu_night` 段。改窗口/温度只改 JSON。
 
@@ -63,10 +65,10 @@ Start-ScheduledTask -TaskName _NightCpu_Start
 
 ## 控制算法
 
-- **2026-11-19 起改为固定 70% 封顶**（用户要求：降到 70% 即可，不影响夜间正常开发）：`initial_cap=min_cap=max_cap=fallback_cap=70`。
-- 温度/风扇闭环代码保留但退化为**只记录不降档**：cap 恒在地板 70%，drop/drop_hard/raise/fan_guard 分支全部被 `cap -gt min_cap` / `cap -lt max_cap` 钳死，action 基本恒为 hold；每 20 秒仍采样温度、每 60 秒仍刷进程规则、每 300 秒无条件重放 70%（防止用户切换电源方案导致失效）。
-- 温度传感器不可用时的开环 fallback 也用 70%（旧值 35% 会把夜间开发拖慢近一半，已同步改掉）。
-- 想恢复旧的「静音优先」闭环：JSON 改回 initial 40 / min 20 / max 45 / target 48 / hard 50 / fallback 35，脚本无需动；标定表见上文。
+- **2026-12-16 起为分时段固定封顶**：`power_policy.json` 的 `cpu_night.phases = [{23:00-00:20, cap=100}, {00:20-06:40, cap=50}]`；`Get-PhaseCap` 每次循环读取 policy 文件，控制器 loop 内到点自动 `phase switch -> cap 50%`（20 秒内切换）。
+- 阶段内为固定封顶：`initial_cap=min_cap=max_cap=fallback_cap=当前 phase cap`（100 或 50）；温度/风扇闭环代码保留但退化为**只记录不降档**（`cap -gt min_cap` / `cap -lt max_cap` 钳死，action 基本恒为 hold）；每 20 秒采样温度、每 60 秒刷进程规则、每 300 秒无条件重放当前 cap。
+- 温度传感器不可用时的开环 fallback 也取当前 phase cap。
+- 想恢复旧闭环：删除/清空 `phases` 并按需改 initial/min/max/fallback；标定表见上文。
 
 ## 麦克风风扇档位判定（2026-11-19 新增）
 
@@ -152,14 +154,14 @@ python fan_noise.py fit --csv mic\fan_calibration_XXXX.csv --levels 6 --feature 
 8. **手动结束任务不会恢复**：必须走 `-Action stop`；06:40 的 `_NightCpu_Stop` 是兜底。若 watcher 被强杀，stop 动作会读 state 文件恢复。
 9. **状态命令的温度**：非提权 `status` 读不到温度（PawnIO 需要管理员），会打印 `n/a`，属正常；watcher 自身是提权任务，日志里的温度有效。
 10. **首次标定顺序**：从低到高或从高到低都要先等余热散掉；20% 首档 51.7°C 是余热假象。
-11. **watcher 只在启动时读一次 JSON**：窗口内改 `power_policy.json` 不会热生效，正在跑的 watcher 仍用旧配置。必须重启：`schtasks /Run /TN _NightCpu_Stop` 等 ~1 分钟（watcher 20 秒一轮询 stop.flag，stop 任务最多等 35 秒）→ `schtasks /Run /TN _NightCpu_Start`，再 `status` 确认 cap 变了。
+11. **phases 热读，其它字段需重启**：`Get-PhaseCap` 每次循环重新读取 `power_policy.json`，窗口内改 `phases` 会在下一次循环（≤20 秒）触发 `phase switch`；但 `window_start/window_end/target_temp` 等字段在 watcher 启动时只读一次，改了要重启：`schtasks /Run /TN _NightCpu_Stop` 等 ~1 分钟（watcher 20 秒轮询 stop.flag，stop 任务最多等 35 秒）→ `schtasks /Run /TN _NightCpu_Start`。
 
 ## 验证清单
 
-- [ ] `powercfg /q SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX` 最后两个 0x 值为 0x46（=70）。
-- [ ] JSONL 每 20 秒有记录，`temp` 非空，`cap` 恒为 70。
+- [ ] `powercfg /q SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX` 最后两个 0x 值：23:00–00:20 应为 0x64（=100），00:20–06:40 应为 0x32（=50），06:40 后恢复 0x64。
+- [ ] JSONL 每 20 秒有记录，`cap` 随 phase 切换（00:00 前后 100 → 00:20 后 50）；`night-latest.log` 有 `phase switch -> cap 50%`。
 - [ ] `Get-Process node | Select PriorityClass` 多数为 BelowNormal。
-- [ ] `Get-ScheduledTask _NightCpu_Start` 状态 Running（窗口内）。
+- [ ] `Get-ScheduledTask _NightCpu_Start / _NightCpu_Phase2 / _NightCpu_Stop` 均为 Highest、Ready/Running 正常。
 - [ ] 06:40 后 cap 恢复 100，JSONL 最后有 `window end reached`，`night-latest.log` 有 `restore power cap`。
 
 ## 维护
@@ -168,4 +170,4 @@ python fan_noise.py fit --csv mic\fan_calibration_XXXX.csv --levels 6 --feature 
 - 换机器：复制 `<home>\bin\nightmode` 整个目录 + 安装 PawnIO + 以提权运行 `-Action install`；先跑 `calibrate.ps1` 重新标定。
 - **白天标定前必须先 `-Action stop`**：否则标定脚本与夜间控制器会互相覆盖 `PROCTHROTTLEMAX`，数据作废。`calibrate.ps1` 已加检测，发现 `state/power_original.json` 存在会直接退出。
 - 设备驱动黑名单变化时，优先升级 LHM/PawnIO，不要退回 WinRing0。
-- 与 `power_policy.json` 的 WOL 窗口相互独立：WOL 仍是 23:00–06:40，CPU 静音是 23:30–06:40。
+- 与 `power_policy.json` 的 WOL 窗口相互独立：WOL 仍是 23:00–06:40；CPU 夜间窗口也是 23:00–06:40，但分时段（23:00–00:20 100%、00:20–06:40 50%）。

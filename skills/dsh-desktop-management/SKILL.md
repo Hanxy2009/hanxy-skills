@@ -61,7 +61,7 @@ ELECTRON_RUN_AS_NODE=1 node desktop-cli.js plugin --profile desktop remove <pkg>
 
 ## IM 桥与 Vision 桥（2026-10-06 二轮已部署）
 
-**QQ 桥（已全线打通）**：`dsh-qq-onebot-bridge` v0.6.3 本地目录安装于 `I:\AI\DSH\dsh-qq-onebot-bridge`，对接本机 NapCat-QCE(669333824)：
+**QQ 桥（已全线打通）**：`dsh-qq-onebot-bridge` v0.6.3 本地目录安装于 `I:\AI\DSH\dsh-qq-onebot-bridge`，对接本机 NapCat-QCE(<qq-bot>)：
 
 ```bash
 # 不在 npm 的插件通用装法：clone → 只装运行时依赖 → 本地 add
@@ -70,8 +70,8 @@ cd <dir> && npm install --omit=dev --legacy-peer-deps   # 官方 peer 由宿主�
 ELECTRON_RUN_AS_NODE=1 node "<work-drive>:/AI/DSH/DSH Desktop/resources/app/lib/desktop-cli.js" plugin --profile desktop add "<dir>"
 ```
 
-- 配置：`cordis.patch.yml` 追加 `id: dsh-qq-onebot-bridge`（port 6700 / accessToken / botQq 669333824 / allowGroups [700983536] / allowUsers []=拒绝私聊 / replyOnlyWhenMentioned true）
-- NapCat 侧：`config/onebot11_669333824.json` 的 `websocketClients` 加 `{enable,url:ws://127.0.0.1:6700,token,messagePostFormat:"array"}`（备份 .bak_dshbridge），重启 NapCat 走 `autoboot_napcat.py`
+- 配置：`cordis.patch.yml` 追加 `id: dsh-qq-onebot-bridge`（port 6700 / accessToken / botQq <qq-bot> / allowGroups [<qq-group>] / allowUsers []=拒绝私聊 / replyOnlyWhenMentioned true）
+- NapCat 侧：`config/onebot11_<qq-bot>.json` 的 `websocketClients` 加 `{enable,url:ws://127.0.0.1:6700,token,messagePostFormat:"array"}`（备份 .bak_dshbridge），重启 NapCat 走 `autoboot_napcat.py`
 - 验证：host 日志 `OneBot bot connected (1 active)` + 6700 ESTABLISHED；群里 @机器人才回（安全默认）
 - ⚠️ 一台机器只允许一个 profile 托管 QQ 桥（共用 cwd 会互写）；web 与 desktop 都装会抢 6700
 

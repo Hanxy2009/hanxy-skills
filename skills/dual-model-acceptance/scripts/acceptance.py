@@ -54,6 +54,45 @@ def sha256_file(path: str) -> str:
         return hashlib.sha256(f.read()).hexdigest()
 
 
+def read_text(path: str) -> str:
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def extract_verdict(text: str) -> str:
+    """精确提取 verdict，禁止用子串（避免 FAIL 报告里的 [pass] 行冒充 PASS）。"""
+    m = re.search(r'["\']verdict["\']\s*:\s*["\'](PASS|FAIL|UNCERTAIN|SKIPPED)["\']', text, re.I)
+    if m:
+        return m.group(1).upper()
+    m = re.search(r'(?im)^\s*verdict\s*[:：]\s*(PASS|FAIL|UNCERTAIN|SKIPPED)\s*$', text)
+    return m.group(1).upper() if m else ""
+
+
+def receipt_present(path: str) -> tuple[bool, str]:
+    """验收回执：JSON（ok/status/verdict/content/error）或 Markdown verdict 行。"""
+    try:
+        raw = read_text(path)
+    except Exception:
+        return False, "unreadable"
+    try:
+        j = json.loads(raw)
+        if isinstance(j, dict) and any(k in j for k in ("ok", "status", "verdict", "content", "error")):
+            return True, "json"
+    except Exception:
+        pass
+    if re.search(r'(?im)^\s*verdict\s*[:：]\s*(PASS|FAIL|UNCERTAIN)', raw):
+        return True, "text"
+    return False, "no_marker"
+
+
+def design_present(path: str) -> tuple[bool, str]:
+    try:
+        j = json.loads(read_text(path))
+        return bool(isinstance(j, dict) and j.get("choice")), "json"
+    except Exception:
+        return False, "unreadable"
+
+
 def slug(text: str, limit: int = 24) -> str:
     """任务 ID 只保留 ASCII，避免中文文件名在 Git Bash/云同步里出现编码问题。"""
     base = re.sub(r"[^A-Za-z0-9]+", "-", text.strip()).strip("-").lower()
@@ -282,6 +321,11 @@ def cmd_finish(args: argparse.Namespace) -> int:
             return 2
 
     nonce = pending.get("nonce") or ""
+    kind = pending.get("kind") or "general"
+    receipts = {}
+    evidence_path = ""
+    evidence_sha = ""
+
     if args.verdict in ("PASS", "FAIL", "UNCERTAIN"):
         if not args.report:
             print(json.dumps({
@@ -298,21 +342,102 @@ def cmd_finish(args: argparse.Namespace) -> int:
                 "hint": "把验收员原始 JSON（含 \"nonce\": \"%s\"）保存为报告后再 finish" % nonce,
             }, ensure_ascii=False))
             return 2
-        if args.verdict.lower() not in report_text.lower():
+        found = extract_verdict(report_text)
+        if not found:
             print(json.dumps({
                 "ok": False,
                 "error": "ATTESTATION_VERDICT_MISSING",
                 "verdict": args.verdict,
-                "hint": "报告里必须出现验收员给出的 verdict（PASS/FAIL）",
+                "hint": "报告里必须有独立的 verdict 行（verdict: PASS/FAIL/UNCERTAIN）或 JSON 字段；不接受子串",
             }, ensure_ascii=False))
             return 2
-    elif not (args.fallback_reason or report_text):
-        print(json.dumps({
-            "ok": False,
-            "error": "SKIP_REASON_REQUIRED",
-            "hint": "SKIPPED 必须给 --fallback-reason 或 --notes 说明原因",
-        }, ensure_ascii=False))
-        return 2
+        if found != args.verdict:
+            print(json.dumps({
+                "ok": False,
+                "error": "VERDICT_MISMATCH",
+                "found": found,
+                "given": args.verdict,
+                "hint": "报告明确 verdict=%s，不能用 [pass] 行或子串冒充 %s" % (found, args.verdict),
+            }, ensure_ascii=False))
+            return 2
+
+        def require_receipt(value, label, checker):
+            if not value:
+                print(json.dumps({
+                    "ok": False,
+                    "error": "%s_RECEIPT_REQUIRED" % label.upper(),
+                    "kind": kind,
+                    "hint": "%s 任务必须附 %s 回执（脚本输出 JSON 或 verdict 行）" % (kind, label),
+                }, ensure_ascii=False))
+                return None
+            ok, why = checker(value)
+            if not ok:
+                print(json.dumps({
+                    "ok": False,
+                    "error": "%s_RECEIPT_INVALID" % label.upper(),
+                    "path": value,
+                    "detail": why,
+                }, ensure_ascii=False))
+                return None
+            return {
+                label + "_path": os.path.abspath(value),
+                label + "_sha256": sha256_file(value),
+            }
+
+        # kind 回执绑定：证明视觉/音频/艺术验收确实跑过，不只是文档承诺
+        if kind in ("visual", "visual+audio", "art"):
+            r = require_receipt(args.visual_report, "visual_report", receipt_present)
+            if not r:
+                return 2
+            receipts.update(r)
+        if kind in ("audio", "visual+audio"):
+            r = require_receipt(args.audio_report, "audio_report", receipt_present)
+            if not r:
+                return 2
+            receipts.update(r)
+        if kind == "art":
+            r = require_receipt(args.hydrogen_report, "hydrogen_report", receipt_present)
+            if not r:
+                return 2
+            receipts.update(r)
+            r = require_receipt(args.design_decision, "design_decision", design_present)
+            if not r:
+                return 2
+            receipts.update(r)
+    else:
+        # SKIPPED：必须有失败原因 + 可复核证据，杜绝“一句 notes 就跳过”
+        if not args.fallback_reason:
+            print(json.dumps({
+                "ok": False,
+                "error": "SKIP_REASON_REQUIRED",
+                "hint": "SKIPPED 必须给 --fallback-reason 说明通道/环境不可用",
+            }, ensure_ascii=False))
+            return 2
+        if not args.evidence:
+            print(json.dumps({
+                "ok": False,
+                "error": "SKIP_EVIDENCE_REQUIRED",
+                "hint": "SKIPPED 必须给 --evidence <失败探针/错误 JSON>，不能只凭口头原因",
+            }, ensure_ascii=False))
+            return 2
+        try:
+            ev_text = read_text(args.evidence)
+            evidence_sha = sha256_file(args.evidence)
+        except Exception as e:
+            print(json.dumps({
+                "ok": False,
+                "error": "SKIP_EVIDENCE_UNREADABLE",
+                "detail": repr(e),
+            }, ensure_ascii=False))
+            return 2
+        if len(ev_text.strip()) < 10:
+            print(json.dumps({
+                "ok": False,
+                "error": "SKIP_EVIDENCE_TOO_SHORT",
+                "hint": "证据文件内容过短，需包含探针错误码/日志",
+            }, ensure_ascii=False))
+            return 2
+        evidence_path = os.path.abspath(args.evidence)
 
     record = {
         "schema": SCHEMA,
@@ -331,6 +456,9 @@ def cmd_finish(args: argparse.Namespace) -> int:
         "criteria_file_sha256": cf_expected,
         "attestation_ok": bool(args.verdict in ("PASS", "FAIL", "UNCERTAIN") and nonce and nonce in report_text),
         "human_override": args.human_override or "",
+        "evidence_path": evidence_path,
+        "evidence_sha256": evidence_sha,
+        **receipts,
     }
     write_json(verdict_path(d, task_id), record)
     pending["status"] = "done" if args.verdict in ("PASS", "SKIPPED") else "fixing"
@@ -438,7 +566,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("start", help="开工登记（预注册判据）")
     s.add_argument("--task", required=True)
-    s.add_argument("--kind", default="general", choices=["general", "visual", "audio", "visual+audio"])
+    s.add_argument("--kind", default="general", choices=["general", "visual", "audio", "visual+audio", "art"])
     s.add_argument("--criteria", default="")
     s.add_argument("--criteria-file", default="")
     s.add_argument("--ttl-hours", type=float, default=8.0)
@@ -454,6 +582,16 @@ def build_parser() -> argparse.ArgumentParser:
     f.add_argument("--fallback-reason", default="")
     f.add_argument("--human-override", default="",
                    help="2 轮未通过后，用户明确要求继续时的授权原话；agent 不得自行填写")
+    f.add_argument("--evidence", default="",
+                   help="SKIPPED 必填：失败探针/错误 JSON 路径")
+    f.add_argument("--visual-report", default="",
+                   help="visual/visual+audio/art 必填：omni 视觉验收 JSON")
+    f.add_argument("--audio-report", default="",
+                   help="audio/visual+audio 必填：音频审听 JSON")
+    f.add_argument("--hydrogen-report", default="",
+                   help="art 必填：氢设计/复验 JSON")
+    f.add_argument("--design-decision", default="",
+                   help="art 必填：强模型选稿 JSON（含 choice）")
     f.set_defaults(func=cmd_finish)
 
     st = sub.add_parser("status", help="查看当前任务与最近验收")

@@ -12,13 +12,13 @@ description: 教育出版物（A5 骑马钉/黑白打印/多版本手册）的 A
 | 角色 | 模型/工具 | 职责 | 调用方式 |
 |---|---|---|---|
 | **主编（Orchestrator，主代理）** | deepseek/deepseek-flash（本会话） | 拆解任务、写设计任务书、分派、程序化校验、修混元代码缺陷、两遍 TOC、拼版、验收收口、上云 | 直接执行 |
-| **设计·视觉（氢）** | `gemini-4-hydrogen`（<upstream>） | 看图诊断、版式设计、内容/视觉验收（首选验收） | `python ~/.zcode/skills/dual-model-acceptance/scripts/hydrogen_review.py --prompt-file <p> [--image ...] --max-tokens 8000 --timeout 300` |
+| **设计·视觉（氢）** | `gemini-4-hydrogen`（<upstream>） | 看图诊断、版式设计、艺术稿/复验；omni 不可用时作为备选视觉验收（注明降级） | `python ~/.zcode/skills/dual-model-acceptance/scripts/hydrogen_review.py --prompt-file <p> [--image ...] --max-tokens 8000 --timeout 300` |
 | **设计·挑战者（fable）** | `claude-fable-5-2`（<upstream>） | 独立第二设计稿，制造真实取舍；不依赖单一审美 | 同上加 `--model claude-fable-5-2`；大图多图易 GOAWAY → 减到 2–3 张图重试 |
 | **设计·审美裁决（opus5.5）** | `consult-opus55` 子代理 / <upstream> `claude-opus-5-5` | 黑白打印美学、封面/版心/层级最终裁决 | Agent `subagent_type=consult-opus55`，给现状参数与 2–3 选项，要求 ≤600 字裁决 |
 | **设计融合（M4）** | MiniMax-M4：`longtask-m4` 子代理（推荐，可 Read/Write 大文档）或 codebuddy `minimax-m4` | 把多份设计提案融合成**唯一可执行规格书**（决策矩阵+JSON 参数+页数推算+实施清单） | Agent `subagent_type=longtask-m4`，read 设计文档、Write `merged_design_m4.md`；codebuddy 直接调用 20k+ 字 prompt 易超时，仅小任务用 |
 | **实施（混元免费池）** | WorkBuddy/codebuddy CLI `hy4flash-free`（免费）→ `hy4flash`（付费兜底） | 读“M4 规格 JSON + 数据 schema + 旧脚本”，生成完整 python-docx 脚本 | `Popen([cmd /c codebuddy-lowmem -p --model hy4flash-free --max-turns 10], input=prompt)`；超时 `taskkill /T /F /PID`；免费池常见 100–200s，给 ≥220s |
 | **验收（独立）** | `verifier-deepseek` 子代理（clean context）+ `acceptance.py` 状态机 | 只读复核内容/页数/版式/拼版/目录/生僻字，输出带 nonce 的 PASS/FAIL JSON | Agent `subagent_type=verifier-deepseek`；须把 start 的 nonce 写进 prompt；最终报告落 `.zcode/acceptance/<task>.report.md` 后 `acceptance.py finish` |
-| **视觉备选（omni）** | `qwen3.8-omni-flash` | 全局规则要求的视觉验收次级检查（氢不可用时降级） | `omni_review.py --prompt ... --image ... --max-tokens 5000 --timeout 220`（图像用绝对路径） |
+| **视觉验收（omni，必做）** | `qwen3.8-omni-flash` | 版式内页/封面/目录/封底的客观断言视觉验收（全局规则：视觉验收必用 omni；艺术设计稿另加氢全链路） | `omni_review.py --prompt-file <p> --image <png> --json`（一页一判据；图像用绝对路径）；氢不可用时在报告注明 |
 
 > 调用前必看 memory `hardware-status.md`；本机模型通道可用性以 `dual-model-acceptance/SKILL.md` 实测为准。
 
@@ -81,9 +81,12 @@ edu_pipeline/
 10. **免费池**：`hy4flash-free` 会 100–200s 返回或超时；必须 `Popen` + 超时 `taskkill /T /F /PID` 杀进程树，避免遗留 node 拖垮队列；失败记 raw tail 并降级 `hy4flash`。
 11. **样张/验收模型偏差**：多图 11 张时 omni/氢可能误读拼版方向/目录不全；用 7–8 张 + 明确标注样张性质与公式重跑；结论以程序核对为准。氢也有假阳性（如“教坊”读音），注释类修改须查教材/词典裁决并留驳回记录。
 12. **词表抽取**：English word list parser 要处理 `▫/*/**` 标记、无词性/无音标的短语（belong to / end up）、词性换行（n. 与 adj. 分行）、行内/行尾原书页码；`parse_vocab_page` 原版会漏 ** 与无 pos 短语。每单元都要计数核对，不能只看抽样。
-13. **三行对译增补模板**：补充篇目用模板 PDF 字体签名解析（SimSun 12 原文 / DengXian 10.4 译文 / KaiTi 10.4 注释），按 y 聚类 + x 排序合并同行碎片，过滤小字号注码；记录彩色高亮（44783/47857）转黑白下划线/加粗；结尾用 lastTN y 截断，避免把赏析段当原文。
+13. **三行对译增补模板**：补充篇目用模板 PDF 字体签名解析（SimSun 12 原文 / DengXian 10.4 译文 / KaiTi 10.4 注释），按 y 聚类 + x 排序合并同行碎片；同行 y 容差按实测（多字体基线漂移 ~3.4pt → 用 6pt，勿用 2–3pt）；原文/注释保留全部 span（提注常用 MS-PGothic/MicrosoftYaHei 异体字体，按白名单滤字体会静默丢 ⑳㉑等注码），圈码正则须覆盖 `①-⑳㉑-㉟`；侧注只在“含 DengXian 译文的正文页”扫描，防止把课后名句/赏析串入末条批注；记录彩色高亮（44783/47857）转黑白下划线/加粗。
+14. **批注型版式（原文【n】↔右侧同号批注）**：用双列表格（主栏 90mm+侧栏 34mm），每行 `cantSplit`，**单元格内段落禁用 keep_next**（LibreOffice 会把整表链成不可分页，表前标题与整表被推到下一页留半页空白）；标题段保留 keep_next 指向表格；侧注按 `side_by_no[n]` 映射到 markers 所在行，不跨行重复。
+15. **验收数字类判据**：篇数/行数/批注数等一律先由脚本从源数据统计再写入判据（手算易错，如 47 写成 46 会变假 P0）；若预注册判据有笔误且验证未开始，用 `acceptance.py cancel --reason` 留审计后更正重 start，禁静默改判据。
+16. **视觉验收 prompt 分型**：封面/目录/内页/封底/拼版各自写专属客观清单（封面不要求目录、内页目录允许页眉页码），不要用一份多页通用清单验单页，否则会产生假 FAIL；封面篇名框多行时注意各行字数均衡。
 
 ## 7. 验收通过判定 & 已知非阻断项范例
 
-- PASS 必须：全部 P0 有可复核证据（内容 0 缺失、页数 %4=0、目录页码全量一致（如 79/79）、拼版逐面 100% 匹配、字号/颜色/边距硬约束、氢 acceptance PASS、verifier-deepseek PASS、acceptance finish）。
+- PASS 必须：全部 P0 有可复核证据（内容 0 缺失、页数 %4=0、目录页码全量一致（如 79/79）、拼版逐面 100% 匹配、字号/颜色/边距硬约束、omni 视觉验收 PASS（艺术稿另加氢全链路）、verifier-deepseek PASS、acceptance finish）。
 - 可接受的 P1：目录长标题悬挂折行、17 行空 notes（无注留空）、PAGE 域渲染 10pt、带圈数字回退字体、模型调用无独立日志只能由产物推断、上云 sidecar 同步延迟（收尾补传并注明）。

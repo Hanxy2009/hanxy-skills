@@ -1,6 +1,6 @@
 ---
 name: bili-link
-description: B站资源获取全链路（搜索/简介/图文/评论免登录 + yt-dlp下载 + whisper理解 + 夸克网盘），2026-10-02 端到端实测，脚本 I:\AI\files\bili_link\
+description: B站资源获取全链路（搜索/简介/图文/评论免登录 + yt-dlp下载 + 云端ASR/视频理解 + 夸克网盘），2026-10-02 端到端实测，脚本 I:\AI\files\bili_link\；本地工作站禁止本地whisper，转写走 bl speech recognize（MSI/GPU或用户批准例外才可本地）
 metadata:
   type: reference
 ---
@@ -18,8 +18,8 @@ metadata:
 | UP主粉丝数/查mid | `search/type?search_type=video&keyword=<UP名>` 结果项自带 `author`+`mid` 字段 → `GET /x/web-interface/card?mid=` 取 `data.follower` | 2026-10-18 实测可行；author 模糊匹配易中仿冒号（"黄夫人の物理"7.9千粉 vs 官方 HuangFuRen 1280万粉），先看 author 名再定 mid |
 | 专栏图文全文 | wap UA 开 `www.bilibili.com/read/cv{id}`，**先 GET 首页领 buvid3/b_nut cookie**，解析 `__INITIAL_STATE__` 的 `"words":"..."` | PC UA 直接验证码墙；无预热 cookie 会拿到 30KB 空壳降级（正常 104KB），<50KB 判失败重试 |
 | 评论区 | `python I:\AI\files\ytdlp\bili_comments.py <BV> --limit N [--replies] --out x.json`（自实现 wbi 签名+自动申领 buvid3） | 直连 reply/wbi/main 是 -403；输出字段 author/text/like_count/date/location |
-| 视频下载 | `<work-drive>:/AI/files/venv_ytdlp/Scripts/yt-dlp.exe --cookies-from-browser edge -f "bv*[height<=480]+ba" [--download-sections "*00:00-0:40"] <URL>` | edge cookie 是过 412 关键（本机已登录 B 站即免操作）；免登录/普通账号上限 1080P（"1080P 高码率"需大会员）；`--print` 会跳过下载 |
-| 视频理解 | `cd /i/AI/files/video_understanding/scripts && <work-drive>:/AI/Environment/miniconda3/envs/ai-main/python.exe analyze_video.py <mp4>`（必须 ai-main Py3.10，whisper-libs 是 cp310） | 40s 视频 19s 出 dossier（转写+联系表+场景切换+SRT）；专有名词同音错误用 `--model medium` 改善 |
+| 视频下载 | `<data-drive>:/AI/files/venv_ytdlp/Scripts/yt-dlp.exe --cookies-from-browser edge -f "bv*[height<=480]+ba" [--download-sections "*00:00-0:40"] <URL>` | edge cookie 是过 412 关键（本机已登录 B 站即免操作）；免登录/普通账号上限 1080P（"1080P 高码率"需大会员）；`--print` 会跳过下载 |
+| 视频理解 | `cd /i/AI/files/video_understanding/scripts && <data-drive>:/AI/Environment/miniconda3/envs/ai-main/python.exe analyze_video.py <mp4>`（必须 ai-main Py3.10，whisper-libs 是 cp310） | 40s 视频 19s 出 dossier（转写+联系表+场景切换+SRT）；专有名词同音错误用 `--model medium` 改善 |
 
 ## UP主空间全量视频列表（2026-10-02 踩通，需登录态）
 
@@ -62,7 +62,7 @@ python I:\AI\files\bili_link\bili_link.py search "关键词" --n 10
 python I:\AI\files\bili_link\bili_link.py info BVxxxx
 python I:\AI\files\bili_link\bili_link.py article cv123
 python I:\AI\files\bili_link\bili_link.py comments BVxxxx --limit 20
-<work-drive>:/AI/files/venv_ytdlp/Scripts/yt-dlp.exe --cookies-from-browser edge -f "bv*[height<=480]+ba" -o "out/%(title)s.%(ext)s" <URL>
+<data-drive>:/AI/files/venv_ytdlp/Scripts/yt-dlp.exe --cookies-from-browser edge -f "bv*[height<=480]+ba" -o "out/%(title)s.%(ext)s" <URL>
 # 理解见上表；夸克见 quarkclouddrive skill
 ```
 
@@ -74,8 +74,15 @@ python I:\AI\files\bili_link\bili_link.py comments BVxxxx --limit 20
 - **Edge cookie 偷不动**：运行中的 Edge 对 Cookies 库完全独占（shutil copy / esentutl /1y / sqlite immutable=1 全失败），别耗时间试解密；有登录需求优先 IAB 页面上下文 fetch（自动带 cookie），或请用户在 IAB 登录。
 - **`-o subtitle:模板` 会静默失效**：不生效时字幕回落到主 `-o` 模板落错目录；稳妥做法=音频与弹幕分两次调用（弹幕用 `--skip-download` + 单模板）。
 - **弹幕 XML 无点赞数**（p 属性旧格式 8 列），按出现顺序取样即可；`x/v1/dm/list.so?oid=<cid>` 免登录可用。
-- **免登录转写路线**：bestaudio → faster-whisper small int8 + VAD + beam1 + 专有名词 initial_prompt，i3-9100T 约 5x 实时；ASR 同音字需成文校正（人名表写进任务 memory/prompt）。
+- **免登录转写路线（本地工作站 2026-12-16 更新）**：本地工作站**禁止本地 faster-whisper**（8GB 内存会被吃垮、夜间噪音大、可能重启 ZCode；旧记录「i3-9100T 5x 实时」已废除）。WU 上 bestaudio → 云端 ASR：`bl speech recognize --url <音频本地路径> --model fun-asr`（长音频/多说话人加 `--diarization --speaker-count N`；≤5min 可用 `--model qwen3-asr-flash` / `qwen-audio-3.0-asr-flash`）；ASR 同音字需成文校正（人名表写进任务 memory/prompt）。下方 2026-12-15 复验提到的 `transcribe.py`（faster-whisper）仅可在 MSI/GPU 机或用户明确批准的例外下使用。
 - **系列枚举**：合集 API 不可用时，用 `search/type?keyword=<UP主名>` 结果项按 mid 过滤 + 换第二关键词交叉核对，弥补 top-50 截断。
+
+## 本地工作站 2026-12-15 全链路复验（免登录、无 I: 盘可跑）
+
+- 脚本（本次产出，位于 `workspace/<session>/scripts/`）：`bili_search.py`（search/type API，随机 buvid3，含 `--n`）、`dump_meta.py`（yt-dlp `--dump-single-json` 批量，产出 meta/*.json）、`dl_batch.py`（480P 批量下载）、`transcribe.py`（faster-whisper small int8，含 `local_files_only=True`）。
+- 实测：search/type code=0（20+ 关键词，~1s/次，字段含 bvid/title/author/mid/duration/play/desc）；**view API 2026-12-15 复测 code=0**（带 buvid3+Referer，旧 412 记录可能已恢复，仍以 yt-dlp 为主路）；yt-dlp 480P 764×480 h264+aac ≈600KB/s（6:54 视频 14MB）；弹幕 `--skip-download --write-subs --sub-langs danmaku` 出 XML；**字幕仍需登录**（免登录只有 danmaku）；ffmpeg contact sheet：`-vf "fps=1/(dur/16),scale=320:-1,tile=4x4" -frames:v 1`。
+- **夜间限频坑（23:00–06:40；23:00–02:00 为 45% cap）**：夜间 `import numpy` 18.7s、`import faster_whisper` 7 分钟未完成（user CPU 仅 0.4s，属 DLL 加载/扫描阻塞）→ **本地工作站一律禁用本地 whisper（全时段），转写改走云端 `bl speech recognize`**；contact sheet 也会超时，需避开夜间或改云端抽帧/轻量处理。
+- yt-dlp `bilisearch` flat 模式只有 id 没有 title/duration，必须逐个 `--dump-single-json` 才能拿元数据；`--dump-single-json` 的 description 往往含完整章节提纲。
 
 相关：[[ytdlp-bili-toolkit]]、[[video-understanding-pipeline]]、[[rpi-community-pipeline]]、[[a4-print-pdf-edge]]
 

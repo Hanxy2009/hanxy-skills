@@ -1,6 +1,6 @@
 ---
 name: decision-search-routing
-description: 决策模型与搜索工具主动调用总闸+验收指标。当任务出现以下任一情形必须加载本 skill 并按表执行：①≥5 个候选对象的筛选/分类/评分/排序/分流/审核/标注；②会话开工需要定路线；③需要联网搜索/深度调研/读网页；④要用 confidence 做自动放行。触发词：决策模型预筛、批量判定、开工路由、search-tool-routing、验收指标、confidence 门槛。
+description: 决策模型与搜索工具主动调用总闸+验收指标。当任务出现以下任一情形必须加载本 skill 并按表执行：①任何规则决策点（算力路由/任务分级/验收路由/混元或Qwen4调度/电源/上云等，见 skill rule-decision-criteria）②≥5 个候选对象的筛选/分类/评分/排序/分流/审核/标注；③会话开工需要定路线；④需要联网搜索/深度调研/读网页；⑤要用 confidence 做自动放行。触发词：规则决策标准、决策卡、算力路由、决策模型预筛、批量判定、开工路由、search-tool-routing、验收指标、confidence 门槛。
 ---
 
 # 决策模型与搜索工具主动调用总闸（2026-11-22 固化）
@@ -11,14 +11,17 @@ description: 决策模型与搜索工具主动调用总闸+验收指标。当任
 
 | 触发情形（满足其一） | 必做动作 | 调用方法 |
 |---|---|---|
+| **任何规则决策点**（算力目标 WU/混元/ASR/强模型/MSI Qwen4/拒绝、任务分级、验收路由、混元/Qwen4 调度、电源/夜间、上云/复盘/资源动作、搜索路由…） | 先查 `rule-decision-criteria` 对应决策卡：硬门先行→decision-model 判边界→低置信/高风险升级强模型或人 | skill `rule-decision-criteria`（`rule_decide.py`） |
 | 任务含 **≥5 个候选对象**的筛选/分类/评分/排序/分流/审核/标注（文章、题目、工单、简历、文件…） | 先 systemone 批量预筛（≤16题/批，"N候选=N问题"模式），LLM 只处理 top 候选与低置信项 | skill `bailian-decision-model` |
-| **会话开工**且任务非一句话可答 | 一发三连问：route（走哪条工作流）+ noul（是否先出计划）+ score（复杂度档位）；conf>0.9 直按判定走，否则按常规流程并说明 | 同上 |
-| 交付前校验（PPT/docx/试卷完成） | 批量 noul 门（每页一题？答案对应？），fail 才回贵通道复检 | 同上 |
-| 模型/供应商选择（本机 10 provider 116 模型） | choice 路由"轻模型 vs 重模型 vs 多代理" | 同上 |
+| **会话开工**且任务非一句话可答 | 按 `R00_session_triage` 发四问：route（工作流）+ need_plan + complexity + task_tier；未校准前输出只作建议/低置信升级（conf 阈值须 ECE 达标才自动放行） | skill `rule-decision-criteria` / `bailian-decision-model` |
+| 交付前校验（PPT/docx/试卷完成） | 批量 noul 门（每页一题？答案对应？），fail 才回贵通道复检 | skill `bailian-decision-model` |
+| 模型/供应商选择（本机 10 provider 116 模型） | choice 路由"轻模型 vs 重模型 vs 多代理"；复杂路由先问 GLM-5.4 | 上述 skill + `consult-glm54` |
 
-**禁用情形**：自由生成、代码、>65536 token 长文、需要给出理由的判断、候选 <5 且一眼可判。
+**禁用情形**：自由生成、代码、>268,288 token 长文、需要理由链/证据分析的判断、不可逆/物理层/用户偏好决策（走强模型/人）；决策模型不得越过确定性硬门。
 
-**置信度纪律（硬性）**：conf 阈值做**自动放行**前，必须先有 ≥30 条本域标注样本的 ECE 实测报告且 **ECE ≤0.15**；未校准只允许"低置信→追问/人工"单方向使用。（本机基线：简单题会给 conf=1.0，未验证分布前 0.9 阈值是占位符。）
+**置信度纪律（硬性）**：conf 阈值做**自动放行**前，必须先有 ≥30 条本域标注样本的 ECE 实测报告且 **ECE ≤0.15**；未校准只允许"低置信→追问/人工"单方向使用。（本机基线：简单题会给 conf=1.0，未验证分布前 0.9 阈值是占位符；`noul` 不返回 confidence；决策日志落 `<home>\.zcode\decision_log.jsonl`，用 `rule-decision-criteria/scripts/ece_check.py` 评估。）
+
+**引擎与降级（2026-12-16）**：主引擎改用 GA `decision-model`（preview 已下线）；token-plan 配额耗尽/不可用时自动回退 `qwen3.8-flash`（DashScope，`enable_thinking:false`，~1s）或确定性规则，结果标注 `engine`；fallback 无可靠置信，只作建议；不得跳过决策或擅自改判据。
 
 ## 二、搜索工具路由矩阵（调用方法细节见 coding-plan-mcp skill）
 
@@ -34,20 +37,22 @@ description: 决策模型与搜索工具主动调用总闸+验收指标。当任
 | 结构化 JSON 备用搜索（脚本管线/RAG） | **bocha** `bocha_search.py` | 坑：site: 无效、文库站污染、中文必须 --query-file |
 | **搜索结果过滤**（候选 ≥5 篇/条） | → 决策模型批量打分 | "博查/tvly 发现 → 决策模型过滤 → 人工只读 top"标准管线 |
 
-## 三、验收指标（V1–V8，全部可执行）
+## 三、验收指标（V1–V10，全部可执行）
 
 | # | 指标 | 阈值/命令 | 判定 |
 |---|---|---|---|
-| V1 | skill 可发现性 | `ls skills` 含本 skill 与 bailian-decision-model；两 description 含触发词 | 缺一即 FAIL |
-| V2 | 决策模型连通 | systemone 探针 HTTP 200，热请求服务端 **≤150ms**（基线 40-56ms） | 400/403/超时 FAIL |
-| V3 | 路由质量 | 15 条基准集（workspace tokenplan/bench_results.json 的 ITEMS）重跑 **≥14/15**；开工三连问单发 input ≤400 tokens | <14 FAIL |
-| V4 | 批量判定 | 15 题/批墙钟 ≤3s、input ≤2500 tokens、无 4xx（上限 16 题硬限制） | 任一超 FAIL |
-| V5 | 校准纪律 | conf 自动放行上线前必须有 ECE 报告（≥30 条样本，**ECE ≤0.15**） | 无报告禁止放行 |
+| V1 | skill 可发现性 | `ls skills` 含本 skill、bailian-decision-model、rule-decision-criteria；description 含触发词 | 缺一即 FAIL |
+| V2 | 决策模型连通 | systemone 探针 HTTP 200，热请求服务端 **≤150ms**（基线 40-56ms）；模型用 `decision-model` | 400/403/超时/配额耗尽须标注并验证 fallback，不得静默 |
+| V3 | 路由质量 | 15 条基准集（workspace tokenplan/bench_results.json 的 ITEMS）重跑 **≥14/15**；开工四问单发 input ≤400 tokens | <14 FAIL |
+| V4 | 批量判定 | 15 题/批墙钟 ≤3s、input ≤2500 tokens、无 4xx（上限 16 题硬限制）；配额耗尽期间记录 fallback 耗时/结果 | 任一超 FAIL |
+| V5 | 校准纪律 | conf 自动放行上线前必须有 ECE 报告（≥30 条样本，**ECE ≤0.15**，`ece_check.py`） | 无报告禁止放行 |
 | V6 | 搜索探针 | `tvly --json search "<英文query>"` 返回 ≥1 条 URL；`bocha_search.py --check` code=200；webReader 提取 ≥500 字 | 任一通道 FAIL 即标注降级 |
-| V7 | 规则落位 | AGENTS.md 含「决策模型与搜索工具主动调用」节；MEMORY.md 有索引行 | 缺 FAIL |
-| V8 | 上云闭环 | `wkycloud publish-skill` ×2 + `publish-memory` + `context save` 均成功且 show 可取回 | 失败须报告 |
+| V7 | 规则落位 | AGENTS.md 含「决策模型与搜索工具主动调用」节（含规则决策标准/降级）；MEMORY/skill 索引含本 skill 与 rule-decision-criteria | 缺 FAIL |
+| V8 | 上云闭环 | `wkycloud publish-skill`（相关 skill）+ `context save` + `output push` 均成功且 show 可取回 | 失败须报告 |
+| V9 | 规则决策卡覆盖 | `rule-decision-criteria/references/decision_registry.json` 的 `coverage` 覆盖 AGENTS.md 全部顶层规则节（无遗漏、每卡含硬门/输入/问题标准/动作映射/置信政策/fallback）；`rule_decide.py --list` 正常 | 有规则无卡/缺关键字段 FAIL |
+| V10 | fallback 可用与留痕 | 主引擎不可用时 `rule_decide.py --card R07a_compute_target --state-file ...` 自动回退并返回合法标签，标注 engine/error，写 `decision_log.jsonl` | 失败或静默吞错 FAIL |
 
-一键验收：`python -I <workspace>/tokenplan/tp_accept.py`（跑 V1/V2/V4/V6 四项自动探针并输出 PASS/FAIL 表；V3 用 bench 脚本，V5/V7/V8 为人工/文件核对项）。
+一键验收：`python -I <workspace>/tokenplan/tp_accept.py`（跑 V1/V2/V4/V6 自动探针；V3 用 bench 脚本；V5/V7/V8/V9/V10 为文件/命令核对项；主引擎配额耗尽时 V2 以 fallback 探针替代并标注）。
 
 ## 四、变更记录
 

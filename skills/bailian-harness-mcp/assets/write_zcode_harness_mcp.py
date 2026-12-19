@@ -22,6 +22,7 @@ SERVICES = {
     "bailian-enhanced-search": "EnhancedSearch",
     "bailian-web-search": "WebSearch",
     "bailian-vertical-search": "VerticalSearch",
+    "bailian-web-fetch": "WebFetch",          # 网页解析；WebParser 是旧码（真实但未开通）
     "bailian-image": "TextGenerateImage",
     "bailian-code-interpreter": "CodeInterpreter",
     "bailian-video": "VideoGenerate",

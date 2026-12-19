@@ -55,7 +55,7 @@ ZCode 的 Bash 工具在 Windows 上是 Git Bash（MSYS）。跨 shell 调用/�
 
 - 空密码账号 password/keyboard-interactive 双双被拒（PermitEmptyPasswords 默认 no + Windows 空密码网络登录限制）→ **publickey 是唯一无密码通道**；确需网络登录可注册表 `HKLM\...\Lsa\LimitBlankPasswordAccount=0`（安全自担）
 - 管理员组用户的公钥装在 `C:\ProgramData\ssh\administrators_authorized_keys`（**不是** `~/.ssh/authorized_keys`），且必须在**目标机本机**管理员 PowerShell 写入（无远程绕过路径）→ `icacls` 修权限 → 重启 sshd
-- **私钥带 passphrase 且 ssh-agent 未起 = "Server accepts key → Permission denied"**（公钥明明配好也白搭）→ 新机一律配无 passphrase 专用密钥（如 `id_ed25519_pi4b` + `IdentityFile`/`IdentitiesOnly`）
+- **私钥带 passphrase 且 ssh-agent 未起 = "Server accepts key → Permission denied"**（公钥明明配好也白搭）→ 新机一律配无 passphrase 专用密钥（如 `id_ed25519_<pi-node>` + `IdentityFile`/`IdentitiesOnly`）
 - 报「host key 变更」= 设备重装过系统：`ssh-keygen -R <ip>` 清旧指纹再连
 - 公钥配了仍 Permission denied 的排查序：私钥 passphrase/agent → authorized_keys 有无 BOM（坑#5）→ 文件 ACL（icacls）→ sshd 是否 Running
 
@@ -69,3 +69,12 @@ ZCode 的 Bash 工具在 Windows 上是 Git Bash（MSYS）。跨 shell 调用/�
 - [[bat-script-guide]]（.bat 文件专属坑，编码 GBK/CRLF）
 - [[wky-agent-cloud]]（wkycloud 排障与多机路径差异）
 - [[exp-plan-dev-pipeline]]（5.3-Flash 子代理管线 24 坑表；本表 #3/#4/#5/#8 与其坑 2/3/4/22 同源）
+
+### 9. 零窗口启动分层 + VBS 纯 ASCII（2026-12-11 实测，MSI 开机自启）
+
+- **层级**：`python.exe >> log`（有控制台）→ `wscript //B + WshShell.Run(...,0)`（多数场景隐藏，但计划任务/高完整性下仍可能闪或残留控制台）→ `pythonw.exe`（GUI 子系统，无控制台）→ `pythonw + subprocess.Popen(..., creationflags=CREATE_NO_WINDOW)`（绝对零窗，子进程也隐）。
+- 常驻 Python 需保留 stdout 时用 `run_hidden_py.py`（pythonw + runpy.run_path + sys.stdout 重定向到日志），不要 `python.exe >> log`。
+- `.vbs` **必须纯 ASCII**：UTF-8 中文注释会让 VBScript 解析器崩（典型报错 `缺少对象: 'sh'`），表现是计划任务 rc=0 但什么都没启动，桌面还留 "Windows Script Host" 错误框。中文注释改英文。
+- **截图验收别用 PowerShell 任务**：PowerShell 控制台会把自己截进画面，误判"有黑框"。用 `pythonw + ctypes GDI BitBlt` 在交互会话截图（见 `I:\AI\files\llm_bench_20261206\capture_bmp.py`）。
+- **防火墙 Block 规则优先于端口 Allow**：被取消的防火墙弹窗会给 `pythonw.exe` 留下 Block 入站规则，表现为本机 127.0.0.1 通、远程超时。排查 `Get-NetFirewallRule -DisplayName 'Python'` 的 Action，删 Block 再加端口 Allow。
+- 计划任务改 action 用 `Set-ScheduledTask -Action (New-ScheduledTaskAction ...)` 最稳，`schtasks /change /tr "带空格的长命令"` 经 ssh/cmd 多层引号容易静默失败。

@@ -1,19 +1,20 @@
 ---
 name: av-capability-map
-description: Use when 任务涉及剪辑/生成/配音/配乐/看视频/音频精修/教学短视频/数字人，需要为音视频子任务选对工具与管线时；也用于判断活该在 本地工作站、远程工作站还是云 API 上跑
+description: Use when 任务涉及剪辑/生成/配音/配乐/看视频/音频精修/教学短视频/数字人，需要为音视频子任务选对工具与管线时；也用于判断活该在 本地工作站、推理工作站还是云 API 上跑
 ---
 
 # 音视频能力路由（对标 Opus 5.5 级 agent 全链路）
 
 ## Overview
-音视频活先路由后动手。三地分工：**本地工作站**（核显 8GB）只做编排、ffmpeg 剪辑、CPU 推理；**远程工作站**（3060 12GB，经 `msi_heavytask.py` + 电源策略）跑蒸馏生成模型；**云 API** 是视频生成的实际主通道。手眼通道分工见 `agent-hand-eye`，看本地视频用 `video-understanding`。
+音视频活先路由后动手。三地分工：**本地工作站**（8GB 内存/核显）只做编排、轻量 ffmpeg 剪辑、云端 API 调用，**禁止本地 ASR/whisper、本地 LLM/TTS、批量渲染等高算力任务**（2026-12-16 硬规则，见 `AGENTS.md`「本地工作站本地高算力禁令与云端卸载」）；**推理工作站**（3060 12GB，经 `msi_heavytask.py` + 电源策略）跑蒸馏生成模型与本地大算力任务；**云 API** 是视频生成、ASR 与重活的默认主通道。手眼通道分工见 `agent-hand-eye`，看本地视频用 `video-understanding`。ASR/语音转写统一云端：`bl speech recognize --url <本地音频路径> --model fun-asr`（长音频/多说话人加 `--diarization`；≤5min 低延迟 `qwen3-asr-flash` / `qwen-audio-3.0-asr-flash`）。
 
 ## 任务 → 工具路由表
 
 | 要做什么 | 首选 | 备选/说明 |
 |---|---|---|
-| 看懂/总结本地视频 | skill `video-understanding`（档案法=骨架+唯一时间事实源） | 视觉增量加 API 点位（2026-11-26 定版）：出题细读=qwen3-vl-plus 帧列表（1元/M、Batch半价、100万token免费）、成片审片=豆包 fps2-5（80K token顶）、免费兜底=GLM-4.6V-Flash；API 时间戳只做段内相对定位（Qwen #1761 bug），绝对锚归 whisper/ffprobe |
-| 按文本/说话人剪视频 | **FunClip**（CPU 可跑，funasr>=1.4.9 单独 venv） | 教学录课切片首选；GGUF 边缘运行时免 GPU |
+| 看懂/总结本地视频 | skill `video-understanding`（档案法=骨架+唯一时间事实源；本地工作站上转写走云端 `bl speech recognize`，不跑本地 whisper） | 视觉增量加 API 点位（2026-11-26 定版）：出题细读=qwen3-vl-plus 帧列表（1元/M、Batch半价、100万token免费）、成片审片=豆包 fps2-5（80K token顶）、免费兜底=GLM-4.6V-Flash；API 时间戳只做段内相对定位（Qwen #1761 bug），绝对锚归云端 ASR 逐句时间戳/ffprobe |
+| 声纹/语音识别（ASR） | 百炼 `bl speech recognize`（`fun-asr` 异步 / `qwen3-asr-flash` 等同步） | **本地工作站禁止本地 whisper/FunASR**；长音频 + `--diarization`；短文件用 Flash；专名用 `--context`/`--vocabulary` |
+| 按文本/说话人剪视频 | **FunClip**（CPU 可跑，funasr>=1.4.9 单独 venv，仅 MSI/GPU 或用户批准例外；WU 禁用本地 FunASR） | 教学录课切片首选；WU 上先用云端 ASR 出文本/时间戳再剪 |
 | 主题→成片全自动（脚本/配音/素材/字幕/BGM） | **MoneyPrinterTurbo**（官方 Agent Skill 可直接挂载；`pip install mpt` 或 Windows 一键包） | 路径勿含中文空格；Edge TTS 免 Key |
 | 程序化剪片/QC 闭环 | 插件 video-agent-kit（37 MCP 工具） | DAVinci Resolve 走其 14 个 skill |
 | 音频可视化精修/导出 | 插件 **soundcraft**（23 MCP 工具：open_editor→import_audio→execute/batch→bounce_mix→save_session） | 先 `open_editor`；或 `/soundcraft:open` |

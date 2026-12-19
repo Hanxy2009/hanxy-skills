@@ -5,14 +5,14 @@ description: 本地工作站 skill 分级调用总闸（L0 规则/L1 路由/L2 �
 
 # skill-registry — 本地工作站 skill 分级调用注册表
 
-> 建立动机（2026-11-26）：224+ skill 无统一调度，同主题 skill 爆炸（路由×3、夜间×2、玩客云×6）导致误触发/漏触发。本表是唯一选层入口；由周巡检全量复核、每任务增量维护。
+> 建立动机（2026-11-26）：224+ skill 无统一调度，同主题 skill 爆炸（路由×3、夜间×2、<cloud-nas>×6）导致误触发/漏触发。本表是唯一选层入口；由周巡检全量复核、每任务增量维护。
 
 ## 分级定义（自上而下，命中即停）
 
 | 层 | 内容 | 何时用 |
 |---|---|---|
 | **L0 规则** | `AGENTS.md` 硬性小节（电源/夜间限频/上云/<phone> 红线/每任务扫描/复盘/经验铁律） | 永远自动生效，零检索 |
-| **L1 路由** | 本 skill（选域）+ memory `hardware-status.md`（设备现状）+ **云端库索引 `wky-INDEX.md`**（库里有什么/别机在跑什么/接管评估——位置 workspace 与 `E:\clouddisk\.index\wky-knowledge-index\`，周巡检再生）；项目任务加项目总控 | 每个非一句话任务开工 |
+| **L1 路由** | 本 skill（选域）+ memory `hardware-status.md`（设备现状）+ **云端库索引 `wky-INDEX.md`**（库里有什么/别机在跑什么/接管评估——位置 workspace 与云盘 `.index\wky-knowledge-index\`（现挂 F=KESU2，盘符随漂移，认卷标）；周巡检再生）；项目任务加项目总控 | 每个非一句话任务开工 |
 | **L2 领域** | 下表入口 skill，按触发词加载 1–3 个 | L1 选定域后 |
 | **L3 云端** | `wkycloud recall` → show top1-2 → 必要时 --archive | L2 无命中 / 需要最新会话实录 |
 
@@ -25,20 +25,25 @@ description: 本地工作站 skill 分级调用总闸（L0 规则/L1 路由/L2 �
 | warfront 项目 | ★warfront-master | warfront-dev-pipeline/debug-playbook/testlab、rts-dev-kit、exp-plan-dev-pipeline（5.3-Flash 编排） |
 | 模型路由（内部池） | glm53-trial-quota-routing | night-quota-dev-flow、bailian-model-recommend、minimax-m31flash-cn、zcode-custom-model-provider、zcode-model-prompt-adaptation |
 | 闲时任务/offpeak | ★offpeak-relay（§八=任务分诊/产能/建票参数） | night-quota-dev-flow（夜间 cron+子代理）、glm53-trial-quota-routing（池路由铁律）、onecloud-task-sync（归档） |
-| 模型路由（外部中转） | opus-model-routing | deepseek-harness-cli |
+| 模型路由（外部中转） | opus-model-routing | deepseek-harness-cli、glm54-heavy-reasoning-subagent（清言 GLM-5.4 重推理）、glm54-game-design-subagent（游戏策划模式）、zhipu-qingyan-glm54-api（清言逆向网关）、workbuddy-hunyuan-subagent（免费混元）；咨询/验收子代理：consult-opus55、consult-glm54、verifier-deepseek、verifier-multimodal（agents 定义） |
+| **本地 LLM（MSI Strata/qwen4）** | ★qwen4api-gateway（WU 网关 :18805，含成本口径/坑表） | strata-local-llm（MSI 引擎配方）、qwen4-local-dispatcher（DeepSeek 调度/双轨/降级）、qwen4-monitor-ui（悬浮窗）、msi-task-scheduling（无人值守跑批纪律） |
+| **双模型验收** | ★dual-model-acceptance（AGENTS.md 12-08/10 硬性：开工咨询/完工验收/状态机） | 开工咨询分流：视觉/审美→consult-opus55，架构/成本→consult-glm54，音频/感知→gemini-4-hydrogen（氢）→qwen3.8-omni 降级；艺术设计必须氢全链路；完工 verifier-deepseek（+verifier-multimodal） |
+| **Agent Team 编排** | ★agent-team-flow（Super Agent 单入口 + 角色 Skill 隔离 + Agent Flow 状态机/白板/卡片 + profiles；flows: research-report、dev-round、content-delivery、release、game-dev-round、qwen4-dispatch、maintenance；profiles: warfront/xjfy/qwen4/maintenance） | dual-model-acceptance（flow 内 verify 步骤）、offpeak-relay（dev-round 账本衔接）、writing-plans、qwen4-local-dispatcher/msi-task-scheduling（Qwen4 profile）、wky-agent-cloud（maintenance 上云） |
 | 决策/搜索 | decision-search-routing | bailian-harness-mcp（百炼 Token Plan Harness 权益 MCP 接入/免费额度通道）、bailian-decision-model、bailian-gen（图/视频/语音生成入口）、bailian-web-search、bailian-protocol（bl 家族共享协议）、tavily-*（research/search）、coding-plan-mcp |
 | 硬件电源 | ★remote-wake-control（含 MSI 电源策略） | night-cpu-quiet-mode、resource-watchdog、msi-resource-index、safe-cleanup、hackintosh-opencore-plan |
-| 跨设备/<phone> | cross-device-task-relay | k40-acc-charging、tiny-container-android、android-dev-env、winlator-android-pc、silent-install |
-| 网络/家庭基建 | ★win-home-server | lan-file-share/screen-control/video-streaming/security-audit、public-file-transfer、wu-private-cloud、docker-selective-start、local-deploy-troubleshooting |
-| 玩客云 | ★wky-agent-cloud（共享库客户端） | wky-onecloud-portal（登录地图）、wky-file-hub、wu-private-cloud（WU 两盘私有云 E=云盘/D=本机扩展）、onecloud-flash、onecloud-task-sync、onecloud-data-safety、quarkclouddrive |
+| 跨设备/<phone> | cross-device-task-relay | k40-bhouse-node（<phone> 异地 <site-b>常驻节点：远程 root/filehub/网关/心跳）、k40-acc-charging、tiny-container-android、android-dev-env、winlator-android-pc、silent-install |
+| 成本/上下文治理 | ★token-budget-hygiene（Token 纪律细则：预算/compact/账本交接/请求保险丝/周 KPI） | cross-session-coordination（跨会话独占资源协商+恢复验收）、session-title-hygiene（会话标题体检/改名）、zcode-model-prompt-adaptation（预注入/分模型提示词）、session-context-mining |
+| 巡检/治理 | ★skill-registry | session-context-mining（会话上下文增量挖掘→规则/skill 固化；周巡检融合）、cloud-asset-curation（云资产盘点，勿与 skill 整理重复）、wu-hardware-stability-audit（硬件稳定性巡检，已移交硬件会话） |
+| 网络/家庭基建 | ★win-home-server | **★storage-routing（落盘分流总闸：卷标定位/类别解析/掉盘纪律）**、**storage-refactor（全家庭存储重构固定 7 阶段：盘点→分类商讨→方案→白天实施→两轮验收→收尾）**、lan-file-share/screen-control/video-streaming/security-audit、public-file-transfer、wu-private-cloud、docker-selective-start、local-deploy-troubleshooting、**★zongkongtai-console（家庭多设备总控台：设备监控/控制/曲线 + 算力统一派发 dispatch.py：ZCode 会话可外派任务优先派 pi/k40/any）** |
+| <cloud-nas> | ★wky-agent-cloud（共享库客户端） | wky-onecloud-portal（登录地图）、wky-file-hub、wu-private-cloud（WU 两盘私有云 E=云盘/D=本机扩展）、onecloud-flash、onecloud-task-sync、onecloud-data-safety、quarkclouddrive |
 | Windows shell | ★win-shell-interop（8 坑） | bat-script-guide、env-manager、sandbox-permission-fix、dsh-desktop-management、zcode-mcp-process-hygiene、zcode-plugins-workflows、zcode-local-relay、github-downloader |
-| TTS/语音 | ★tts-assistant（路由入口） | tts-infer（引擎手册）、gpt-sovits、qwen-omni-tts-loop、stt-dual-engine-dev、capswriter-voice-input、wechat-audio-dialogue、bookln-listen2docx |
+| TTS/语音 | ★tts-assistant（路由入口） | tts-infer（引擎手册）、gpt-sovits、qwen-omni-tts-loop、stt-dual-engine-dev、capswriter-voice-input、asr-homophone-lexicon（用户语音输入同音纠偏：hook+词表+扫描器）、wechat-audio-dialogue、bookln-listen2docx |
 | 音乐 | ★music-agent-workstation | bitwize-music、sound |
-| OCR/文档转换 | turboocr-local-api / wps-ocr | scanned-worksheet-retype、foldread-pdf-reader、oxr-document-parsing、markitdown-skill、minimax-docx/pdf/xlsx |
+| OCR/文档转换 | turboocr-local-api / wps-ocr | scanned-worksheet-retype、foldread-pdf-reader、oxr-document-parsing、markitdown-skill、minimax-docx/pdf/xlsx、wps-cloud-organize（WPS 云文档批量入库） |
 | 试卷/题库排版 | exam-typeset-auto | exam-layout-compact、exam-chunk-marking、exam-highlight-chunk-digitization、zujuan-xkw-automation、question-bank-studio、jiexi-norm |
 | 词汇/背诵资料包 | vocab-recite-pack | en/gaokao 系（gaokao-solving-playbook、gaokao-*-essay 等）、yuwen-essay-grading、homework-grading-pipeline |
 | 教学 PPT/课件 | exercise-ppt-generator | pptx、ppt-content-preserving-redesign、frontend-slides、mindmap、edu-resource-research、notebooklm |
-| 视频/动效 | ★anim-video-router | video-editing、video-shotcraft、onetake、code-animation-prompts、av-capability-map、video2code:*、video-agent-kit:*、social-video-folder-autocutter、video-link-downloader |
+| 视频/动效 | ★anim-video-router | warfront-promo-video（战争风云实机 PV 全管线）、video-editing、video-shotcraft、video-use（对话式剪辑）、onetake、code-animation-prompts、av-capability-map、ffmpeg-skill（本地 FFmpeg 剪辑）、video2code:*、video-agent-kit:*、social-video-folder-autocutter、video-link-downloader、bili-link |
 | 相机/摄影 | a6700-photo-post-pipeline | a6700-slog3-toolkit、sony-camera-remote-control-and-crskd、handbrake-cli、davinci-resolve-* 系 |
 | 电子硬件 | ★cad-pcb-agent-pipeline | kicad、jlcpcb、spice、freecad-scripts、bom-sourcing-cn、emc、nfc-card-reading |
 | 游戏开发（非 warfront） | rts-dev-kit | godot-* 系、blender-* 系、bevy-genre-rts、game-ai、ai-behavior-trees-utility-ai |

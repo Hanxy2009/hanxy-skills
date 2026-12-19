@@ -86,3 +86,10 @@ python run_improvement.py          # self-review -> playbook -> retake
 - 同卷复测可能包含题目记忆；要证明泛化，另做 held-out 变式卷。
 - 本地 Qwen 的评分点匹配对同义表达敏感；主观题建议“确定性 checks + 强模型抽样复核”。
 - 试卷饱和时（baseline 48/48），应优先换更难题，而不是继续加规则。
+
+## 高考六科来源与补充清单
+
+- 权威模拟卷：夸克网盘 `2025年点石联考东北“三省一区”高三年级12月份联合考试（A版）` 六科（语文/数学/英语/物理/化学/生物），试题+答案已云 OCR；本地路径 `E:\exam_resources_20261214\`。
+- 六科专项检查清单见 [references/gaokao_six_subject_playbook_20261214.md](references/gaokao_six_subject_playbook_20261214.md)。
+- 具体题卡/OCR 文本/迷你卷：`llm_bench_20261206/gaokao_mini_20261214.json`、`gaokao_mini_runs_20261214/`。
+- 本次迷你卷（17 题/34 分）baseline 28/34；自评复核 30/34；错误本复测见 `summary_v3.json`。同卷提分必须同时看“错题本复测”和“未见过卷”的泛化。

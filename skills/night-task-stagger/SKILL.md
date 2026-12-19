@@ -96,7 +96,22 @@ python <home>\bin\zguard\zguard.py status                    # 看 available_mb/
 
 任务 JSON 字段：`id, title, importance(1-5), urgency(1-5), est_min, heavy?(true/false), deadline?("HH:MM"), notes?`。
 
-## 五、启动/结束内存纪律（2026-12-16）
+## 五、启动/结束内存纪律（2026-12-16；2026-12-18 强制化）
+
+### 统一调度：night-dispatcher（2026-12-18 v2，用户指令：取消 block 改统一调度）
+- 高峰期 **23:00–01:00** 所有会话的新任务先经专职调度子代理 **`night-dispatcher`**（主会话用
+  Agent 工具 `subagent_type: night-dispatcher`）统一排程，不再由 hook 直接 block：
+  1. 调度员读实时状态（zguard status + `stagger.py --admit` + 会话数）；
+  2. 确定性决策：资源不足/超并发 → 本机不启动转外派或排队；heavy → ≥01:00；23:00–00:20
+     （CPU 100%）P0 非 heavy 可立即跑；00:20 后（CPU 50%）只批轻任务；
+  3. 可外派任务走 `dispatch.py run --target any|pi|msi`；WU 只留编排；
+  4. 分配槽位与内存预算（reclaim --start / 结束 --cleanup-own）并落 NIGHT-PLAN 账本；
+  5. 回执 ≤12 行（DISPATCH/REASON/BUDGET/NEXT）。
+- hook `night_gate.py` 改为 **advisory**：高峰期自动注入「先交 night-dispatcher 调度」指引与
+  实时资源状态，不再 block；01:00–08:50 仅提醒 cleanup；`night_gate.off` 可禁用；审计
+  `night_gate.jsonl`（decision=advise）。
+- zguard 内存防线（trim/WS floor/优先级）保留；night-dispatcher 不跑任务本体，只调度记账。
+### ~~强制闸门 night_gate（2026-12-18 v1，已废弃→见上「统一调度」v2 advisory）~~
 
 ### 启动时：修剪别人，给自己腾地方
 - 任务开工执行 `python <home>\bin\nightstagger\reclaim.py --start`（可先 `--list` 看候选、`--dry-run` 演练）。
@@ -124,6 +139,7 @@ python <home>\bin\zguard\zguard.py status                    # 看 available_mb/
 - **准入阈值基于 zguard 状态**：若 zguard 未运行/状态过期，`--admit` 会 WAIT；先
   `zguard.cmd ensure` 再启动。
 - 夜间 CPU 时段：23:00–00:20 100%、00:20–06:40 50%、06:40 后 100%（`power_policy.json` `cpu_night.phases`）；`heavy` 任务强制 01:00 后才可启动；本地高算力（whisper/LLM/转码/批量 OCR）仍全天禁止，夜间任务优先云端 API/混元。
+- **12-18 事故复盘**：错峰规则书面存在但无强制点——夜间 11 个会话（offpeak 票 23:42 放行 + automation 20:00 会话 + 手动），commit 94%、每 20s trim 1GB 仍不够，00:19:58 再次 watchdog_recycle（RPC 发起 00:17）。且 perfhub 面板 manual override 在 23:38/23:46/00:10 把 cap 从 100 压到 60–70%，放大超时。修复：night_gate hook 强制闸门（上）+ perfhub 夜间锁（23:00–06:40 面板调参不得低于当前 phase cap；解锁文件 `nightmode\state\manual_lock.off`）+ 外派联动。**教训：靠会话自觉执行的规则必然失效，必须有机器强制点。**
 
 ## 七、相关
 

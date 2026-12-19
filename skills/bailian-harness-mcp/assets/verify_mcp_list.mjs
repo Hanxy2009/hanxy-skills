@@ -1,8 +1,8 @@
 // probe_mcp_list.mjs — 用独立 app-server 的 mcp/list 验证 Harness MCP 配置被 ZCode 接受并连上
 import { spawn } from 'node:child_process';
 
-const WS = '<home>\\draft-522a64f2-ea86-48d7-97ac-24aaf2c45e0e';
-const child = spawn(process.execPath, ['<zcode-dir>\\glm\\zcode.cjs', 'app-server', '--stdio'], {
+const WS = '<home>\\.zcode\\workspace\\draft-522a64f2-ea86-48d7-97ac-24aaf2c45e0e';
+const child = spawn(process.execPath, ['C:\\Program Files\\ZCode\\resources\\glm\\zcode.cjs', 'app-server', '--stdio'], {
   stdio: ['pipe', 'pipe', 'pipe'],
 });
 

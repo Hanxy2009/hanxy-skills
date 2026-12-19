@@ -1,16 +1,18 @@
 ---
 name: bailian-decision-model
-description: 阿里云百炼决策模型（decision-model-preview，System One API）调用与工作流接入。**主动触发**：任务含 ≥5 个候选对象的筛选/分类/评分/排序/分流/审核/标注（文章、题目、工单、简历、文件），或会话开工需定路线，或涉及 decision-model、systemone、bl decision、决策模型、Token Plan、confidence 门槛。含 Token Plan 专用域名/鉴权坑、完整请求 schema、本机实测延迟与对照实验、ZCode 工作流接法与维护方法。何时必须用（检查表）与验收指标见 skill `decision-search-routing`。
+description: 阿里云百炼决策模型（decision-model，System One API；preview 2026-12-14 下线）调用与工作流接入。**主动触发**：任务含 ≥5 个候选对象的筛选/分类/评分/排序/分流/审核/标注，或会话开工需定路线，或涉及规则决策标准/算力路由/决策卡，或涉及 decision-model、systemone、决策模型、Token Plan、confidence 门槛。含专用域名/鉴权坑、完整请求 schema、本机实测延迟与对照实验、ZCode 工作流接法与配额耗尽 fallback；规则决策卡见 skill `rule-decision-criteria`。何时必须用（检查表）与验收指标见 skill `decision-search-routing`。
 ---
 
 # 阿里云百炼决策模型（System One API）接入与工作流复用
 
 2026-11-21 本地工作站实测打通。决策模型 = 不生成文本的结构化判定模型：一次前向并行返回 `choice`（多选一）/ `noul`（是否）/ `score`（有序量表）的判定 + 概率分布 + 置信度。热请求服务端延迟约 **50ms**，限时免费期**不消耗 Token Plan Credits**。
 
+> **2026-12-16 更新**：`decision-model-preview` 已于 2026-12-14 下线，统一用 GA 模型 **`decision-model`**（上下文上限 268,288 token、支持图片 `image/images/assets`、questions 上限 16）。2026-12-16 实测 token-plan 月配额耗尽（HTTP 429 `insufficient_quota`，12-18 16:00 UTC / 12-19 00:00 CST 重置）；此时用 `rule-decision-criteria/scripts/rule_decide.py` 自动回退轻量云端分类 `qwen3.8-flash`（`enable_thinking:false`，~1s）或确定性规则，不得卡死/静默跳过。推荐直接用 HTTP 或 `rule_decide.py`；`bl decision` 在某些环境会卡版本检查且不读 profile key（需 `DASHSCOPE_API_KEY`）。
+
 ## 何时用 / 何时不用
 
-**用**：分类路由、是非门控、量表评分、批量标注、结果校验——凡是"答案在一个小集合里"的判断。
-**不用**：自由文本生成、代码编写、超过 65536 token 的长上下文（会拒收/截断）、需要理由链的判断（它不给文本，只给判定）。
+**用**：分类路由、是非门控、量表评分、批量标注、结果校验、**规则决策卡**（算力目标/任务分级/验收路由等，见 skill `rule-decision-criteria`）——凡是"答案在一个小集合里"的判断。
+**不用**：自由文本生成、代码编写、超过 268,288 token 的长上下文（会拒收/截断）、需要理由链/证据推理的判断（它不给文本，只给判定）、不可逆/物理层/用户偏好决策（走强模型或人）。
 
 ## 端点与鉴权（三条生死线，全踩过）
 
@@ -29,7 +31,7 @@ description: 阿里云百炼决策模型（decision-model-preview，System One A
 ```jsonc
 POST /compatible-mode/v1/systemone
 {
-  "model": "decision-model-preview",
+  "model": "decision-model",
   "state": "文本 | 对象 | 数组",          // 业务状态；对象/数组会被序列化后送模型
   "questions": {
     "qid": { "type": "choice", "instructions": "...",

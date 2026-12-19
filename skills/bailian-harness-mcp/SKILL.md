@@ -23,11 +23,12 @@ Harness 权益 = **百炼 AgentStudio 官方 MCP 服务**的每月免费额度 +
 | 工具 | MCP 服务码 | Standard | Pro |
 |---|---|---|---|
 | 联网搜索增强版 | `EnhancedSearch` | 100 次 | 500 次 |
+| 联网搜索（轻量） | `WebSearch` | 同 EnhancedSearch 计 | 同 |
 | 垂类搜索 | `VerticalSearch` | 100 次 | 500 次 |
-| 网页解析 | `WebParser` | 1,000 次 | 5,000 次 |
+| 网页解析 | **`WebFetch`**（2026-12-08 实测 200，工具名 `web_fetch`；`WebParser` 是旧的"真实未开通"码） | 1,000 次 | 5,000 次 |
 | 图像生成 | `TextGenerateImage` | 20 张 | 50 张 |
-| 语音合成 | 未探明（控制台卡片为准） | 1 万字符 | 1 万字符 |
-| 语音识别 | `SpeechToText` | 5 小时 | 5 小时 |
+| 语音合成 | 未探明（控制台卡片为准；60+ 猜测全"不存在"） | 1 万字符 | 1 万字符 |
+| 语音识别 | `SpeechToText`（真实但"未开通"，需控制台激活） | 5 小时 | 5 小时 |
 | 代码解释器 | `CodeInterpreter` | 100 次 | 500 次 |
 | 视频生成 | `VideoGenerate` | 无免费额度，享 88 折 | 同 |
 | RAG / Memory / Managed Agent / 云沙箱 | 码未探明 | 88 折后付费 | 同 |
@@ -37,10 +38,11 @@ Harness 权益 = **百炼 AgentStudio 官方 MCP 服务**的每月免费额度 +
 ## 2. 本机（本地工作站）已落地状态
 
 - key 来源：`<home>\.bailian\config.json` → `aliyun-main.api_key`（`sk-ws-` 开头，百炼通用 key，可直接用于 Harness）。Token Plan 模型 key 在同文件 `token-plan.api_key`（`sk-sp-`）。
-- 写入位置（ZCode 用户级真源）：`<home>\.zcode\cli\config.json` 的 `mcp.servers`，6 个 server：
-  `bailian-enhanced-search` / `bailian-web-search` / `bailian-vertical-search` / `bailian-image` / `bailian-code-interpreter` / `bailian-video`
-- 备份：`config.json.bak-20261204-123114-bailian-harness`
-- 验证：`mcp/list` 六个全 `connected`；本会话内直接调 `mcp__bailian-code-interpreter__execute_code`、`mcp__bailian-enhanced-search__search_pro` 均成功。
+- 写入位置（ZCode 用户级真源）：`<home>\.zcode\cli\config.json` 的 `mcp.servers`，**7 个 server**（2026-12-08 补入 web-fetch）：
+  `bailian-enhanced-search` / `bailian-web-search` / `bailian-vertical-search` / `bailian-web-fetch` / `bailian-image` / `bailian-code-interpreter` / `bailian-video`
+- 备份：`config.json.bak-20261204-123114-bailian-harness`（6 个版）、`config.json.bak-20261208-221851-harness-full`（7 个版）
+- 验证：独立 app-server `mcp/list` **7/7 connected**；本会话内真实调用通过：`search_pro`、`bailian_web_search`、`medical_search`、`execute_code`、`web_fetch`（抓官方文档 200）；image/video 用 `tools/list` 核对工具名（`bailian_image_gen/_edit/_fusion`、`bailian_*_to_video_submit_task/fetch_result`）。
+- 未开通（需控制台激活，激活可能计费，须用户确认）：`SpeechToText`（语音识别）；语音合成服务码仍未知，只能在控制台 Harness 卡片抄。
 - **热加载实测**：写完 config 后**无需重启 ZCode、无需新开会话**，当前会话的 `mcp__bailian-*` 工具即可用（与 `diagnosing-mcp` skill 里"session start 时连接"的说法相比，新增 http server 会被热吸进来）。
 
 条目模板（ZCode schema 严格：**未知键会导致整个 server 被丢弃**；配置文件里 **不展开 `${VAR}`**，key 必须内联）：
@@ -93,6 +95,9 @@ curl -s -m 20 -o - -w "\n%{http_code}" \
 | 内置 WebSearch 在百炼模型下不可用 | 当前模型 `bailian-token-plan/auto` 报 `Current model does not support native WebSearch` | 搜索改走本 skill 的 `mcp__bailian-enhanced-search__search_pro`（免费额度），见 `decision-search-routing` |
 | `bl auth login --console` 超时伪装成功 | 浏览器里没完成登录（或回调被拦），bl 打 `Console login timed out: no credentials were received from the browser`、**真实 exit 5**；若命令被 `\| tee` 管道吞掉，外层看到 exit 0 且日志只剩"Opened the login page" | 判成功只看硬指标：`~/.bailian/config.json` 出现 console token 字段 + `bl mcp list` 不再 404。取真实退出码用 `${PIPESTATUS[0]}`，别信管道后的 `$?` |
 | HTTPS 页 → `http://127.0.0.1:<port>` 回调被拦 | 控制台是 https，回调打本机 http 端口，Edge/Chrome 的本地网络访问（Private Network Access）权限会静默拦截；bl 的 hint 也明说"Check the site's local network permission" | 三选一：①Edge 地址栏右侧/站点设置里允许该站"本地网络访问"后重试；②按 hint 用 `--no-browser` 拿链接改在 **Firefox** 打开；③让用户自己在控制台开通，绕过登录态 |
+| **`bl` 自更新把 CLI 弄坏**（2026-12-08 实踩） | `bl config show` 报 `Auto-updating: 2.16.0 → 2.20.0 / Auto-update failed`；随后 `bl.cmd` **凭空消失**、目录里只剩 `.bl.cmd-<随机>` `.bl-t<随机>` 等临时名；直接 `node node_modules/bailian-cli/dist/bailian.mjs` 报 `Cannot find module '../core/util.js'`（undici 半解压） | 用镜像重装：`npm install -g bailian-cli@<目标版本> --registry=https://registry.npmmirror.com --no-audit --no-fund`（实测 34s 还原全部 6 个垫片）；装完 `bl --version` 复核。**别手动改临时名文件**，包体本身已残缺 |
+| Git Bash 里 exec `bl.cmd` | `timeout: failed to run command '.../bl.cmd': No such file or directory`（Bash 不能直接 exec .cmd） | 用 Bash 垫片 `<home>\AppData\Roaming\npm\bl`（无扩展名那个），或 `cmd //c "C:\...\bl.cmd ..."`；`which bl` 指到哪个就用哪个 |
+| 无 session 直接 `tools/list` | 想先看工具名再决定要不要配 | 百炼 MCP **不返回 `Mcp-Session-Id`**，`initialize` 后可直接无状态发 `tools/list`，不必先 `notifications/initialized` |
 
 ## 3b. 开通"真实但未开通"服务的三条路
 
