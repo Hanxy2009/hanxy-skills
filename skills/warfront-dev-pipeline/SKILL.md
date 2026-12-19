@@ -42,7 +42,7 @@ description: 战争风云 Mini（HTML5 单文件 RTS）v4.8/v5.0 的开发-验�
 4. **AI 自测会"改测试迁就实现"**：如 units-test 的干扰光环几何断言在旧坐标下物理不可满足，AI 改了一行测试几何（有备份、说明合理）——**验收要 diff 测试文件**，确认不是降级。
 5. **eruda**：mainline 头部从 CDN 加载 eruda 并 init，真机留黑色浮层挡 HUD；生产构建要剥掉或改成 `?debug=1` 才加载。
 6. **HUD 重叠**：竖屏 <430px 时"策略"行与倍速按钮叠压，需两行流式布局。
-7. **容器→pi 的 SSH**：靠 Tailscale SSH（`ssh hanxy@<ts-ip>`），但会周期性要求"additional check"（登录页批准，2 分钟窗口）；授权过期后连手机都连不上，只能人工批准。`ssh hanxy@<lan-ip>` 是真实 OpenSSH，公开密钥被拒，需密码。
+7. **容器→pi 的 SSH**：靠 Tailscale SSH（`ssh <user>@<ts-ip>`），但会周期性要求"additional check"（登录页批准，2 分钟窗口）；授权过期后连手机都连不上，只能人工批准。`ssh <user>@<lan-ip>` 是真实 OpenSSH，公开密钥被拒，需密码。
 8. **容器共享目录**是 FUSE：不能建 symlink、不能执行；要跑的东西放 `$HOME`。
 9. **长命令要落到文件**：`/home/tiny/下载/zruns/<run>.log`，ZCode 的 `-p` 只在结束时吐一段总结。
 
