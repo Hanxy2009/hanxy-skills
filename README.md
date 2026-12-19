@@ -1,4 +1,4 @@
-# hanxy-skills
+# hanxy-skills（238 个技能包）
 
 个人维护的 AI Agent 技能（Skills）合集：**238 个**可直接投入使用的 `SKILL.md` 技能包，覆盖 Blender 3D、达芬奇后期、Godot 游戏、AI 协作、教育内容生产、云服务工具、文档处理等方向。
 
