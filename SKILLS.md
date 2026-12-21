@@ -1,4 +1,4 @@
-# 技能总目录（238 个）
+# 技能总目录（244 个）
 
 > 按场景浏览见 [SCENARIOS.md](SCENARIOS.md)
 
@@ -7,6 +7,7 @@
 - [`a6700-slog3-toolkit`](skills/a6700-slog3-toolkit/)
 - [`agent-browsing-stack`](skills/agent-browsing-stack/)
 - [`agent-knowledge-hub`](skills/agent-knowledge-hub/)
+- [`agent-model-swap`](skills/agent-model-swap/)
 - [`agent-reach`](skills/agent-reach/)
 - [`agent-team-flow`](skills/agent-team-flow/)
 - [`ai-behavior-trees-utility-ai`](skills/ai-behavior-trees-utility-ai/)
@@ -104,6 +105,7 @@
 - [`frontend-design`](skills/frontend-design/)
 - [`frontend-slides`](skills/frontend-slides/)
 - [`game-ai`](skills/game-ai/)
+- [`gaokao-band-school-research`](skills/gaokao-band-school-research/)
 - [`gaokao-chinese-essay`](skills/gaokao-chinese-essay/)
 - [`gaokao-english-continuation`](skills/gaokao-english-continuation/)
 - [`gaokao-knowledge-index`](skills/gaokao-knowledge-index/)
@@ -113,6 +115,7 @@
 - [`gaokao-solving-playbook`](skills/gaokao-solving-playbook/)
 - [`github-device-auth-cn`](skills/github-device-auth-cn/)
 - [`github-downloader`](skills/github-downloader/)
+- [`glm-personal-priority`](skills/glm-personal-priority/)
 - [`glm53-trial-quota-routing`](skills/glm53-trial-quota-routing/)
 - [`glm54-game-design-subagent`](skills/glm54-game-design-subagent/)
 - [`glm54-heavy-reasoning-subagent`](skills/glm54-heavy-reasoning-subagent/)
@@ -136,6 +139,7 @@
 - [`local-deploy-troubleshooting`](skills/local-deploy-troubleshooting/)
 - [`markitdown-skill`](skills/markitdown-skill/)
 - [`media-literacy-deconstruction-protocol`](skills/media-literacy-deconstruction-protocol/)
+- [`memory-recall-hint`](skills/memory-recall-hint/)
 - [`mindmap`](skills/mindmap/)
 - [`minimax-docx`](skills/minimax-docx/)
 - [`minimax-h3-cloud-api`](skills/minimax-h3-cloud-api/)
@@ -145,6 +149,7 @@
 - [`mock-exam-answering`](skills/mock-exam-answering/)
 - [`model-upgrade-pipeline`](skills/model-upgrade-pipeline/)
 - [`msi-task-scheduling`](skills/msi-task-scheduling/)
+- [`msi-vllm-qwen3vl`](skills/msi-vllm-qwen3vl/)
 - [`music-agent-workstation`](skills/music-agent-workstation/)
 - [`nfc-card-reading`](skills/nfc-card-reading/)
 - [`night-cpu-quiet-mode`](skills/night-cpu-quiet-mode/)
@@ -233,6 +238,7 @@
 - [`writing-plans`](skills/writing-plans/)
 - [`writing-skills`](skills/writing-skills/)
 - [`wu-hardware-stability-audit`](skills/wu-hardware-stability-audit/)
+- [`xaga-compute-node`](skills/xaga-compute-node/)
 - [`yuwen-essay-grading`](skills/yuwen-essay-grading/)
 - [`zcode-custom-model-provider`](skills/zcode-custom-model-provider/)
 - [`zcode-mcp-process-hygiene`](skills/zcode-mcp-process-hygiene/)

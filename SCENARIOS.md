@@ -1,4 +1,4 @@
-# 按使用场景浏览（238 个技能）
+# 按使用场景浏览（244 个技能）
 
 > 完整仓库：<https://github.com/Hanxy2009/hanxy-skills> ｜ 游戏本体：<https://github.com/Hanxy2009/warfront>
 
@@ -92,8 +92,9 @@
 - [`tts-deploy`](skills/tts-deploy/)
 - [`tts-infer`](skills/tts-infer/)
 
-## 🤖 AI Agent 工程（35）
+## 🤖 AI Agent 工程（38）
 
+- [`agent-model-swap`](skills/agent-model-swap/)
 - [`analyzing-app-principles`](skills/analyzing-app-principles/)
 - [`brainstorming`](skills/brainstorming/)
 - [`cross-session-coordination`](skills/cross-session-coordination/)
@@ -104,8 +105,10 @@
 - [`exp-plan-dev-pipeline`](skills/exp-plan-dev-pipeline/)
 - [`find-skills`](skills/find-skills/)
 - [`finishing-a-development-branch`](skills/finishing-a-development-branch/)
+- [`glm-personal-priority`](skills/glm-personal-priority/)
 - [`glm53-trial-quota-routing`](skills/glm53-trial-quota-routing/)
 - [`glm54-heavy-reasoning-subagent`](skills/glm54-heavy-reasoning-subagent/)
+- [`memory-recall-hint`](skills/memory-recall-hint/)
 - [`model-upgrade-pipeline`](skills/model-upgrade-pipeline/)
 - [`opus-model-routing`](skills/opus-model-routing/)
 - [`quality-refinement-autoloop`](skills/quality-refinement-autoloop/)
@@ -130,7 +133,7 @@
 - [`zcode-plugins-workflows`](skills/zcode-plugins-workflows/)
 - [`zcode-resource-reserve`](skills/zcode-resource-reserve/)
 
-## 🔌 AI 平台 / API 集成（35）
+## 🔌 AI 平台 / API 集成（36）
 
 - [`agent-browsing-stack`](skills/agent-browsing-stack/)
 - [`agent-knowledge-hub`](skills/agent-knowledge-hub/)
@@ -157,6 +160,7 @@
 - [`minimax-m31flash-cn`](skills/minimax-m31flash-cn/)
 - [`minimax-pdf`](skills/minimax-pdf/)
 - [`minimax-xlsx`](skills/minimax-xlsx/)
+- [`msi-vllm-qwen3vl`](skills/msi-vllm-qwen3vl/)
 - [`oss-project-research`](skills/oss-project-research/)
 - [`qwen4api-gateway`](skills/qwen4api-gateway/)
 - [`strata-local-llm`](skills/strata-local-llm/)
@@ -168,7 +172,7 @@
 - [`tavily-search`](skills/tavily-search/)
 - [`zhipu-qingyan-glm54-api`](skills/zhipu-qingyan-glm54-api/)
 
-## 📚 教育 / 文档生产（34）
+## 📚 教育 / 文档生产（35）
 
 - [`argument-structure-scaffold-generator`](skills/argument-structure-scaffold-generator/)
 - [`bookln-listen2docx`](skills/bookln-listen2docx/)
@@ -181,6 +185,7 @@
 - [`exam-typeset-auto`](skills/exam-typeset-auto/)
 - [`exercise-ppt-generator`](skills/exercise-ppt-generator/)
 - [`foldread-pdf-reader`](skills/foldread-pdf-reader/)
+- [`gaokao-band-school-research`](skills/gaokao-band-school-research/)
 - [`gaokao-chinese-essay`](skills/gaokao-chinese-essay/)
 - [`gaokao-english-continuation`](skills/gaokao-english-continuation/)
 - [`gaokao-knowledge-index`](skills/gaokao-knowledge-index/)
@@ -219,7 +224,7 @@
 - [`mindmap`](skills/mindmap/)
 - [`ui-ux-pro-max`](skills/ui-ux-pro-max/)
 
-## 🖥️ 系统 / 运维 / 自动化（25）
+## 🖥️ 系统 / 运维 / 自动化（26）
 
 - [`android-dev-env`](skills/android-dev-env/)
 - [`android-lut-player-dev`](skills/android-lut-player-dev/)
@@ -246,6 +251,7 @@
 - [`win-shell-interop`](skills/win-shell-interop/)
 - [`windows-default-browser-guard`](skills/windows-default-browser-guard/)
 - [`winlator-android-pc`](skills/winlator-android-pc/)
+- [`xaga-compute-node`](skills/xaga-compute-node/)
 
 ## 📱 内容 / 社交 / 生活（11）
 
@@ -280,4 +286,4 @@
 
 ---
 
-合计 238 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
+合计 244 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
