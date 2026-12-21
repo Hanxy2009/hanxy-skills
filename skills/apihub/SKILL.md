@@ -1,9 +1,9 @@
 ---
 name: apihub
-description: 玩客云文件库 API Key 网关 apihub 的定案与运维——公网设备「网址+API Key」读写 /mnt/usb；后台仅内网/Tailnet 管 key（生效时间/范围/读写/限流/撤销）；三通道 v6+funnel10000+LAN。触发：用户提 apihub/API Key/公网文件API/发key/key管理后台/8096/10000端口/设备接入文件库。配套：[[public-file-transfer]]（IP 认证免登陆三层）、[[wky-file-hub]]（网页端）。
+description: <cloud-nas>文件库 API Key 网关 apihub 的定案与运维——公网设备「网址+API Key」读写 /mnt/usb；后台仅内网/Tailnet 管 key（生效时间/范围/读写/限流/撤销）；三通道 v6+funnel10000+LAN。触发：用户提 apihub/API Key/公网文件API/发key/key管理后台/8096/10000端口/设备接入文件库。配套：[[public-file-transfer]]（IP 认证免登陆三层）、[[wky-file-hub]]（网页端）。
 ---
 
-# apihub — 玩客云文件库 API Key 网关（2026-11-18 投产）
+# apihub — <cloud-nas>文件库 API Key 网关（2026-11-18 投产）
 
 ## 定案速览
 
@@ -66,4 +66,4 @@ python3 /opt/apihub/verify_apihub.py --base http://127.0.0.1:8096 \
 - 云库：`skill:tool/wky-file-hub`（网页端 filehub/entry-gateway/oc-auth）、`skill:general/public-file-transfer`（IP 认证三层/dropgate/OCGuard 配方）
 - 本机：`<home>\.zcode\skills\apihub\assets\`（源码+验证+部署+admin_tool+README+复盘）
 
-- 全场景调用指南（2026-11-19）：云库 `output:portal-sso/玩客云文件管理界面与API调用指南-v2.md`（apihub 为机器接入首选通道；发 Key 流程见本 skill「发 Key 流程」节）
+- 全场景调用指南（2026-11-19）：云库 `output:portal-sso/<cloud-nas>文件管理界面与API调用指南-v2.md`（apihub 为机器接入首选通道；发 Key 流程见本 skill「发 Key 流程」节）

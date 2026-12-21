@@ -1,4 +1,4 @@
-# apihub 接入示例 — 玩客云文件库 API（网址 + API Key）
+# apihub 接入示例 — <cloud-nas>文件库 API（网址 + API Key）
 
 设备只需要两样东西：**接入网址** 和 **API Key**。Key 在管理后台生成，可控制生效时间、目录范围、只读/读写、限流与上传上限。
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""deploy_apihub.py — 把 tools/apihub 部署到玩客云 /opt/apihub 并拉起服务。
+"""deploy_apihub.py — 把 tools/apihub 部署到<cloud-nas> /opt/apihub 并拉起服务。
 
 口令纪律：管理口令随机生成，明文只存本机 <cred-dir>/apihub-admin（已存在则复用），
 机上 config.json 仅存 sha256。上传一律 LF（SFTP stat 抽风机型 → exec cat 流式）。

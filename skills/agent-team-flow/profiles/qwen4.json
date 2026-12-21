@@ -20,7 +20,7 @@
   "rules": [
     "单槽：同一时刻只允许 1 个本地 Qwen 请求/批；禁止两路 qwen4 子代理并发",
     "子代理 prompt ≤80K（系统+工具约 40K，服务端硬上限 128K）；大文件用 Read 分段/grep/tail",
-    "机械/按清单/摘要/离线 → qwen4-local（deep）或 qwen4-runner（fast）；判断/视觉/联网/严格 JSON/上下文 >90K/凭据/不可逆/终审 → 云端 DSF",
+    "机械/按清单/摘要/离线 → qwen4-local（deep）或 qwen4-runner（fast）；判断/视觉/联网/严格 JSON/上下文 >90K/凭据/不可逆/终审 → 云端（GLM 个人套餐优先，按规则回退 DSF）",
     "前台 ≤8 步、后台 ≤30 步；Qwen 返回 BLOCKED / 同调用失败 2 次 / 超预算 → STATUS: ESCALATE 回主代理",
     "23:00–06:40 禁 WOL；09:00 重启窗口前收口；不杀用户进程；不重启 MSI"
   ],

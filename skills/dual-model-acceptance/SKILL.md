@@ -1,6 +1,6 @@
 ---
 name: dual-model-acceptance
-description: 双模型验收机制（执行与审查分离）。任务开始前对"叫不准"的选项咨询 opus-5.5 / GLM-5.4，视觉设计与音频审听加 gemini-4-hydrogen（不可用自动降级 qwen3.8-omni-flash）；任务完成时自动调用 deepseek-flash 独立验收，视觉/音频产物再加 qwen3.8-omni-flash 多模态验收。触发词：双模型验收、独立验收、开工咨询、叫不准、验收闸门、PASS/FAIL、视觉验收、音频审听。
+description: 双模型验收机制（执行与审查分离）。任务开始前对"叫不准"的选项咨询 opus-5.5 / GLM-5.4，视觉设计与音频审听加 gemini-4-hydrogen（不可用自动降级 qwen3.8-omni-flash）；任务完成时调用 verifier-deepseek（名称保留，实际模型 GLM-5.3-Flash 个人套餐）独立验收；执行者=个人 Flash 且命中 P0/不可逆/凭据/首轮 FAIL 复验/OCR 教材类时改调 verifier-glm54（GLM-5.4 个人套餐）；视觉/音频产物再加 qwen3.8-omni-flash 多模态验收。触发词：双模型验收、独立验收、开工咨询、叫不准、验收闸门、PASS/FAIL、视觉验收、音频审听。
 metadata:
   version: 1.1.0
   updated: 2026-12-10
@@ -29,7 +29,7 @@ metadata:
 |---|---|---|---|
 | T0 | 一句话问答、纯查询、换算 | 不需要 | 不需要 |
 | T1 | 单文件小改、低风险、可即时回滚 | 叫不准才问 | 自检；可选轻验收 |
-| T2 | 实质产出：代码/文档/PPT/设计/音频/视频/数据/调研报告 | 有叫不准项必须先问 | **必须** deepseek-flash 验收；视觉/音频加 omni |
+| T2 | 实质产出：代码/文档/PPT/设计/音频/视频/数据/调研报告 | 有叫不准项必须先问 | **必须** verifier-deepseek 验收（GLM-5.3-Flash 个人套餐）；高 stakes 升 verifier-glm54；视觉/音频加 omni |
 | T3 | 高风险/不可逆/对外发布/花钱/跨设备/物理层操作 | 双问（opus+GLM） | 双验收 + 用户确认 |
 
 > T2 的"实质产出"以**是否交付文件/代码/可感知作品**为准，不以对话轮数或字数判断。
@@ -111,9 +111,9 @@ python "$SKILL/scripts/acceptance.py" start \
 - 判据文件在开工时锁定（sha256）；中途改动会让 `finish`/Stop hook 判 `CRITERIA_TAMPERED`，验收无效。
 - 一个工作区同一时间只保留一个 active 任务；新任务先 `status`，旧的用 `cancel` 或 `finish` 收口。任务降级为 T1 时用 `cancel` 收口，不要留 pending。
 
-### 3.2 默认验收：deepseek-flash 独立验收
+### 3.2 默认验收：verifier-deepseek 独立验收（GLM-5.3-Flash 个人套餐）
 
-调用 `verifier-deepseek`（clean context，不是作者）：
+调用 `verifier-deepseek`（clean context，不是作者；名字保留，实际模型=GLM-5.3-Flash 个人套餐）；**执行者=个人 Flash 且命中 P0/不可逆/凭据/首轮 FAIL 复验/OCR 教材类 → 改调 `verifier-glm54`（GLM-5.4 个人套餐，只读，只喂 diff+判据）**：
 
 ```
 subagent_type: verifier-deepseek
@@ -215,13 +215,15 @@ python "$SKILL/scripts/acceptance.py" finish \
 - **禁止**为绕过闸门删除 `pending.json`、改判据文件或伪造 verdict；这属于验收造假。
 - **已知边界**：同一 OS 用户下的执行进程理论上仍可伪造 nonce/verdict；本闸门是"防误 + 留痕 + 提高伪造成本"，不是对抗性安全边界。T0/T1 免检由执行 agent 自判也是残余风险——有文件/代码/设计/音频/视频产物默认 T2，免检理由必须写进最终答复。
 
-## 5. 通道与降级（2026-12-10 更新）
+## 5. 通道与降级（2026-12-20 更新：个人套餐优先）
 
 | 角色 | 模型 ID | 通道/密钥 | 状态 |
 |---|---|---|---|
-| 默认验收 | `deepseek/deepseek-flash` | ZCode 当前模型（agent `verifier-deepseek`） | ✅ 可用 |
+| 默认验收 | `account:bigmodel-individual-coding-plan/GLM-5.3-Flash` | ZCode 个人套餐（agent `verifier-deepseek`，名称保留） | ✅ 可用 |
+| 高 stakes 验收 | `account:bigmodel-individual-coding-plan/GLM-5.4` | ZCode 个人套餐（agent `verifier-glm54`；执行者=Flash 且 P0/不可逆/凭据/复验/OCR 教材类） | ✅ 可用 |
+| 付费兜底 | `deepseek/deepseek-flash` | ZCode DSF 官方按量（仅在个人套餐不可用/额度耗尽/显式指定时） | 备用 |
 | 视觉/高难咨询 | `<upstream>-claude/claude-opus-5-5` | ZCode <upstream> provider（agent `consult-opus55`） | ✅ 可用 |
-| 架构咨询 | `account:bigmodel-individual-coding-plan/GLM-5.4` | ZCode coding plan（agent `consult-glm54`） | ✅ 可用 |
+| 架构咨询 | `account:bigmodel-individual-coding-plan/GLM-5.4` | ZCode 个人套餐（agent `consult-glm54`） | ✅ 可用 |
 | 架构备选 | `zai-standard-api/GLM-5.4` | ZCode zai provider（`scorer-glm54zai`） | ✅ 可用 |
 | 视觉备选 | `<upstream>/qwen3.8-flash` | ZCode <upstream>（`ui-critic-qwen38`） | ✅ 可用 |
 | 音频首选 | `gemini-4-hydrogen` | <upstream> **性价比全分组** key：`<cred-dir>/<upstream>_key.txt`（env `EIGHTSTOKEN_API_KEY` 优先） | ✅ 2026-12-10 打通：66 模型/16 gemini，文/图/音全绿 |
@@ -307,13 +309,13 @@ PY="/c/Program Files/Python312/python.exe"
 
 ## 8. 全局验收方案（2026-12-10 提炼，v2.1）
 
-> 一句话：**执行者不自证；模型调用设计必问强模型；艺术设计氢全链路；视觉验收必用 omni；音频氢+omni+DSP；通用 deepseek 终验；PASS 才收尾。**
+> 一句话：**执行者不自证；模型调用设计必问强模型；艺术设计氢全链路；视觉验收必用 omni；音频氢+omni+DSP；通用 verifier-deepseek 终验（个人 GLM-5.3-Flash；高 stakes 升 verifier-glm54）；PASS 才收尾。**
 
 ### 8.1 三条强制触发（相对 2026-12-08 版新增）
 
 1. **模型调用设计 → 强制咨询强模型**：凡新造/改模型路由、agent 分工、prompt 链、回退链、eval 判据，先问 GLM-5.4（架构/成本）或 opus-5.5（产品/审美），跨域双问；记录 `consult.json`。仅“使用已批准路由”不触发。
 2. **视觉验收 → 强制 qwen3.8-omni-flash**：任何截图/海报/PPT/封面/UI/视频帧，至少跑一次 omni 看图 + 客观断言（尺寸/安全区/对比度/溢出/字级）。
-3. **艺术设计 → 强制 gemini-4-hydrogen 全链路**：海报/封面/PPT 视觉/UI 风格/插画/视频美术，必须氢出 2–3 方向/稿 → 强模型选稿/裁决 → 实现 → omni 客观 + 氢主观复验 → deepseek 终验；氢缺位则任务 blocked/SKIPPED，**不得用 omni 冒充**。
+3. **艺术设计 → 强制 gemini-4-hydrogen 全链路**：海报/封面/PPT 视觉/UI 风格/插画/视频美术，必须氢出 2–3 方向/稿 → 强模型选稿/裁决 → 实现 → omni 客观 + 氢主观复验 → `verifier-deepseek` 终验（个人 GLM-5.3-Flash；高 stakes 升 `verifier-glm54`）；氢缺位则任务 blocked/SKIPPED，**不得用 omni 冒充**。
 
 ### 8.2 判型决策树（开工 30 秒）
 
@@ -323,7 +325,7 @@ T0 一句话问答 → 直接答
 艺术设计？ → 氢全链路（见 8.4）；氢不可用 → blocked/SKIPPED
 视觉验收？ → omni 看图 + 客观断言；氢可作第二耳
 音频审听？ → 氢默认 + omni 双评 + DSP；氢不可用 → omni 单路 + DSP（标注）
-通用 T2 交付 → 有叫不准先咨询；完工 deepseek 终验
+通用 T2 交付 → 有叫不准先咨询；完工 verifier-deepseek 终验（高 stakes 升 verifier-glm54）
 ```
 
 ### 8.3 角色矩阵

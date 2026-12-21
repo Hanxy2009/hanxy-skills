@@ -1,23 +1,25 @@
 ---
 name: glm53-trial-quota-routing
-description: "GLM-5.3体验套餐路由铁律与三机制实测结论。任何夜间/定时/闲时/后台任务派发前必须调用：厘清会话定时任务(CronCreate)、后台编排代理(Agent run_in_background)、闲时任务(OffPeakCreate)三者谁能真正调用5.3-Flash体验套餐；唯一通道=Agent钉死frontmatter的dev-flash/playtest-flash代理(start-plan池)；含派发前三步验证SOP、provider-not-found死路处置、禁止私自降级清单(个人套餐/百炼cli/deepseek/minimax/闲时池均未授权)、2026-11-10实测踩坑记录与恢复条件。"
+description: "GLM 体验套餐（start-plan）路由与窗口规律（2026-12-20 起降为可选免费溢出；默认优先 GLM-5.4/5.3-Flash 个人套餐，见 AGENTS「模型优先级」与 skill glm-personal-priority）。含三机制路由、派发前三步验证 SOP、provider-not-found 死路处置、窗口规律与历史踩坑。"
 ---
 
-# GLM-5.3 体验套餐路由铁律
+# GLM 体验套餐路由（start-plan；2026-12-20 起为可选免费溢出）
 
-**一句话**：体验套餐（不计 token 的 5.3-Flash）唯一合法通道 = `Agent` 工具派发 frontmatter 钉死 `account:bigmodel-start-plan/GLM-5.3-Flash` 的子代理（dev-flash / playtest-flash）；**派发前必须过三步验证 SOP**；通道死时宁可任务冻结，绝不私自降级到任何其他模型池。
+> **规则变更（2026-12-20）**：默认主力已切 **GLM-5.3-Flash 个人套餐**（复杂/升级用 GLM-5.4 个人套餐）；`dev-flash`/`playtest-flash` 已换芯为个人套餐。`start-plan` 体验池仅保留给 `glm54-trial*` 等可选免费代理，不再是默认/唯一通道。先按 AGENTS「模型优先级」判断；只有个人套餐不可用/限流或用户明确指定体验池时才走本 skill。
+
+**一句话（历史机制说明）**：体验套餐（start-plan，GLM-5.3-Flash / GLM-5.4）的合法通道 = `Agent` 工具派发 frontmatter 钉死 `account:bigmodel-start-plan/...` 的子代理（当前为 `glm54-trial` / `glm54-trial-curator`）；**派发前必须过三步验证 SOP**；通道不可用时按「模型优先级」回退，不私自切到未授权池。
 
 ## 一、三机制模型路由对照（2026-11-10 实测）
 
 | 机制 | 模型由谁决定 | 模型池 | 能否真调体验套餐 |
 |---|---|---|---|
 | **会话定时任务** CronCreate | 无 model 参数 → 触发轮用**会话模型** | 当前会话=个人套餐（计费） | ❌ 本身不能；只能在触发提示词里再派 dev-flash（工作跑体验套餐，但编排轮烧个人套餐少量 token） |
-| **后台编排代理** Agent(run_in_background, subagent_type=…) | **frontmatter `model:` 字段钉死**（`.zcode\agents\<type>.md`） | dev-flash / playtest-flash = `account:bigmodel-start-plan/GLM-5.3-Flash` = 体验套餐 | ✅ **唯一直连通道**（池可用时） |
+| **后台编排代理** Agent(run_in_background, subagent_type=…) | **frontmatter `model:` 字段钉死**（`.zcode\agents\<type>.md`） | `glm54-trial*` = `account:bigmodel-start-plan/GLM-5.4` = 体验套餐（`dev-flash`/`playtest-flash` 已于 2026-12-20 换芯个人套餐，不再走本池） | ✅ 体验池直连通道（池可用时） |
 | **闲时任务** OffPeakCreate | model 参数只收"闲时允许模型"，默认=闲时池 | `account:bigmodel-offpeak-idle-plan/GLM-5.3(-Flash)` = BigModel **Idle plan** | ❌ 体验套餐不在闲时白名单；"闲时不计套餐额度"≠"体验套餐额度"，**两个不同的池** |
 
 ## 二、派发前三步验证 SOP（不过全绿禁止派真任务）
 
-1. **读定义**：`<home>\.zcode\agents\dev-flash.md`（和 playtest-flash.md）frontmatter 的 `model:` 行——确认仍指向 start-plan 池。
+1. **读定义**：`<home>\.zcode\agents\glm54-trial.md`（和 glm54-trial-curator.md）frontmatter 的 `model:` 行——确认仍指向 start-plan 池（2026-12-20 起 dev-flash/playtest-flash 已为个人套餐）。
 2. **查目录**：`ListModels` 工具——确认 `account:bigmodel-start-plan/GLM-5.3-Flash` 仍在 23+ 模型目录中。**目录里没有 = 池已消失**。
 3. **跑探针**：派一个 1 分钟小任务给 dev-flash（读自己的定义文件 + `echo` 探针 + 一行 JSON 汇报）。若返回 `Cannot start subagent: Provider unavailable / 供应商不存在或不可用 [reason=provider-not-found; selection=account:bigmodel-start-plan/GLM-5.3-Flash]` → **通道死路，禁止派任何真任务**。
 
@@ -38,6 +40,12 @@ description: "GLM-5.3体验套餐路由铁律与三机制实测结论。任何�
 - **恢复条件**：start-plan 池重新出现在 ListModels 目录（账户恢复体验套餐/运营商侧恢复）→ dev-flash 自动复活 → 先跑第三节探针再派真任务。
 
 ## 四、历史坑位（勿重蹈）
+
+0. **2026-12-20 池构成变化**：ListModels 中 start-plan 池**仅剩 `GLM-5.4`**，`GLM-5.3-Flash` 条目消失——钉死 5.3-Flash 的 dev-flash/playtest-flash 派发报 provider-not-found，属池条目动态变化不是配置故障。新通道实测可用：`CreateSession(project, model="account:bigmodel-start-plan/GLM-5.4")` 直接建体验套餐生产会话（夜跑知识库全量产出实测；2026-12-20 深夜云端资源库内容级整理再次实测，GLM-5.4 胜任策展/评估/索引写作）；若要 Agent 通道，把 agent frontmatter 改钉 GLM-5.4（改动新会话才生效）。三步 SOP 照常执行，只是探针目标改为现存条目。
+   - **坑 0a（同日实测）**：本会话内**新建** agent 定义文件（frontmatter 钉 start-plan）后经 Agent 工具派发，实测仍跑**会话启动快照里的旧池**（探针自报 individual-coding-plan/5.3-Flash）——"新会话才生效"对新建文件同样成立，Agent 通道当会话内改池=死路，必须探针后弃用。
+   - **坑 0b（同日实测）**：CreateSession 建的产品会话（项目默认权限）**Write/Bash 必卡无人审批**（Read/Glob/Grep 可用）。绕行=纯文本交付协议：LLM 每回合以 `>>>FILE: 名 分片 i/n` … `<<<END` 输出全文（**单条 ≤4-5KB，>8KB 会被丢弃成空文本**），调用方转录落盘/机械合并；产物上云由调用方做。
+   - **坑 0c（同日实测）**：排队的 SendToSession 消息在其后回合被逐条处理，会造成**重复交付**——按内容判重取最新版，不重发已收妥的分片。
+   - **坑 0d**：rollout jsonl 不一定有该会话的 model-io 文件；池归属证据以 ①会话首答自报 "You are powered by…" ②ListModels 目录条目 为准。
 
 1. **2026-11-09**：夜间"IPv6 直连全链路配置"任务误用 OffPeakCreate——以为"闲时免费"="体验套餐"，实际走的是 offpeak-idle-plan 池（不同额度池，用户未授权）。任务创建后无法用工具取消（TaskStop 无效），需用户 Automations 页面手动撤。任务冻结未运行，无副作用。
 2. **2026-11-10**：实测 start-plan 池已从宿主消失（当日上午会话还在用它，说明池是动态的、**随时会失效**——每次派发前都必须重新验证，不能拿上周的结论用这周）。

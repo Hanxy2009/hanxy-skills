@@ -2,7 +2,7 @@
 # ===== 机器可读区（Agent 直接解析此 front-matter 即可完成配置）=====
 schema: onecloud.api.kit/1
 generated: "2026-11-20T23:00+08:00"
-service: 玩客云 OneCloud apihub 文件库 API
+service: <cloud-nas> OneCloud apihub 文件库 API
 auth:
   key: <API_KEY_见本机kit或admin面板发放>
   key_id: k_984aa6b8d6
@@ -48,10 +48,10 @@ channels:
 admin:
   panel: "http://<lan-ip>:8096/admin/"   # 仅 LAN/Tailnet 可达
   pw_source: "本地工作站 <cred-dir>/apihub-admin"
-  doc: "云库 output:portal-sso/玩客云文件管理界面与API调用指南-v2.md"
+  doc: "云库 output:portal-sso/<cloud-nas>文件管理界面与API调用指南-v2.md"
 ---
 
-# 玩客云 API 接入包（Agent 友好版 · 2026-11-20）
+# <cloud-nas> API 接入包（Agent 友好版 · 2026-11-20）
 
 ## 30 秒接入（复制即用）
 

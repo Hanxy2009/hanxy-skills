@@ -76,11 +76,28 @@ python <home>\bin\localcron\lc.py check                    # 看门狗单轮（�
 python <home>\bin\localcron\lc.py list                     # 登记簿+实时状态
 python <home>\bin\localcron\lc.py validate --prompt-file <f>  # L3 创建前机检
 python <home>\bin\localcron\lc.py heartbeat --id <id> --note "结果"  # 运行尾写心跳
+python <home>\bin\localcron\lc.py status --json --all      # 全量快照(93任务分类态,中控台数据源)
+python <home>\bin\localcron\lc.py toggle <任务名> on|off    # 白名单开关(名字必须完整登记于 registry)
+python <home>\bin\localcron\lc.py cleanup --json           # 僵尸盘点(只列命令不执行)
 python <home>\bin\localcron\mk_l2_task.py every <名> <prompt文件> 60   # 注册 L2
 python <home>\bin\register_onetask.py every <名> <脚本.py> <分钟>      # 注册 L1
 # 模板: templates\l3-prompt-template.md  templates\l2-headless-template.md
 # 日志: logs\watchdog-<日期>.jsonl  logs\ALERT-latest.md  logs\hb-<id>.jsonl  logs\l2-runs.jsonl
 ```
+
+### 模型切换 SOP（2026-12-19 实战：全量切 GLM-5.3-Flash 个人套餐）
+- **CronUpdate 不能改 model（工具契约明文）**——唯一路径=ZCode 桌面 UI 编辑页：自动化 → 点任务卡 → 编辑页右下「选择模型」→「个人」分组 → GLM-5.3-Flash → 保存。
+- CUA 要点：①卡片 AX 点击不稳（描述文本/容器混在一起），点后必须验证「选择模型」按钮出现，没出现就试下一个匹配元素或坐标路径；②**保存后列表回顶**——滚动定位必须与改模型同 cell 完成；③先点筛选「**进行中**」：它=当前会 fire 的全集（通常远比全部少，本机 26 会话只对应 7+1 条），已完成/暂停卡不 fire 无需改；④周期任务处于「已失败」态同样可改模型，改完等下次触发验证；⑤闲时任务 Tab 不动（免费池，切个人套餐反而烧额度）。
+- **动态重建型任务**（每晚/每天由派发器或人工新建一次性，如 0800/1000 巡检、行健交棒）：旧卡已完成不可改，模型由**建单方**决定——把建单方（14:00/20:00 派发巡检）切到目标模型即继承。
+- 验证：改完后下一次 fire 查 model_usage 的 provider/model（sqlite 只读聚合）；UI 卡片模型值只在编辑页可见。
+- 失败排查路径：UI 卡「已失败」但宿主会话无对应 model_usage 行 = **fire 层失败**（未达模型调用，常见=午夜资源门禁 zcode_procs>72/dispatch 被拒）；有 model_usage 但 status 非 completed = 执行层失败。
+- **⚠ 无头 zcode -p 默认模型坑（2026-12-20 实战）**：CLI 无头会话不按 defaultModelSelection（个人 GLM），按 `provider_config.json → config.providerOrder` 首位取可用 provider——混元桥本地常驻永远"可用"，排第一时无头任务全部落到 hy4flash-free → `Model does not support tool calls` 一发即断（混元不支持 ZCode 工具协议）。修复=providerOrder 把个人套餐置首、混元挪末位（备份 `.bak-*`）；验证=无头探测"输出模型id"看 model_usage 归属。**凡 schtasks/脚本驱动的 `zcode -p` 无头任务，先确认 providerOrder 首位不是混元**（agent_check.py/hourly_agent.py 已受害；lc_run_l2 同机制受益）。
+### 中控台统一管理面（2026-12-19 接入）
+- 入口：总控台第 6 Tab「定时」（本机 `http://127.0.0.1:18820`，tailnet `https://wu-<pi-node>.<tailnet>.ts.net:10003`）——健康芯片总览/L1 家族卡(可开关)/L3 只读卡/未登记任务/僵尸区(只给复制命令不执行)。
+- 链路：前端 → `GET /api/v1/crons` + `POST /api/v1/crons/toggle`（control 级：WRITE_ENABLED+cross-site 403+audit intent/outcome 双写）→ `zongkongtai/crons.py`（120s 缓存，失败回退旧缓存标 stale）→ `lc.py status/toggle`（唯一采集/操作器）。
+- 安全边界：toggle 白名单=任务名必须**完整**出现在 registry.json（未登记一律拒绝）；不提供删除只给命令；L3 产品托管只读。
+- ⚠ 登记名精度坑：registry members 里写缩写名（如 `WU_Runner_30min` 漏 `WP_` 前缀）→ 已登记任务 toggle 被白名单误拒。登记名必须与真实 schtasks 任务名全字一致（WP_WU_Runner_30min 实测教训）。
+- 截图回归：`python <home>\bin\zongkongtai\scripts\crons_shot.py`（390 视口断言 fam/auto/toggles/overflow/console-error）。
 
 ## 七、坑与边界
 

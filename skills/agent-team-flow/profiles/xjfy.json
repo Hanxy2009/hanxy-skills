@@ -25,9 +25,9 @@
   "deploy_rule": "用户常设规则：任务完成即自动部署 + 公网验证（仅当 profile.auto_deploy=true 且任务书授权）",
   "auto_deploy": true,
   "model_routing": {
-    "planner": "主会话 / consult-glm54（仅叫不准时小 turn）",
-    "dev": "wb-hunyuan（混元4flash 免费池优先）；次选 dsf（主代理/verifier-deepseek）",
-    "verify": "verifier-deepseek",
+    "planner": "主会话（GLM-5.3-Flash 个人套餐）/ consult-glm54（GLM-5.4 个人套餐，仅叫不准时小 turn）",
+    "dev": "dev-flash（GLM-5.3-Flash 个人套餐）；免费溢出可选 wb-hunyuan（混元4flash）；次选 DSF 回退",
+    "verify": "verifier-deepseek（GLM-5.3-Flash 个人套餐；高 stakes→verifier-glm54）",
     "local_qwen4": "禁用（GENSHIN-LEDGER 硬约束：本轮绝不用 MSI Qwen4 / 任何本地大模型；贵通道不入票）"
   },
   "hard_rules": [
@@ -35,7 +35,7 @@
     "新逻辑 flag 隔离；其余四季逐字节等价",
     "每段收尾：tsc 0 + vitest 绿 + 账本 + wkycloud + 哨兵",
     "08:50 前收口",
-    "默认优先混元4flash 免费子代理（可排队）；贵通道只做小 turn 裁决"
+    "默认优先 GLM-5.3-Flash 个人套餐（免费溢出可选混元4flash；贵通道只做小 turn 裁决）"
   ],
   "next_actions": [
     "下一轮：修 FAIL 3 项（#10 图鉴筛选项 nowrap / #18 shortBar 截断 / #19 空废牌堆虚线框）",

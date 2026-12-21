@@ -1,0 +1,28 @@
+{
+  "id": "warfront",
+  "name": "战争风云（warfront / 战争风云）",
+  "kind": "game-dev",
+  "root": "<home>\\.zcode\\workspace\\default\\warfront",
+  "workspace": "<home>\\.zcode\\workspace\\1793767628969-653694b2-f0eb-493b-8328-2ebc2da7e4e8",
+  "ledger": "<home>\\.zcode\\workspace\\default\\warfront\\v5\\cloud\\v520\\R37-ledger.md",
+  "taskbook": "<home>\\.zcode\\workspace\\default\\warfront\\v5\\cloud\\v520\\R37-PLAN.md",
+  "sentinel": "<home>\\.zcode\\sentinel-r37.txt",
+  "dedicated_session": "sess_223b64a4-db73-4ef9-ab19-0e79994a8c1b",
+  "state_note": "2026-12-14 22:50 实测：R37-ledger.md 头部仍写“待开工”，但文末已追加 R43b（5.8.19 = 088a9a51a8a6 已部署）；~/.zcode/sentinel-r37.txt 仍为 R37 seq=4 remaining=9 done=false，与账本不一致。recon 必须以账本文末最新段为准并先对账报告。",
+  "test_commands": ["按轮次任务书为准", "R43b 实例：r28-all 21/21、hsea4 5/5、S6 4/4、accept-live PASS、公网 smoke 8/8"],
+  "deploy_rule": "用户常设规则：版本更新完成默认自动部署 + 公网验证（deploy_r4x_remote.sh）；profile.auto_deploy=true",
+  "auto_deploy": true,
+  "model_routing": {
+    "planner": "主会话（GLM-5.3-Flash 个人套餐）/ consult-glm54（GLM-5.4 个人套餐）",
+    "dev": "dev-flash（GLM-5.3-Flash 个人套餐；原体验套餐作回退）",
+    "verify": "verifier-deepseek（GLM-5.3-Flash 个人套餐；高 stakes→verifier-glm54）",
+    "local_qwen4": "不用于专属开发轮主线；只允许 qwen4-runner 做机械读/检查以避免单槽争用"
+  },
+  "hard_rules": [
+    "不接手/不抢占专属会话（night-quota-dev-flow 用户常设规则）",
+    "08:50 前收口落账（09:00 WU 定时重启）",
+    "不重启 MSI/<phone>；电源操作走 remote-wake-control 闸门",
+    "不改测试迁就实现"
+  ],
+  "skills": ["warfront-master", "warfront-dev-pipeline", "warfront-testlab", "offpeak-relay", "agent-team-flow"]
+}
