@@ -1,4 +1,4 @@
-# 技能总目录（244 个）
+# 技能总目录（247 个）
 
 > 按场景浏览见 [SCENARIOS.md](SCENARIOS.md)
 
@@ -101,6 +101,7 @@
 - [`flask-python`](skills/flask-python/)
 - [`fog-of-war-js-ts`](skills/fog-of-war-js-ts/)
 - [`foldread-pdf-reader`](skills/foldread-pdf-reader/)
+- [`free-model-channels`](skills/free-model-channels/)
 - [`freecad-scripts`](skills/freecad-scripts/)
 - [`frontend-design`](skills/frontend-design/)
 - [`frontend-slides`](skills/frontend-slides/)
@@ -164,6 +165,7 @@
 - [`oxr-document-parsing`](skills/oxr-document-parsing/)
 - [`ppt-content-preserving-redesign`](skills/ppt-content-preserving-redesign/)
 - [`pptx`](skills/pptx/)
+- [`print-layout-router`](skills/print-layout-router/)
 - [`qq-napcat-pipeline`](skills/qq-napcat-pipeline/)
 - [`quality-refinement-autoloop`](skills/quality-refinement-autoloop/)
 - [`quarkclouddrive`](skills/quarkclouddrive/)
@@ -179,6 +181,7 @@
 - [`safe-cleanup`](skills/safe-cleanup/)
 - [`sandbox-permission-fix`](skills/sandbox-permission-fix/)
 - [`scanned-worksheet-retype`](skills/scanned-worksheet-retype/)
+- [`school-daoxuean-qbank`](skills/school-daoxuean-qbank/)
 - [`session-context-mining`](skills/session-context-mining/)
 - [`session-title-hygiene`](skills/session-title-hygiene/)
 - [`shopping-link`](skills/shopping-link/)

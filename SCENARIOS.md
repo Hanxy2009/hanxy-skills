@@ -1,4 +1,4 @@
-# 按使用场景浏览（244 个技能）
+# 按使用场景浏览（247 个技能）
 
 > 完整仓库：<https://github.com/Hanxy2009/hanxy-skills> ｜ 游戏本体：<https://github.com/Hanxy2009/warfront>
 
@@ -133,7 +133,7 @@
 - [`zcode-plugins-workflows`](skills/zcode-plugins-workflows/)
 - [`zcode-resource-reserve`](skills/zcode-resource-reserve/)
 
-## 🔌 AI 平台 / API 集成（36）
+## 🔌 AI 平台 / API 集成（37）
 
 - [`agent-browsing-stack`](skills/agent-browsing-stack/)
 - [`agent-knowledge-hub`](skills/agent-knowledge-hub/)
@@ -154,6 +154,7 @@
 - [`coding-plan-mcp`](skills/coding-plan-mcp/)
 - [`decision-search-routing`](skills/decision-search-routing/)
 - [`deepseek-harness-cli`](skills/deepseek-harness-cli/)
+- [`free-model-channels`](skills/free-model-channels/)
 - [`github-downloader`](skills/github-downloader/)
 - [`minimax-docx`](skills/minimax-docx/)
 - [`minimax-h3-cloud-api`](skills/minimax-h3-cloud-api/)
@@ -172,7 +173,7 @@
 - [`tavily-search`](skills/tavily-search/)
 - [`zhipu-qingyan-glm54-api`](skills/zhipu-qingyan-glm54-api/)
 
-## 📚 教育 / 文档生产（35）
+## 📚 教育 / 文档生产（37）
 
 - [`argument-structure-scaffold-generator`](skills/argument-structure-scaffold-generator/)
 - [`bookln-listen2docx`](skills/bookln-listen2docx/)
@@ -201,8 +202,10 @@
 - [`oxr-document-parsing`](skills/oxr-document-parsing/)
 - [`ppt-content-preserving-redesign`](skills/ppt-content-preserving-redesign/)
 - [`pptx`](skills/pptx/)
+- [`print-layout-router`](skills/print-layout-router/)
 - [`question-bank-studio`](skills/question-bank-studio/)
 - [`reading-comprehension-strategy-selector`](skills/reading-comprehension-strategy-selector/)
+- [`school-daoxuean-qbank`](skills/school-daoxuean-qbank/)
 - [`text-complexity-analyser`](skills/text-complexity-analyser/)
 - [`turboocr-local-api`](skills/turboocr-local-api/)
 - [`vocab-recite-pack`](skills/vocab-recite-pack/)
@@ -286,4 +289,4 @@
 
 ---
 
-合计 244 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
+合计 247 个技能。每个目录含 `SKILL.md`（name + description frontmatter）。
