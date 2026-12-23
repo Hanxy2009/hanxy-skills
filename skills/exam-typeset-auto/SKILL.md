@@ -1,6 +1,6 @@
 ---
 name: exam-typeset-auto
-description: 试卷/答案自动排版路由引擎（MSI 本地全链路，零云端 token）。自动探测输入形态（文字型PDF/扫描PDF/Word/A3拼版图片）并分流到四条路线：路线A 矢量条带重排（保真省纸）、路线B MinerU→Typst 结构化重排（题库沉淀）、路线C TurboOCR 转写重建、路线D A3 拼版切分重建。触发词：试卷排版、试卷重排、A4紧凑版、扫描试卷转排版、题库沉淀、答案重排、exam typeset。
+description: 试卷/答案自动排版路由引擎（MSI 本地全链路，零云端 token）。自动探测输入形态（文字型PDF/扫描PDF/Word/A3拼版图片）并分流到四条路线：路线A 矢量条带重排（保真省纸）、路线B MinerU→Typst 结构化重排（题库沉淀）、路线C TurboOCR 转写重建、路线D A3 拼版切分重建。触发词：试卷排版、试卷重排、A4紧凑版、压缩版面省纸、扫描试卷转排版、题库沉淀、答案重排、金考卷/必刷题原件进管线、exam typeset。注意：解析/讲义成册类（金考卷体例、必刷题三栏、双栏黑白、学生版）不走本引擎，见 exam-layout-compact §10-§12；总入口 print-layout-router。
 metadata:
   type: project
   host: MSI

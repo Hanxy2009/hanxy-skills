@@ -1,6 +1,6 @@
 ---
 name: scanned-worksheet-retype
-description: 扫描版挖空学案（含手写笔迹）→ A4 干净重排题目版 + 课文校正参考答案版的完整管线（裁块转写→课文校正→双版docx→视觉验收）
+description: 扫描版挖空学案（含手写笔迹）→ A4 干净重排题目版 + 课文校正参考答案版的完整管线（裁块转写→课文校正→双版docx→视觉验收）。触发词：挖空学案、扫描卷重排、文言文挖空、手写笔迹过滤、题目版+答案版、背诵版设计（挖空原卷+解析版基础上做紧凑背诵版）。总入口 print-layout-router。
 metadata:
   type: project
 ---

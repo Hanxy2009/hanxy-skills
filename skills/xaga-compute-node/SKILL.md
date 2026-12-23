@@ -13,14 +13,14 @@ description: 11T(xaga)锁机算力节点派发与控制规则——高峰期(23:
 ## 直派标准动作
 ```bash
 # 1) 写 job 脚本（POSIX sh 语法；Termux 环境非 root、家目录=~/）
-cat > /<data-drive>/flash/xaga/node/jobs/<名字>.sh <<'EOF'
+cat > /d/flash/xaga/node/jobs/<名字>.sh <<'EOF'
 echo "运行在 $(hostname) $(date)"
 ffmpeg -y -i input.mp4 -vf scale=1280:720 -c:v libx264 -preset fast out.mp4
 EOF
 # 2) 派发（run=提交+等待；submit=只提交）
-python <home>\bin\zongkongtai\dispatch.py run --target xaga --title "标题" --script-file /<data-drive>/flash/xaga/node/jobs/<名字>.sh --wait 90
+python <home>\bin\zongkongtai\dispatch.py run --target xaga --title "标题" --script-file /d/flash/xaga/node/jobs/<名字>.sh --wait 90
 # 3) 直查健康
-bash /<data-drive>/flash/xaga/node/xaga_ctl.sh status
+bash /d/flash/xaga/node/xaga_ctl.sh status
 ```
 
 ## job 脚本铁律
@@ -33,9 +33,9 @@ bash /<data-drive>/flash/xaga/node/xaga_ctl.sh status
 
 ## 直接控制（SSH）
 ```bash
-bash /<data-drive>/flash/xaga/node/xaga_ctl.sh status        # sshd/crond/负载/电量温度
-bash /<data-drive>/flash/xaga/node/xaga_ctl.sh cmd "命令"     # 免密远程执行
-ssh -i /<data-drive>/flash/xaga/node/xaga_node_key -p 8022 xaga@<lan-ip>
+bash /d/flash/xaga/node/xaga_ctl.sh status        # sshd/crond/负载/电量温度
+bash /d/flash/xaga/node/xaga_ctl.sh cmd "命令"     # 免密远程执行
+ssh -i /d/flash/xaga/node/xaga_node_key -p 8022 xaga@<lan-ip>
 ```
 
 ## 遥测与保活（已自动化，勿重复配置）

@@ -54,10 +54,11 @@ python <home>\bin\tokenopt\token_kpi.py --days 7
 
 **压缩前 checklist**：①刷新账本（目标/已完成/下一步/已验证事实/禁止项）②新事实 `fact_add.py` 入库 ③选 turn 边界 ④账本交接换新会话（保真首选）或 `/compact`（次选）⑤压缩后先重落地不重读历史。
 
-**水位自动化**（hook，advisory；ZCode 无 PreCompact 事件故无法替模型执行压缩）：
-- `ctx_level_hint.py`（UserPromptSubmit）：400k 预警 / 500k 交接优先 / 600k 硬提醒，每档每压缩周期一次（压缩周期=上 turn input < 0.5×上次记录即重置）；只查主代理请求（query_source='main_turn'，实测 1.2ms）。
-- `stop_ledger_gate.py`（Stop）：≥硬线阻断一次要求先刷账本（stop_hook_active 放行防循环），补 turn 内膨胀/无人值守盲区。
-- 配置 `~/.zcode/facts/ctx_levels.json`；停用 `touch ~/.zcode/hooks/ctx_hint.off`。
+**水位自动化**（hook；2026-12-21 用户定档：600k 提醒 / 700k 主动压缩 / 800k 强制压缩，导向**会话内 /compact**、禁止交接换会话）：
+- `ctx_level_hint.py`（UserPromptSubmit）：按档位注入压缩流程指令（外置事实→请求 /compact 附聚焦指令→重落地），每档每压缩周期一次（压缩周期=上 turn input < 0.5×上次记录即重置）；只查主代理请求（query_source='main_turn'）。
+- `stop_ledger_gate.py`（Stop）：≥最高档（800k）阻断一次，要求会话内压缩后再收口（stop_hook_active 放行防循环），补 turn 内膨胀/无人值守盲区。
+- 模型无直接压缩工具：自动性=档位注入+流程化压缩+内建 auto-compact 兜底。
+- 配置 `~/.zcode/facts/ctx_levels.json`（改档即生效）；停用 `touch ~/.zcode/hooks/ctx_hint.off`。
 
 **效果指标**（2 周观察，db 聚合）：max(input)>500k 的会话占比 → 0；压后首发 <5k token 的会话占比下降（防激进遗忘）；hook p95 <2s。
 

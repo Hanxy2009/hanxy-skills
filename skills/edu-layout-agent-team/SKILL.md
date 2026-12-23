@@ -1,6 +1,6 @@
 ---
 name: edu-layout-agent-team
-description: 教育出版物（A5 骑马钉/黑白打印/多版本手册）的 Agent Team 固化流程：氢/fable-5.2/opus5.5 设计→M4 融合→混元免费池实施→主代理校验→氢验收 + verifier-deepseek 独立验收→acceptance 收口。含角色分工、调度路由、模型调用命令、失败回退与踩坑清单。
+description: 教育出版物（A5 骑马钉/黑白打印/多版本手册）的 Agent Team 固化流程：氢/fable-5.2/opus5.5 设计→M4 融合→混元免费池实施→主代理校验→氢验收 + verifier-deepseek 独立验收→acceptance 收口。含角色分工、调度路由、模型调用命令、失败回退与踩坑清单。触发词：A5骑马钉小册子、词汇手册、三行对译、背诵版、口袋本/随身册、教育手册多版本、两遍TOC、拼版验收。轻量单文件小册子（小说/单份讲义）不必全队，走 memory `文档排版/a4-print-pdf-edge` 配方；总入口 print-layout-router。
 ---
 
 # 教育出版排版 Agent Team（固化工作流）
