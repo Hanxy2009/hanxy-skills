@@ -16,7 +16,7 @@ description: <cloud-nas>文件库 API Key 网关 apihub 的定案与运维——
 | Key 策略 | 目录范围(roots 前缀)、perm ro/rw、valid_from/expires_at（永久=空）、ip_allow、rate_limit(次/分)、max_upload_mb、enabled |
 | 通道 | v6 直达 `http://[GUA]:8096`（快，约 3 天漂）；**v6-TLS `https://[GUA]:8443`（2026-11-20，快+加密，客户端 pin 证书指纹）**；固定域名 `https://<pi-node>.<tailnet>.ts.net:10000`（funnel，慢，管理/小文件）；LAN `http://<lan-ip>:8096`；CF api 隧道（标准 CA HTTPS，URL 随重启变，读 public.json `api` 字段）；`GET /api/v1/endpoint.json` 免 key 自动探测（每通道带 tls 字段+pin） |
 | TLS | apihub 原生双监听（8096 明文 + 8443 TLS 同进程）；自签 EC P-256 3650 天 `/opt/apihub/tls/api.{pem,key}`；SPKI pin `sha256//xrihny+Yph+ZqPQUnNNisTX7nPE3nnHiQzUmTelf9NE=`；证书指纹 `9707AFD99BD118317C553C863C5A166C05CD6303F951D80948C72B9B9250D576`；OCGuard 已放行 8443（`.bak-20261120-tls`） |
-| Agent 接入包 | 本地明文版 `tools/apihub/onecloud-api-access-kit.md`（front-matter 机器可读：key/全通道/pin/过期/FAQ）；云端脱敏版 `output:apihub/onecloud-api-access-kit.cloud.md`；现用 key=agent-kit-20261120（rw 全库 90 天，2027-02-18 到期，id k_984aa6b8d6） |
+| Agent 接入包 | 本地明文版 `tools/apihub/onecloud-api-access-kit.md`（front-matter 机器可读：key/全通道/pin/过期/FAQ）；云端脱敏版 `output:apihub/onecloud-api-access-kit.cloud.md`；现用 key=<key-name>（rw 全库 90 天，2027-02-18 到期，id <key-id>） |
 | 后台 | `http://<lan-ip>:8096/admin/` 或 Tailnet `<ts-ip>:8096/admin/`；**仅可信源**（RFC1918/100.64/10/loopback/fe80），公网经 funnel 一律 403（XFF 裁决，实测留痕） |
 | 口令 | 管理口令明文只在 WU `<cred-dir>/apihub-admin`；机上 config 仅哈希。禁止写入任何记录/聊天 |
 | 防火墙 | OCGuard v1.1 已把 8096 加入 v4/v6 multiport（`.bak-20261118` 备份）；回滚 `/opt/ocguard/off.sh` |

@@ -104,7 +104,7 @@ v5.0.1 后 m9/m10/m12（岩浆/黑嶂）单图墙钟从 30–45s 涨到 ~149s，
 
 **IPv6 分层判定法（复用价值最高）**：`ICMP 通 + TCP 不通 = 上游防火墙拦 TCP`（TP-Link `ipv6_firewall` 关掉也只能放 ICMP，TCP 依旧超时）→ 锁定光猫 **ZXHN F677V9**。路由器侧一键开关：`sudo /usr/local/bin/rw-ipv6-fw.sh on|off|status`（口令读 `<home>/.rw/router.pass` 600）。
 
-**前缀漂移**：一天内 `2408:832e:6490:5851 → 6491:e1c0 → 6491:e1c1`；且路由器一度只发 ULA+`NAT66`（LAN 设备无 GUA、出网 SNAT 成路由器 GUA）。→ **地址绝不能写死**，只认 `endpoint.json` 信标 + 域名。
+**前缀漂移**：一天内 `<ipv6> → 6491:e1c0 → 6491:e1c1`；且路由器一度只发 ULA+`NAT66`（LAN 设备无 GUA、出网 SNAT 成路由器 GUA）。→ **地址绝不能写死**，只认 `endpoint.json` 信标 + 域名。
 
 ## 10. R28 轮补丁纪律与环境实操（2026-11-30/12-01，定版 5.8.0=b8a805ea）
 
