@@ -34,7 +34,7 @@ channels:
     transport: TLS 标准（Tailscale 边缘）
     when: 任意公网环境；域名永久固定；带宽 ~12KB/s，只跑管理/小文件
   - id: v6-tls
-    url: "https://[2408:832e:6494:e221::1000]:8443"
+    url: "https://[<ipv6>]:8443"
     transport: TLS1.2+ 自签 + pinned pubkey
     when: 公网要快（大文件）；需设备有 IPv6 出网；地址漂移时以 endpoint.json 为准
   - id: cf-tunnel
@@ -42,7 +42,7 @@ channels:
     transport: TLS 标准（Cloudflare）
     when: 公网备用；**URL 随隧道重启变化**，最新值读 http://<lan-ip>:80/public.json 或问机主
   - id: v6-plain
-    url: "http://[2408:832e:6494:e221::1000]:8096"
+    url: "http://[<ipv6>]:8096"
     transport: HTTP 明文
     when: 应急（不推荐，key 与内容将暴露于公网链路）
 admin:
@@ -63,7 +63,7 @@ curl -s -H "Authorization: Bearer $KEY" http://<lan-ip>:8096/api/v1/whoami
 curl -s -H "Authorization: Bearer $KEY" https://<pi-node>.<tailnet>.ts.net:10000/api/v1/whoami
 # 公网高速（IPv6 + TLS，指纹 pin 自签证书；-k 跳 CA、--pinnedpubkey 认公钥，二者必须搭配）：
 curl -s -k --pinnedpubkey sha256//xrihny+Yph+ZqPQUnNNisTX7nPE3nnHiQzUmTelf9NE= \
-  -H "Authorization: Bearer $KEY" "https://[2408:832e:6494:e221::1000]:8443/api/v1/whoami"
+  -H "Authorization: Bearer $KEY" "https://[<ipv6>]:8443/api/v1/whoami"
 ```
 
 ```python

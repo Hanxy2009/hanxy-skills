@@ -142,7 +142,7 @@ v5.0.1 后 m9/m10/m12（岩浆/黑嶂）单图墙钟从 30–45s 涨到 ~149s，
 | `/xjfy/` `/xjfy-ws` | 静态 `/opt/xjfy` + python `:8092` | 行健风云 |
 | Funnel | `https://<pi-node>.<tailnet>.ts.net` → nginx `:8090` → 上面各路径 | 公网入口 |
 
-**真实 bug**：两个游戏**同源**（同一 host），共用 localStorage 键 `rw_online_srv` —— 先玩铁锈再进战争风云，
+**真实 bug**：两个游戏**同源**（同一 host），共用 localStorage 键 `rw_online_srv` —— 先玩旧版再进战争风云，
 后者会继承 `/online/`（8089，v4 协议），表现为"另一个游戏连不上/进不去联机"；另外旧值若是 `ws://LAN`，
 在 https/Funnel 下必失败（混合内容）。
 

@@ -4,8 +4,8 @@ schema: onecloud.api.kit/1
 generated: "2026-11-20T23:00+08:00"
 service: <cloud-nas> OneCloud apihub 文件库 API
 auth:
-  key: ocapi_9x4ixje-Ok8ltz4JPAnI9mTkMU8AOEqEZtD1f8RhzrM
-  key_id: k_984aa6b8d6
+  key: <API_KEY_见本机kit或admin面板发放>
+  key_id: <key-id>
   key_name: agent-kit-20261120
   header: "Authorization: Bearer <key>"    # 或 X-API-Key: <key>
   perm: rw
@@ -34,7 +34,7 @@ channels:
     transport: TLS 标准（Tailscale 边缘）
     when: 任意公网环境；域名永久固定；带宽 ~12KB/s，只跑管理/小文件
   - id: v6-tls
-    url: "https://[2408:832e:6494:e221::1000]:8443"
+    url: "https://[<ipv6>]:8443"
     transport: TLS1.2+ 自签 + pinned pubkey
     when: 公网要快（大文件）；需设备有 IPv6 出网；地址漂移时以 endpoint.json 为准
   - id: cf-tunnel
@@ -42,7 +42,7 @@ channels:
     transport: TLS 标准（Cloudflare）
     when: 公网备用；**URL 随隧道重启变化**，最新值读 http://<lan-ip>:80/public.json 或问机主
   - id: v6-plain
-    url: "http://[2408:832e:6494:e221::1000]:8096"
+    url: "http://[<ipv6>]:8096"
     transport: HTTP 明文
     when: 应急（不推荐，key 与内容将暴露于公网链路）
 admin:
@@ -56,21 +56,21 @@ admin:
 ## 30 秒接入（复制即用）
 
 ```bash
-KEY="ocapi_9x4ixje-Ok8ltz4JPAnI9mTkMU8AOEqEZtD1f8RhzrM"
+KEY="<API_KEY_见本机kit或admin面板发放>"
 # 内网：
 curl -s -H "Authorization: Bearer $KEY" http://<lan-ip>:8096/api/v1/whoami
 # 公网零配置（固定域名，慢但到哪都能用）：
 curl -s -H "Authorization: Bearer $KEY" https://<pi-node>.<tailnet>.ts.net:10000/api/v1/whoami
 # 公网高速（IPv6 + TLS，指纹 pin 自签证书；-k 跳 CA、--pinnedpubkey 认公钥，二者必须搭配）：
 curl -s -k --pinnedpubkey sha256//xrihny+Yph+ZqPQUnNNisTX7nPE3nnHiQzUmTelf9NE= \
-  -H "Authorization: Bearer $KEY" "https://[2408:832e:6494:e221::1000]:8443/api/v1/whoami"
+  -H "Authorization: Bearer $KEY" "https://[<ipv6>]:8443/api/v1/whoami"
 ```
 
 ```python
 # Python 标准库版（无第三方依赖；LAN/v6-TLS/funnel/CF 通吃，已全通道实测 2026-11-20）
 import json, ssl, hashlib, urllib.request, http.client
 
-KEY = "ocapi_9x4ixje-Ok8ltz4JPAnI9mTkMU8AOEqEZtD1f8RhzrM"
+KEY = "<API_KEY_见本机kit或admin面板发放>"
 CERT_FP = "9707AFD99BD118317C553C863C5A166C05CD6303F951D80948C72B9B9250D576"  # 自签证书 DER sha256
 
 class PinnedConn(http.client.HTTPSConnection):
