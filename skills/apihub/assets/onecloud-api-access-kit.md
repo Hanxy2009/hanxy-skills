@@ -6,7 +6,7 @@ service: <cloud-nas> OneCloud apihub 文件库 API
 auth:
   key: <API_KEY_见本机kit或admin面板发放>
   key_id: <key-id>
-  key_name: agent-kit-20261120
+  key_name: <key-name>
   header: "Authorization: Bearer <key>"    # 或 X-API-Key: <key>
   perm: rw
   scope: ["/"]                              # 全库；.trash/.snapshots 系统排除
