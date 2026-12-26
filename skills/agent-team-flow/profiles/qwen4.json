@@ -9,14 +9,14 @@
   "model": "qwen4-35b-a3b-ud-iq4_xs",
   "engine_context": 131072,
   "runner": {
-    "task": "WP_WU_RunnerD_5min",
-    "script": "<home>\\.zcode\\workspace\\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\\llm_bench_20261206\\runner_dual_wu.py --loop --lanes 1",
+    "task": "WP_本地工作站_RunnerD_5min",
+    "script": "C:\\Users\\本地工作站\\.zcode\\workspace\\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\\llm_bench_20261206\\runner_dual_wu.py --loop --lanes 1",
     "batch": 8,
-    "ledger": "<home>\\.zcode\\workspace\\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\\llm_bench_20261206\\unified_ledger.jsonl",
-    "quarantine": "<home>\\.zcode\\workspace\\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\\llm_bench_20261206\\quarantine_cards.json"
+    "ledger": "C:\\Users\\本地工作站\\.zcode\\workspace\\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\\llm_bench_20261206\\unified_ledger.jsonl",
+    "quarantine": "C:\\Users\\本地工作站\\.zcode\\workspace\\draft-bd9d7efd-f74a-49e9-bb66-c9098594fb23\\llm_bench_20261206\\quarantine_cards.json"
   },
   "watch_tasks": ["WP_Supervisor_5min", "WP_Watch_15min", "WP_GPU_Hourly", "WP_HourlyPerf", "WP_Check_12_Daily", "WP_Check_2245_Daily"],
-  "route_tool": "<home>\\bin\\qwen4api\\qwen4_route.py",
+  "route_tool": "C:\\Users\\本地工作站\\bin\\qwen4api\\qwen4_route.py",
   "rules": [
     "单槽：同一时刻只允许 1 个本地 Qwen 请求/批；禁止两路 qwen4 子代理并发",
     "子代理 prompt ≤80K（系统+工具约 40K，服务端硬上限 128K）；大文件用 Read 分段/grep/tail",

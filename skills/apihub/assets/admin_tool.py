@@ -19,7 +19,7 @@ class Admin:
     def __init__(self, base):
         self.base = base
         self.cookie = None
-        pwf = pathlib.Path.home() / ".config/wky/apihub-admin"
+        pwf = pathlib.Path.home() / "<cred-dir>/apihub-admin"
         self.pw = pwf.read_text().strip() if pwf.exists() else ""
 
     def req(self, method, path, data=None):

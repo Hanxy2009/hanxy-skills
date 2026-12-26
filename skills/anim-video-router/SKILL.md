@@ -68,12 +68,12 @@ python -c "import cv2"               # T2 参考片分析需要（可选）
 
 ```bash
 # T1 选风格（341 风格，10 系列 AG/H/K/L/M/O/R/V/X/Z）
-python "<skills-dir>/code-animation-prompts/scripts/styles.py" search <关键词>
-python "<skills-dir>/code-animation-prompts/scripts/styles.py" show <编号>
+python "<home>/.zcode/skills/code-animation-prompts/scripts/styles.py" search <关键词>
+python "<home>/.zcode/skills/code-animation-prompts/scripts/styles.py" show <编号>
 # 离线挑选器：assets/library/风格挑选.html 双击可用，导出清单后按编号精确匹配
 
 # T2 参考片拆解（协议第一步，不跳）
-python "<skills-dir>/onetake/scripts/analyze_ref.py" ref.mp4 --out ana/
+python "<home>/.zcode/skills/onetake/scripts/analyze_ref.py" ref.mp4 --out ana/
 
 # T3 / T4 直接读对应 SKILL.md
 ```

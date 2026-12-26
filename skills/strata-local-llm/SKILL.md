@@ -7,7 +7,7 @@ description: MSI 用 Strata 引擎跑 Qwen4-35B-A3B（3060 12GB+32GB）当本地
 
 完整事实与终局数据见 memory `strata-qwen4-msi-deployment` 与报告 `I:\AI\files\llm_bench_20261206\Qwen4-35B_MSI评测报告_20261206.md`。本 skill 是可复用的操作配方。
 
-## 一键入口（WU）
+## 一键入口（本地工作站）
 
 ```bash
 python <home>\bin\msi_subagent.py status   # 三级探针：MSI ssh / Strata:8085 / Gateway:18765
@@ -113,12 +113,12 @@ wsl --shutdown
 **错峰铁律**：Remotion/ffmpeg/达芬奇渲染与模型服务并发时 decode 从 ~94 掉到 ~47；要么停渲染，要么接受降速。
 
 ## 硬件遥测日志器 msi_hwlog（2026-12-07 上线，开机自启）
-- 实体：MSI `I:\AI\files\hwlog\msi_hwlog.py`（WU 源 `workspace tools/`），计划任务 **RW_HwLog**（onlogon，pythonw）；输出 `hwlog-YYYY-MM-DD.csv` 1Hz，30 天滚动。
+- 实体：MSI `I:\AI\files\hwlog\msi_hwlog.py`（本地工作站 源 `workspace tools/`），计划任务 **RW_HwLog**（onlogon，pythonw）；输出 `hwlog-YYYY-MM-DD.csv` 1Hz，30 天滚动。
 - 字段：NVML（util/temp/power/plimit/fan_pct/SM&mem clock/**pstate**/**throttle_bits**/专用显存）+ .NET PerformanceCounter（**shared_gb** 共享显存/commit/pages）+ psutil + Strata /metrics（st_* 相位与 token 计数，供功率-相位相关性分析）。
 - 关键实测（22:55 忙时）：power 163-170W **顶满 170W 强制上限**、`throttle_bits=0x4=SW Power Cap`、SM 2055-2107MHz 回摆、P2、temp 61-76°C、fan 56-62%、专用 12.14-12.73GB+**共享 14.39GB**（合计≈用户浮窗 26.1GB）、RAM free 3.4GB、**磁盘读 0.5-1.8MB/s=128K 档无 SSD 流式（设计使然）**。→ 用户所见 140↔160W/30s 振荡 = 功率墙调节回摆×任务相位叠加；瓶颈是功率不是温度。
 - 性能杠杆（待 A/B，守 decode≥70 铁律）：undervolt 0.90-0.95V@1950MHz（消振荡、-20~30% 电、tok/s +0-5%）、`nvidia-smi -pl`（先查 Max Power Limit）、`-lgc 1950,1950` 锁频对照、HAGS A/B、mtp 加深须待撞墙解除后。容量天花板在 32GB RAM（1M 全速需 64GB），不在 SSD。
 - 坑：ctypes PDH 对 GPU Adapter Memory 返 0xc0000bbd → 改 .NET PerformanceCounter + 实例名运行时枚举（`GetInstanceNames()[0]`，别硬编码 LUID）；621 驱动已锁 NVAPI tach/电压接口（fan 只有 %，RPM 看浮窗）；pynvml 老包无 GetGpuVoltage。
-- 分析：WU `tools/hwlog_analyze.py <csv>`（功率自相关周期、throttle 时间线、Strata 相位×功率、忙时分布）。
+- 分析：本地工作站 `tools/hwlog_analyze.py <csv>`（功率自相关周期、throttle 时间线、Strata 相位×功率、忙时分布）。
 
 ## 派子代理调用规则（2026-12-07 定版，机器版 `I:\AI\files\r2\msi_qwen4_call_rules.json`）
 
@@ -169,7 +169,7 @@ wsl --shutdown
 - **thinking 模型 max_tokens 内含思考**：预算小 → 空输出/截断且不报错；判分前先查 completion_tokens 是否顶格。Qwen4 爱写 Markdown 加粗，比旧模型费 token 一倍以上。
 - **判分/校验器口径要随模型换代复审**：Unicode 负号 U+2212 正则误伤；comment/summary 长度上限按旧小模型定的偏紧（现 grade_evidence 3000 cap、comment ≤800、summarize 1600）。
 - `--access lan` 欢迎输出只报 WLAN IP，实际监听 0.0.0.0；直连段照样可达。
-- API key 必须 `Authorization: Bearer`（health 除外）；key 在 WU `<cred-dir>/strata_api.key` 与 MSI 测试目录各一份，不入云。
+- API key 必须 `Authorization: Bearer`（health 除外）；key 在 本地工作站 `<cred-dir>/strata_api.key` 与 MSI 测试目录各一份，不入云。
 - 中文字符串里写 ASCII `"` = SyntaxError；PS `$_` 过 Git Bash→ssh 写 `\$_`；cmd 同行 `set X=..& %X%` 不展开。
 - 中文文件名过 GNU tar→bsdtar 流会乱码/丢：跨机传中文文件用 scp。
 - 1M 上下文：GGUF 路径官方支持，600K-1M 需 `--kv k8v4`（视频口径 62-68 tok/s，未实测）；本次仅验证到 100K。
@@ -206,18 +206,18 @@ wsl --shutdown
 - `.vbs` 必须纯 ASCII：UTF-8 中文注释会让 VBScript 解析崩溃（表现为登陆自启静默失败 + 桌面留 "Windows Script Host" 错误框）。这是 12-11 06:40 自启失败的真因。
 - 验证截图别用 PowerShell 任务（会把自己截进去）：用 `pythonw capture_bmp.py`（GDI BitBlt）在交互会话里截图。
 
-**防火墙坑（会伪装成服务没起）**：`C:\program files\python311\pythonw.exe` 若残留 **Block** 入站规则（来自被取消的防火墙弹窗），优先级高于端口 Allow → 本机 `Test-NetConnection 127.0.0.1` 正常、WU 侧 `:8097/:18765` 却**超时**（`:8085` 因 strata.exe 有独立允许规则而正常）。排查：`Get-NetFirewallRule -DisplayName 'Python'` 看 Action，删掉 Block；另加端口 Allow（8085,8097,18765,18805）。
+**防火墙坑（会伪装成服务没起）**：`C:\program files\python311\pythonw.exe` 若残留 **Block** 入站规则（来自被取消的防火墙弹窗），优先级高于端口 Allow → 本机 `Test-NetConnection 127.0.0.1` 正常、本地工作站 侧 `:8097/:18765` 却**超时**（`:8085` 因 strata.exe 有独立允许规则而正常）。排查：`Get-NetFirewallRule -DisplayName 'Python'` 看 Action，删掉 Block；另加端口 Allow（8085,8097,18765,18805）。
 
 **feed 双实例**：Windows 的 SO_REUSEADDR 允许两个进程同时 bind 0.0.0.0:8097；5 分钟看护任务会叠实例。`agent_feed.py` 已加 `Local\MsiAgentFeed` 互斥。perf 采样有 hb<90s 防重入，但删 hb 后 90s 内重启会自退——测试时要先删 hb 再起。
 
-**Runner 卡死与孤儿锁（12-11 补）**：runner_dual_wu.py 曾在 07:44–08:04 卡死（CPU 0.2s/20min、无子进程、等死的 ssh 管道），被杀后残留 `runner_dual.lock`（内容=死 PID），新 runner 按 45 分钟 mtime 规则一直 BUSY exit。已修：`busy()` 读锁内 PID 并用 tasklist 校验存活，owner 已死即删锁继续（09:00 WU 重启收割 runner 后同样自愈）；`wu_supervisor.py` 在「runner 进程在、MSI 无 agent、台账>12min」时杀 runner 并同步删两个 lock 后重发批次。
+**Runner 卡死与孤儿锁（12-11 补）**：runner_dual_wu.py 曾在 07:44–08:04 卡死（CPU 0.2s/20min、无子进程、等死的 ssh 管道），被杀后残留 `runner_dual.lock`（内容=死 PID），新 runner 按 45 分钟 mtime 规则一直 BUSY exit。已修：`busy()` 读锁内 PID 并用 tasklist 校验存活，owner 已死即删锁继续（09:00 本地工作站 重启收割 runner 后同样自愈）；`wu_supervisor.py` 在「runner 进程在、MSI 无 agent、台账>12min」时杀 runner 并同步删两个 lock 后重发批次。
 
 ## 12-11 12:15 触发链二次修复（"日检没触发/生产不推进"真因）
 
 **表象**：09:20 编排日检 rc=1；09:00–12:13 台账零新增（最后一条 08:59），runner 每 5 分钟"启动→被杀→重启"。**三个独立故障叠加**：
-1. **服务没自启**：WU 09:00 重启收掉 `qwen4api:18805` / `qwen4tasks:18806`，二者此前是手工起的、无自启任务；09:20 日检因此 `ConnectionRefused`（rc=1）。修复：`<home>\bin\qwen4api\start_services.py`（幂等、按端口补起）+ Startup 的 `qwen4_services.vbs`（纯 ASCII，pythonw 零窗）+ supervisor 每 5 分钟探 18805/18806 自愈（建 onlogon 任务被"拒绝访问"，改用 Startup 目录，无需提权）。
+1. **服务没自启**：本地工作站 09:00 重启收掉 `qwen4api:18805` / `qwen4tasks:18806`，二者此前是手工起的、无自启任务；09:20 日检因此 `ConnectionRefused`（rc=1）。修复：`<home>\bin\qwen4api\start_services.py`（幂等、按端口补起）+ Startup 的 `qwen4_services.vbs`（纯 ASCII，pythonw 零窗）+ supervisor 每 5 分钟探 18805/18806 自愈（建 onlogon 任务被"拒绝访问"，改用 Startup 目录，无需提权）。
 2. **supervisor 误杀活 runner**：孤儿/卡死判定原先用 `ssh + 嵌套 PowerShell` 数 agent_loop2，引号层层转义后**恒返回 0**；于是每 5 分钟在 runner 活着、agent 正在跑时把它杀掉。远端 agent 不随 ssh 断开而死，5 分钟又叠 2 个 → 12:13 实测 **21 个 agent 挤 2 槽**、引擎 queued 17、decode 65、卡片永远跑不完。修复：新增 `msi_agents.py count|list|kill`（Python+wmic CSV，无引号坑）；supervisor 只在 `nr>0 且 na==0 且台账>15min` 才杀 runner，na>0 绝不杀。
-3. **WU 重启留下孤儿 agent + 死锁**：重启收割 runner 但 MSI agent 存活，新批次又为同一卡起新 agent → 重复；被杀 runner 的 `runner_dual.lock` 内是死 PID，旧逻辑按 45 分钟 mtime 判 BUSY。修复：runner `busy()` 校验锁内 PID 存活（死即删）；`_main_locked()` 每批开始先 `msi_agents.py kill` 清远端残留；supervisor 杀卡死 runner 时同步删两个 lock。
+3. **本地工作站 重启留下孤儿 agent + 死锁**：重启收割 runner 但 MSI agent 存活，新批次又为同一卡起新 agent → 重复；被杀 runner 的 `runner_dual.lock` 内是死 PID，旧逻辑按 45 分钟 mtime 判 BUSY。修复：runner `busy()` 校验锁内 PID 存活（死即删）；`_main_locked()` 每批开始先 `msi_agents.py kill` 清远端残留；supervisor 杀卡死 runner 时同步删两个 lock。
 
 **复验**：12:13 起 runner 稳定存活（supervisor 12:13 日志=ok），双车道 `using-git-worktrees` 5/30 步、`ui-ux-pro-max` 9/30 步，feed tps 94.4，队列 262/468 done、剩 206；`qwen4tasks /health {"ok":true}`。教训：**"触发了"要看依赖服务与真实产出（台账/新卡），不要只看触发器 LastRun；自愈脚本的探针坏了比不修更危险——会把正常工作当故障杀掉。**
 

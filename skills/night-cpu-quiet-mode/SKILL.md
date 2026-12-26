@@ -34,7 +34,7 @@ metadata:
    - WinRing0 已被 Windows 驱动黑名单拦截，LHM 无 PawnIO 时只枚举传感器对象、值为空。
 2. **调频**：`powercfg /setacvalueindex SCHEME_CURRENT SUB_PROCESSOR PROCTHROTTLEMAX N` + `/setdcvalueindex` + `/setactive`。
 3. **控制器**：`<home>\bin\nightmode\night_cpu_ctl.ps1`（-Action start/stop/status/auto/install/uninstall）。
-4. **计划任务**（WU 用户、Interactive、Highest）：
+4. **计划任务**（本地工作站 用户、Interactive、Highest）：
    - `_NightCpu_Start` 每天 23:00 → start（进入 23:00–00:20 100% 阶段）
    - `_NightCpu_Phase2` 每天 00:20 → start（安全网：若主控制器已跑则 mutex 退出；否则以 00:20–06:40 50% 阶段启动）
    - `_NightCpu_Stop` 每天 06:40 → stop（恢复原始 cap）
@@ -137,7 +137,7 @@ python fan_noise.py fit --csv mic\fan_calibration_XXXX.csv --levels 6 --feature 
 2. **采集音量为 0**：设备未静音但 scalar=0，录音只有 -79 dBFS；用 pycaw 或设置页拉到 100。
 3. **声道数会变**：关闭音效后端点默认格式变为 1 通道；代码必须 `channels=min(2,max_input_channels)`，不能写死 2。
 4. **历史不足 5 秒时 stationarity 返回 None**：`classify` 里格式化 `None:.1f` 会崩；已改为字符串拼接。
-5. **麦克风不能被 SYSTEM 会话独占**：计划任务用 Interactive + Highest（WU 用户），mic 子进程随 watcher 同会话。
+5. **麦克风不能被 SYSTEM 会话独占**：计划任务用 Interactive + Highest（本地工作站 用户），mic 子进程随 watcher 同会话。
 6. **标定前必须 stop 夜间模式**：否则两边抢 `PROCTHROTTLEMAX`；`calibrate` 检测到 `state/power_original.json` 会直接退出。
 7. **空调/人声/音乐**：120 Hz 高通 + 10 秒稳定性 + 2–8 Hz 调制门限；若空调本身是稳定宽带且接近机箱，仍可能抬高底噪，建议标定时保持空调状态与夜间一致。
 8. **不要用总声压分高档**：高档 band 饱和；用 `centroid_hi`。
@@ -148,7 +148,7 @@ python fan_noise.py fit --csv mic\fan_calibration_XXXX.csv --levels 6 --feature 
 2. **WinRing0 被拦**：`VulnerableDriverBlocklistEnable=1` 时 LHM 的 CPU 温度全为 null（传感器对象存在）。装 PawnIO 后恢复。
 3. **PawnIO 安装参数**：正确是 `PawnIO_setup.exe -install -silent`；`/quiet`、`/S` 会报 `Unknown argument` 并弹 GUI。安装器是提权进程，非提权的 ZCode/UI Automation 会被 UIPI 挡住。
 4. **powercfg 解析**：平衡方案的 `HKLM:\...\PowerSchemes\<GUID>\54533251...` 子键可能不存在；不要读注册表。用 `powercfg /q` 输出中最后两个 `0x...` 值作为当前 AC/DC。
-5. **任务主体**：计划任务必须是 `-LogonType Interactive -RunLevel Highest`（WU 用户在管理员组），否则 LHM/PawnIO 读不到温度、也改不了电源设置。`AtStartup` 对 Interactive 任务不可靠，用 `AtLogOn`。
+5. **任务主体**：计划任务必须是 `-LogonType Interactive -RunLevel Highest`（本地工作站 用户在管理员组），否则 LHM/PawnIO 读不到温度、也改不了电源设置。`AtStartup` 对 Interactive 任务不可靠，用 `AtLogOn`。
 6. **风扇 RPM 读不到**：Macmini8,1 的 SMC 在 Windows 下无风扇传感器；只能用 CPU 温度代理。用户听觉 6 档，实测 47–48°C 对应 ≤3 档。
 7. **频率不是线性**：cap=20% 时实际 `% Processor Performance` 约 25.8%（约 800MHz 最低频率下限），cap=25% 也是 25.8%；不要用 cap 值直接估算功耗。
 8. **手动结束任务不会恢复**：必须走 `-Action stop`；06:40 的 `_NightCpu_Stop` 是兜底。若 watcher 被强杀，stop 动作会读 state 文件恢复。

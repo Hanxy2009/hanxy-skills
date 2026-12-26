@@ -9,9 +9,9 @@ ROOT = os.path.dirname(WORK)
 AUDIO = os.path.join(ROOT, "audio")
 OUT = os.path.join(ROOT, "transcripts")
 os.makedirs(OUT, exist_ok=True)
-sys.path.insert(0, "<work-drive>:/AI/files/whisper-libs")
+sys.path.insert(0, "I:/AI/files/whisper-libs")
 
-MODEL_ROOT = "<work-drive>:/AI/files/whisper-models"
+MODEL_ROOT = "I:/AI/files/whisper-models"
 
 def main():
     from faster_whisper import WhisperModel

@@ -2,19 +2,19 @@
   "id": "xjfy",
   "name": "行健风云（xjfy / 原神联动季）",
   "kind": "game-dev",
-  "root": "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy",
-  "engine_root": "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\xjfy-game",
-  "workspace": "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1",
-  "ledger": "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-LEDGER.md",
+  "root": "C:\\Users\\本地工作站\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy",
+  "engine_root": "C:\\Users\\本地工作站\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\xjfy-game",
+  "workspace": "C:\\Users\\本地工作站\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1",
+  "ledger": "C:\\Users\\本地工作站\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-LEDGER.md",
   "secondary_ledgers": [
-    "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\LEDGER_v111_offpeak.md",
-    "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\HANDOFF-PART2.md"
+    "C:\\Users\\本地工作站\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\LEDGER_v111_offpeak.md",
+    "C:\\Users\\本地工作站\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\HANDOFF-PART2.md"
   ],
   "taskbooks": [
-    "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-TASKBOOK.md",
-    "<home>\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-PART2-TASKBOOK.md"
+    "C:\\Users\\本地工作站\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-TASKBOOK.md",
+    "C:\\Users\\本地工作站\\.zcode\\workspace\\1794839180837-e93a0f10-fdac-46b8-a0a4-2ba275cbd7f1\\xjfy\\GENSHIN-PART2-TASKBOOK.md"
   ],
-  "sentinel": "<home>\\.zcode\\idle-intake\\sentinel-genshin.txt",
+  "sentinel": "C:\\Users\\本地工作站\\.zcode\\idle-intake\\sentinel-genshin.txt",
   "dedicated_session": "sess_8b535545-8683-4206-b70f-07e38cfc049e",
   "state_note": "2026-12-15 12:40 实测：build 81ee2a69 已上公网（双机一致）；20 文件 204 passed；氢最终复验 27 条已出（有效 PASS 24 / FAIL 3：#10 #18 #19 留待下一轮）；复验中修 5 处缺陷已部署。",
   "test_commands": [

@@ -2,7 +2,7 @@
 """一键编排：probe -> transcribe -> extract_frames -> build_dossier。
 
 用法（用 ai-main 的 Python 运行）:
-  <work-drive>:/AI/Environment/miniconda3/envs/ai-main/python.exe analyze_video.py <视频> [选项]
+  I:/AI/Environment/miniconda3/envs/ai-main/python.exe analyze_video.py <视频> [选项]
       [--out 目录] [--model small] [--language auto] [--chunk-sec 120]
       [--interval 30] [--max-frames 240] [--skip-transcribe] [--keep-wav]
 

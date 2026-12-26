@@ -1,6 +1,6 @@
 ---
 name: msi-vllm-qwen3vl
-description: MSI RTX3060 12GB 上 WSL2 部署 vLLM v0.35 + Qwen3-VL-8B-AWQ 做视频打标的完整配方——安装镜像策略、显存调参矩阵、任务通道拉起、打标 worker、与<local-llm>/压缩共存调度。触发：部署 vLLM、视频打标、Qwen3-VL、WSL2 显存调优、夜间批量生产。
+description: MSI RTX3060 12GB 上 WSL2 部署 vLLM v0.35 + Qwen3-VL-8B-AWQ 做视频打标的完整配方——安装镜像策略、显存调参矩阵、任务通道拉起、打标 worker、与千问4/压缩共存调度。触发：部署 vLLM、视频打标、Qwen3-VL、WSL2 显存调优、夜间批量生产。
 ---
 
 # MSI vLLM + Qwen3-VL 视频打标配方（2026-12-20 实机验证）
@@ -29,7 +29,7 @@ description: MSI RTX3060 12GB 上 WSL2 部署 vLLM v0.35 + Qwen3-VL-8B-AWQ 做�
 ## 四、拉起方式（关键！）
 - **wsl 临时会话里的 setsid/nohup 后台树会在会话结束时被清掉**——一切长驻服务走：
   1. held-SSH（run_in_background 的 ssh 保持会话）
-  2. **MSI 计划任务**（断连免疫）：`schtasks /create /f /tn VLLMServe /sc once /st 23:59 /sd 2030/01/01 /tr "wsl -d FoldRead-Ubuntu -- bash /mnt<home>/msi_link/vllm_serve.sh"` → 触发用 `schtasks /run /tn VLLMServe`；**任务 /tr 里不要带参数**（改默认值要重建任务），参数集中在脚本默认变量
+  2. **MSI 计划任务**（断连免疫）：`schtasks /create /f /tn VLLMServe /sc once /st 23:59 /sd 2030/01/01 /tr "wsl -d FoldRead-Ubuntu -- bash /mnt/c/Users/MSI/msi_link/vllm_serve.sh"` → 触发用 `schtasks /run /tn VLLMServe`；**任务 /tr 里不要带参数**（改默认值要重建任务），参数集中在脚本默认变量
 - 重启加速：torch_compile_cache 与 pip 缓存都在 /root ext4，二次启动 ~1 分钟
 
 ## 五、视频打标流水线（tag_worker_v2.py）
@@ -38,10 +38,10 @@ description: MSI RTX3060 12GB 上 WSL2 部署 vLLM v0.35 + Qwen3-VL-8B-AWQ 做�
 - 失败自动重试：worker 跳过有 JSON 的行，**失败行重跑 worker 即重试**（两遍设计）；剩余失败多为坏件（微信导出图改后缀、游戏 UI 1s 碎片）
 - 产出：catalog/*.json（subject/grade/content_type/topic/quality/highlights + 元数据），全品类 163 视频实测 151 成功（92.6%）
 
-## 六、与<local-llm>/压缩共存
+## 六、与千问4/压缩共存
 - **单 GPU 单时刻一主**：vLLM 全占时 NVENC 压缩需回退 CPU 解码+NVENC 编码（去 `-hwaccel`，NVENC 仅 ~200MB）；或压缩排 vLLM 停机窗口
 - 压缩队列 compress_queue_v2.py：csv 过滤→2 并发→done.csv 断点；**done.csv 可能混入 GBK 脏字节（bash 队列遗留）**，读时 errors='replace'；跳过判定加「目标 .hevc.mp4 存在」文件级检查（done 行编码坏账兜底）
-- <local-llm> 恢复：wsl --shutdown → StrataServe1M 任务 /run → :8085 auth_error 即健康
+- 千问4 恢复：wsl --shutdown → StrataServe1M 任务 /run → :8085 auth_error 即健康
 
 ## 七、已知坑（全实锤）
 - ModelScope 网页标题会回显不存在模型名——判存在要用 API

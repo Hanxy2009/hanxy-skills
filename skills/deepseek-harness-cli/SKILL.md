@@ -7,7 +7,7 @@ metadata:
 
 # DSH CLI（本地工作站）部署与任务分配配方
 
-2026-11-04 全量实机验证。相关 skill：`dsh-desktop-management`（远程工作站 Desktop 版）、云库 `memory:phone-zcode/deepseek-harness-deployment`（手机机 0.2.0-rc.2，其手搓 provider patch 在 0.2.1+ 已不需要）。
+2026-11-04 全量实机验证。相关 skill：`dsh-desktop-management`（MSI 机 Desktop 版）、云库 `memory:phone-zcode/deepseek-harness-deployment`（手机机 0.2.0-rc.2，其手搓 provider patch 在 0.2.1+ 已不需要）。
 
 ## 本机现状
 

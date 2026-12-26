@@ -12,7 +12,7 @@ ROOT = os.path.dirname(WORK)
 AUDIO = os.path.join(ROOT, "audio")
 OUT = os.path.join(ROOT, "transcripts_mw")
 os.makedirs(OUT, exist_ok=True)
-sys.path.insert(0, "<work-drive>:/AI/files/whisper-libs")
+sys.path.insert(0, "I:/AI/files/whisper-libs")
 
 SR = 16000
 FMIN, FMAX = 65.0, 300.0
@@ -87,7 +87,7 @@ def main():
         print("DONE nothing", flush=True)
         return
     t0 = time.time()
-    model = WhisperModel("small", download_root="<work-drive>:/AI/files/whisper-models",
+    model = WhisperModel("small", download_root="I:/AI/files/whisper-models",
                          device="cuda", compute_type="float16")
     print(f"model loaded {time.time()-t0:.1f}s", flush=True)
     for nn in sorted(todo.keys(), key=int):

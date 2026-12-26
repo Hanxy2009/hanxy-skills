@@ -18,7 +18,7 @@ description: 安卓→PC 局网实时视频回传管线（Agent 友好、零公�
 - MediaMTX v1.21.1：`I:\AI\files\lan_video_work\mediamtx\`（exe + `mediamtx_local.yml`，RTSP 8554 / SRT 8890 / WebRTC 8889）
 - **go2rtc v1.9.14**：`I:\AI\files\lan_video_work\go2rtc\`（Web dashboard :1984 + REST 动态加删流/抓帧/stream.mp4 拉流即录，2026-10-01 全部实测；启动必须 `go2rtc.exe -config "完整路径.yml"`）
 - 一键脚本同目录：`receive_scrcpy_screen.cmd`、`receive_scrcpy_camera.cmd`、`screenrecord_pipe.sh`、`start_mediamtx.cmd`、`enable_firewall_mediamtx.bat`（管理员跑一次）、`pull_frames.py`（OpenCV 消费基准）
-- adb 用 `<work-drive>:/AI/android/sdk/platform-tools/adb.exe`（系统 PATH 里 Intel 老 adb 1.0.35 别碰）
+- adb 用 `I:/AI/android/sdk/platform-tools/adb.exe`（系统 PATH 里 Intel 老 adb 1.0.35 别碰）
 
 ## PC 端客户端选型结论（2026-10-01 调研，详见报告《局网图传PC客户端GitHub资源调研.md》）
 没有「桌面 GUI + headless」双全的单一客户端，按层组合：人工 GUI=escrcpy（11.9k★，参数最全但无 CLI/API）；Agent 控制面=scrcpy CLI 参数即 API；GUI+API 一体收流层=go2rtc（REST：`PUT /api/streams?name=X&src=rtsp://...` 动态挂流、`frame.jpeg` 抓帧、`stream.mp4` 拉流即录）；低延迟人看窗=mpv（`--profile=low-latency` + `--input-ipc-server=\\.\pipe\mpvsocket` JSON IPC）。Python 内嵌取帧/控制库选 MYScrcpy（115★，scrcpy 3.3 协议，`get_ndarray()` 无头取帧）。观察名单：ws-scrcpy-web（浏览器 WebCodecs + startStream() 可编程）。排除：Agent DVR（闭源+订阅墙）、设备农场（STF/Sonic 对单设备全是杀鸡用牛刀，Sonic 已归档）。分辨率/帧率的主控在推流端（scrcpy 参数/Larix App），收流端只能缩放转码损画质。
@@ -48,7 +48,7 @@ description: 安卓→PC 局网实时视频回传管线（Agent 友好、零公�
 18. 批量清理勿用 `taskkill /IM bash.exe` 或 PS CommandLine 字符串匹配——会误杀自己；用 PowerShell 祖先链排除法。
 
 ## runOnDemand 常驻推流架构（2026-10-01 实测定型）
-MediaMTX 路径配 `runOnDemand: python <work-drive>:/AI/files/lan_video_work/push_screen_lan.py <serial> <size> <bitrate>` + `runOnDemandRestart: true` + `runOnDemandCloseAfter: 10s`：有读者才推流、闲置自动停、崩了自动重启。全链：go2rtc 抓帧触发 → mediamtx 拉起 python 循环 → adb screenrecord(180s/段+WAKEUP+僵尸清理) → ffmpeg x264 转码(修时间戳) → RTSP → go2rtc。改画质改 yml 参数重启 mediamtx 即可。实测：推流端 720p→抓帧 1280×720，360p→640×360，全链跟手。
+MediaMTX 路径配 `runOnDemand: python I:/AI/files/lan_video_work/push_screen_lan.py <serial> <size> <bitrate>` + `runOnDemandRestart: true` + `runOnDemandCloseAfter: 10s`：有读者才推流、闲置自动停、崩了自动重启。全链：go2rtc 抓帧触发 → mediamtx 拉起 python 循环 → adb screenrecord(180s/段+WAKEUP+僵尸清理) → ffmpeg x264 转码(修时间戳) → RTSP → go2rtc。改画质改 yml 参数重启 mediamtx 即可。实测：推流端 720p→抓帧 1280×720，360p→640×360，全链跟手。
 
 ## 安全边界
 全部方案无公网依赖；入站防火墙规则限定 mediamtx.exe 单程序；MediaMTX 精简配置未开鉴权，不可信局网配 `authInternalUsers`；不用时 `taskkill /im mediamtx.exe`。

@@ -1,6 +1,6 @@
 ---
 name: offpeak-relay
-description: ZCode 闲时任务（OffPeakCreate）不掉队接力协议——通用版=「编排会话+断点账本+分段票+交棒」跨票推进；开发轮版（§七 R34 单票十段实证）=「一票连做 SEG-0~9：复跑定性→归因修复→结构false落位→flip两臂验收→定版部署+accept-live 用户侧验收」。含 templates/ticket-prompt-devround.md、templates/ledger-devround.md、scripts/accept-live.sh。防三大死因（token失效跳回付费套餐/票~9h寿命+单次时长上限/dispatch瞬间会话busy）。触发词：闲时任务、offpeak、开发轮十段、接力建票、批量挂闲时、闲时跑不完、闲时跳套餐、定版验收、accept-live。适用于 warfront/行健风云等长程无人值守开发。
+description: ZCode 闲时任务（OffPeakCreate）不掉队接力协议——通用版=「编排会话+断点账本+分段票+交棒」跨票推进；开发轮版（§七 R34 单票十段实证）=「一票连做 SEG-0~9：复跑定性→归因修复→结构false落位→flip两臂验收→定版部署+accept-live 用户侧验收」。含 templates/ticket-prompt-devround.md、templates/ledger-devround.md、scripts/accept-live.sh。防三大死因（token失效跳回付费套餐/票~9h寿命+单次时长上限/dispatch瞬间会话busy）。触发词：闲时任务、offpeak、开发轮十段、接力建票、批量挂闲时、闲时跑不完、闲时跳套餐、定版验收、accept-live、目标模式、池空打磨。§16=D14 实证（目标模式八步循环+施工坑机制化+收口报告实证回填）。适用于 warfront/钢铁前线/行健风云等长程无人值守开发。
 ---
 
 # 闲时任务不掉队接力（offpeak-relay）
@@ -205,7 +205,7 @@ R36 一轮里 5 个并行子代理交上来的「证据」，有 4 类是**空�
   4. **转录/OCR 后校对 + 逐条 diff**——11-28 四张手稿票已实证。
   5. **视频/宣传片/音乐的文本段**（分镜、EDL、字幕、文案、审听解读）——渲染/混音不进票。
 - **P1 拆两段**：调研（白天定题抓料→夜间汇总写报告）；生产部署（仅账本 `auto=on` 并写明授权）；大重构（白天定接口→夜间机械迁移+回归）。
-- **P2/禁止**：设备/电源/WOL/<phone>/刷机；凭证/套餐切换/重登录；UAC/删除/格式化；未授权生产发布；付费外部通道（opus <upstream> 等）；UI 审美终审/视觉走查；需用户拍板的架构；**数学高难 max-reasoning**（历史多次 15–30min 静默长思考、零落盘）。
+- **P2/禁止**：设备/电源/WOL/<phone>G/刷机；凭证/套餐切换/重登录；UAC/删除/格式化；未授权生产发布；付费外部通道（opus <upstream> 等）；UI 审美终审/视觉走查；需用户拍板的架构；**数学高难 max-reasoning**（历史多次 15–30min 静默长思考、零落盘）。
 
 ### 4. 调度参数（历史校准）
 | 参数 | 建议 | 依据 |
@@ -472,3 +472,19 @@ ticket expired; automatic retake disabled + terminal writeback dropped (already 
 **平台坑（2026-12-17 实测）**：一个会话只能绑定一个定时任务（`Cannot create a scheduled task inside a session that already belongs to a scheduled task`）；ForkSession（`fault.conversation.rowsRangeConnectionUntrusted`）/ CreateSession（outside trusted scope / Project unavailable）均不可用。第二条自动化改走 **ZCode Desktop UI「自动化 → 创建定时任务」表单**（AXSetValue 填标题/指令，计划 每天 20:00，模式完全访问，模型 DeepSeek/deepseek-flash 最高）；因表单强制要求本地项目，新建项目「闲时任务运维」指向工作区 `draft-1b8dbe48...`（`project_id=0a645250-5fe9-4b62-ac85-2bb288d9d660`），该自动化 `target_task_id=None`（每次运行按项目工作区新建会话）。两条 prompt 统一用绝对机器级路径，使执行会话所在工作区无关。当前：14:00=`automation-fa147991-3f89-4e49-9418-f4c5281c3417`（绑定本会话）；20:00=`automation-93238240-4b6c-41c6-8eca-222fdf3a9a7c`（UI 创建，CronList/DB 已核）。CUA 对 ZCode 独立窗口物理输入（type/paste/scroll/右键）被禁，只有 AXSetValue/AXPress/命中 AX 元素的点击可用。
 
 相关方案全文：`<home>\.zcode\workspace\draft-1b8dbe48-3aaa-40c8-94e2-e387e18c4101\闲时任务自动派发方案-20261216.md`（云 `zcode-ops/闲时任务自动派发方案-20261216`）。
+
+### 16. webgame D14 实证：目标模式八步循环 + 施工坑机制化（2026-12-26，硬性）
+
+单票 `offpeak-455a2244`（终态 completed）账本实证 **13:10→20:15 连续 7h05m**（批次 A/B/C+打磨 14 段，段间无 >45min 空洞），用户预算 3h——**§13 ×2 过量安排+目标模式循环实证有效**。账本段 5 编号缺失=内容并入段 6 记账（事故恢复段），核查连续性看时间戳空洞而非编号连续。
+
+**目标模式八步循环**（任务池空后的防空闲机制，用户点名要求，写进票面指令）：
+`池空→从遗留清单/任务书倒推下一打磨项→实施→门禁→回归→账本勾段→取下一项→池空再倒推`。
+D14 的 14 段打磨（教程链/史实锚点事件/时间轴/ETA 虚线/将领池 12→28/配给 UI/存档往返/门禁追加）全部由该循环自增产出；票尾段进入"守候打磨态（池空不空转）"。**票面必须显式写"直到被迫中断/08:50 收口线，严禁提前收口"**（§11b 禁"下一票"语言的落实）。
+
+**webgame 施工坑（本轮 6 项全部机制化，含 1 P0）**：
+1. **【P0】slice 截断重组文件**：`s.slice(0,i)+add` 把 '];' 之后 9 个 export 全删→回归全崩→**<pi-node> 线上旧版 curl 拉回恢复**（发布纪律价值实证：线上服务器=天然备份源）。规则：数组/表追加一律 Edit 工具锚定最后元素行；大改动前留本地基线 copy。
+2. **稀疏槽追加 ×2**（lastIndexOf+逗号开头正则）→数组 undefined 槽→content_check 崩：**永久弃用**，同规则 1。
+3. **node -e 引号地狱 ×3**：多行代码一律写 tools/ 临时脚本文件执行（Windows/PowerShell 嵌套引号必炸）。
+4. **开闸不持久化**：单测里手动 `TUNING.on=true` ≠ 文件里的 on——门禁加"文件级 on 断言"（regress_d14 expectOn 段逐旗 grep 源文件）。
+5. **content_check 白名单抓键名错**（stability→stab、war_support 非白名单 E=2）：白名单门保留，尾追加后必跑。
+6. **收口报告时效性（本轮复检抓出）**：缺口清单写于中途段（段 9 18:20），后续段落地后未回填→验收时报告与代码矛盾（地形派生已生效仍被列为"缺口"）。规则：**收束段必须以代码实证回填报告缺口清单（import/grep 实测），或逐项标注"截至段 N"**；验收方对"缺口"先跑实证再采信。

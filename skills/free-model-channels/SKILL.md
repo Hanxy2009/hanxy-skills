@@ -29,7 +29,7 @@ description: 免费模型通道总注册表——通道常驻、模型可换：�
 | B2 魔搭 ModelScope | 魔粒制：每日 ~250–270 魔粒（登录领），轻量0.5/主流1/旗舰2 每次扣 | 40+ 模型（DeepSeek/Qwen 等），OpenAI 兼容，国内直连 | 未接入，强推荐 |
 | B3 智谱开放平台 | GLM-Flash 系 0 元 + 新户赠 2000万 token | 当前免费档名待探针确认（曾 GLM-4.7-Flash 0 元） | 未接入（与 A4 同厂商不同口） |
 | B4 火山引擎豆包 | 协作奖励计划每日 200万 token；安心体验每模型 50万 | 豆包系 | 未接入 |
-| B5 阿里百炼新户 | 100万–1000万 token（永久/限时，新户） | <local-llm>全系 | 部分已有（token-plan 为订阅池非免费） |
+| B5 阿里百炼新户 | 100万–1000万 token（永久/限时，新户） | 千问全系 | 部分已有（token-plan 为订阅池非免费） |
 | B6 腾讯混元云 API | 新户 100万 token/年；hunyuan-lite 0 元档待核 | hunyuan 系 | 未接入（与 A1 同源不同口） |
 | B7 OpenRouter `:free` ✅ | 20 RPM；50 次/天（未充值；充 $10 一次→1000 次/天），UTC 重置 | **已接入**（2026-12-22）：ZCode provider `openrouter/*`，**首选 `openrouter/free` 自动路由**；当前 19 个免费模型，实测国内直连可达（CF 边缘） |
 | B8 Groq | 30 RPM / ~1000 次/天 / 200k token/天，极速 | 开源模型（gpt-oss/qwen/llama/whisper） | 未接入，海外网络依赖 |
@@ -44,7 +44,7 @@ description: 免费模型通道总注册表——通道常驻、模型可换：�
 | C5 阿里 ASR | `bl speech recognize` | Qwen3-ASR-Flash 30.6万秒免费额度；Fun-ASR-Flash 方言 | ✅（额度内免费） |
 | C6 Cloudflare Workers AI | 10k Neurons/天 | Whisper Large V3 Turbo | 候选，海外 |
 | C7 edge-tts | 免费 TTS | 草稿备用 | ✅ |
-| C8 本地 Qwen3-TTS | 推理工作站 I: 盘 | 默认主力（电费） | ✅ |
+| C8 本地 Qwen3-TTS | MSI 机 I: 盘 | 默认主力（电费） | ✅ |
 
 ### D. 已失效/移除
 | 通道 | 结论 |

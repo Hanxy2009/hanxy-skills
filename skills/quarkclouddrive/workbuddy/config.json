@@ -1,0 +1,18 @@
+{
+  "deviceId": "5c763f88cf9d97525adf7102bf674f6c",
+  "platform": "Micro-Star International Co., Ltd.",
+  "currentUserId": "<uid>",
+  "agent_auth": {
+    "workbuddy": {
+      "userId": "<uid>",
+      "login_time": 1789054240369
+    }
+  },
+  "<uid>": {
+    "accessToken": "<token>",
+    "refreshToken": "<token>",
+    "clientToken": "",
+    "userId": "<uid>",
+    "update_time": 1789054240369
+  }
+}

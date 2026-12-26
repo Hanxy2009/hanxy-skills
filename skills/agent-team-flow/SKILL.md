@@ -101,7 +101,7 @@ B. <选项> — <利/弊一行>
 |---|---|---|
 | `warfront` | 战争风云开发轮 | 账本 `v5/cloud/v520/R37-ledger.md` 文末已到 R43b(5.8.19)；**头部/哨兵 `R37 done=false` 与账本不一致**，recon 先对账；专属会话 `sess_223b64a4…` 不抢占 |
 | `xjfy` | 行健风云开发轮 | `GENSHIN-LEDGER` ALL-DONE + SEG-9 复测；`GENSHIN-PART2-TASKBOOK.md` 未开工等用户口令；**禁 MSI Qwen4/贵通道** |
-| `qwen4` | MSI Qwen4 任务分配 | 网关 :18805 / frontdoor :18807 / tasks :18806；MSI Strata 单槽 128K；`WP_WU_RunnerD_5min` 批量 runner；`qwen4_route.py` 分诊 |
+| `qwen4` | MSI Qwen4 任务分配 | 网关 :18805 / frontdoor :18807 / tasks :18806；MSI Strata 单槽 128K；`WP_本地工作站_RunnerD_5min` 批量 runner；`qwen4_route.py` 分诊 |
 | `maintenance` | 定期维护 | `WP_DailyCheck_0645/0800/1000` + `WP_AgentCheck_0800/1000`（唯一 DSF 维护员，clean 时不启动）；flow 只消费报告不重复派单 |
 
 - `teamflow.py profile <name>` 查看 profile；flow 前先读，把其中路径/红线摘要写进任务书。

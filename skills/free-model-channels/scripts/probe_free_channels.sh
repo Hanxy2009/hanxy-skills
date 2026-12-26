@@ -11,11 +11,11 @@ say() { printf '%s\n' "$*"; }
 
 say "== 0. 候选通道注册状态（key 是否已入库 <cred-dir>/） =="
 for k in siliconflow modelscope volc_ark zhipu_open openrouter; do
-  if [ -f "<cred-dir>/${k}_key.txt" ]; then say "  ${k}: key 已入库"; else say "  ${k}: 未注册/未入库（入口见 references/websites.md）"; fi
+  if [ -f "<home>/<cred-dir>/${k}_key.txt" ]; then say "  ${k}: key 已入库"; else say "  ${k}: 未注册/未入库（入口见 references/websites.md）"; fi
 done
 
 say "== 0.5 OpenRouter 账户状态 =="
-ORKEY=$(tr -d '\r\n' < "<cred-dir>/openrouter_key.txt" 2>/dev/null)
+ORKEY=$(tr -d '\r\n' < "<home>/<cred-dir>/openrouter_key.txt" 2>/dev/null)
 if [ -n "$ORKEY" ]; then
   o=$(curl -s -m 15 https://openrouter.ai/api/v1/key -H "Authorization: Bearer $ORKEY" 2>/dev/null | head -c 200)
   if [ -n "$o" ]; then say "  /key -> $o"; else say "  /key 无响应（网络/代理检查）"; fi

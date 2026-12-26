@@ -62,7 +62,7 @@ DEFAULT_CONFIG = {
     "root": "/mnt/usb",
     "admin_pw_sha256": "",            # 空=未初始化，首次可信源访问 /admin 引导设口令
     "trusted_nets": ["127.0.0.0/8", "::1/128", "<lan-ip>/16", "172.16.0.0/12",
-                     "<lan-ip>/8", "<ts-ip>/10", "fe80::/10", "fc00::/7"],
+                     "10.0.0.0/8", "<ts-ip>/10", "fe80::/10", "fc00::/7"],
     "deny_roots": ["/.trash", "/.snapshots"],
     "rate_limit_default": 120,        # req/min
     "max_upload_mb_default": 256,

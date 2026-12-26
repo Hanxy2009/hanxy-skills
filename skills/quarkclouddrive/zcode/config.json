@@ -1,0 +1,18 @@
+{
+  "deviceId": "bca22017033e84c466df98b07a83218b",
+  "platform": "Windows",
+  "currentUserId": "<uid>",
+  "agent_auth": {
+    "zcode": {
+      "userId": "<uid>",
+      "login_time": 1798214868635
+    }
+  },
+  "<uid>": {
+    "accessToken": "<token>",
+    "refreshToken": "<token>",
+    "clientToken": "",
+    "userId": "<uid>",
+    "update_time": 1798214868635
+  }
+}

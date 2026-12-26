@@ -100,6 +100,8 @@ GET https://copilot.tencent.com/v2/update?platform=workbuddy-win32-x64-user
 
 **失败判定（2026-12-20 实测坑）**：CLI 模型被拒（如 403 model not allowed）时 **exit code 仍为 0**，错误只在 stderr——判定失败必须看「stdout 空 + stderr 非空」，不能只看退出码。正常成功输出为 stdout JSON（顶层 list，取 `type=='result'` 元素：`result` 正文 / `total_cost_usd`(应=0) / `num_turns` / `usage` / `quota`）。
 
+**4-turn 结构性截断（2026-12-26 实测坑，6 连败）**：`--max-turns 4` 下「先 Read 大纲/长输入 → 再 Write 大 JSON 文件」类任务**必超轮次**（报 `Max turns (4) exceeded`，无产物文件，非认证/额度问题；hy4flash-free 与降档 hy4flash 同样死法）。规则：①CLI 任务必须**自包含提示词**（数据内嵌 prompt 文件，禁"去读某文件"）且**只产出一个写动作或纯 stdout**；②结构化数据生成（JSON 表）优先走**确定性脚本转换**或桥 API（line 148 直连法，比 CLI 轻 4 倍），不要派 CLI 逐条写文件；③单批 ≤20 条仍有意义，50+ 条/次=必截断。
+
 **回退链（每级注明档位，禁静默）**：
 1. `hy4flash-free`（免费主力）
 2. 额度/排队/400 错 → `hy4flash` → `hy4std`（前档报错才换）

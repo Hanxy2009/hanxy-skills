@@ -29,7 +29,7 @@ bash /d/flash/xaga/node/xaga_ctl.sh status
 3. stdout 会截断 4000 字符——长输出写文件后 `tail` 摘要
 4. **禁** reboot/poweroff/shutdown/fastboot（hub 与 worker 双层正则拒绝，exit 126）
 5. 产物留在手机 `~/` 时用 `xaga_ctl.sh cmd "cat 文件"` 取回，或走 ssh scp
-6. 大输入文件传输：WU `adb push` 到 `/sdcard/Download/` → 手机侧 `cp` 到 Termux 家目录（/sdcard 与 Termux 家隔离）
+6. 大输入文件传输：本地工作站 `adb push` 到 `/sdcard/Download/` → 手机侧 `cp` 到 Termux 家目录（/sdcard 与 Termux 家隔离）
 
 ## 直接控制（SSH）
 ```bash
@@ -39,13 +39,13 @@ ssh -i /d/flash/xaga/node/xaga_node_key -p 8022 xaga@<lan-ip>
 ```
 
 ## 遥测与保活（已自动化，勿重复配置）
-- 桥接 worker（WU 常驻 `xaga_bridge_worker.py`）每 10s：领单 + 采集手机 CPU%/内存/热区温度/磁盘 → ingest 归入总控台（samples 表 device=xaga）
+- 桥接 worker（本地工作站 常驻 `xaga_bridge_worker.py`）每 10s：领单 + 采集手机 CPU%/内存/热区温度/磁盘 → ingest 归入总控台（samples 表 device=xaga）
 - MIUI 保活：省电策略=无限制、自启动白名单(Termux+Termux:Boot)、锁屏清理=从不、wakelock
 - **看门狗 XagaNodeWatchdog**（schtasks 每 5 分钟）：8022 断+USB 在 → 自动解锁+拉 Termux+敲 sshd/crond/wakelock；重启后 1-10 分钟内自愈属正常
-- 红线：严禁 reboot/poweroff/fastboot（双层拒绝）；<phone> 零接触
+- 红线：严禁 reboot/poweroff/fastboot（双层拒绝）；<phone>G 零接触
 
 ## 故障速查
 - 派单 400 bad target → hub 未重启加载白名单（app.py:656 已含 xaga，重启 hub 即可）
 - claim 无人领 → `xaga_ctl.sh status` 查 sshd；看门狗日志 `D:\flash\xaga\node\watchdog.log`
 - 任务超时 124 → 分片；手机负载高（uptime>15）时延后
-- adb 列表出现 <ts-ip>:5555（ares=<phone>）→ **那是 <phone>，零接触**
+- adb 列表出现 <ts-ip>:5555（ares=<phone>G）→ **那是 <phone>G，零接触**

@@ -31,7 +31,7 @@ description: Use when 要用 agent+代码驱动做「节拍对齐动效视频」
 5. **迭代固化**：人只给观感反馈→agent 改组件/JSON→qwen3-vl-plus 抽帧审片（花屏/文字/对齐）→定稿后**只换 JSON 批量渲染**。git 管理源码，视频文件 .gitignore
 
 ## 两机分工
-- WU：编排、gemini API 调用、librosa 打点、审片、轻量预览渲染
+- 本地工作站：编排、gemini API 调用、librosa 打点、审片、轻量预览渲染
 - **MSI（成片渲染主战场 + agent 运行机）**：Remotion 渲染 CPU 密集 → `msi_heavytask.py` 闸门；人工审阅走 lan-screen-control 串流 MSI 桌面（MSI 无显示器）
 - Antigravity IDE：**已装 MSI**（1.107.0，`<home>\AppData\Local\Programs\Antigravity IDE\`，gvt1 CDN 免代理直下 `edgedl.me.gvt1.com`，`/VERYSILENT` 安装；GUI 登录仍卡在无代理，暂用不上 GUI）
 - **agy CLI：已装 MSI**（1.5.19，`<home>\AppData\Local\agy\antigravity.exe`，已入用户 PATH）——**免登录直连 <upstream>**：

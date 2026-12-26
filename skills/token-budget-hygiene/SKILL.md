@@ -62,5 +62,35 @@ python <home>\bin\tokenopt\token_kpi.py --days 7
 
 **效果指标**（2 周观察，db 聚合）：max(input)>500k 的会话占比 → 0；压后首发 <5k token 的会话占比下降（防激进遗忘）；hook p95 <2s。
 
+## 八、烧钱事故审计与看门狗（2026-12-24 增；sess_379e493a 单日 3.79 亿事故实证）
+
+**异常指纹**（db 聚合可查）：input≫output（>100:1）+ cache_creation=0 + 单请求 input>300k + 同 turn_id 反复出现 = 巨会话循环烧。
+**一键审计**：`python <home>\bin\tokenopt\token_audit.py [小时]`——模型分布→会话Top→最大会话逐请求尾10条→失控 goal+压缩事件，≤45 行。
+**看门狗**（无LLM；计划任务 `RW_TokenWatch_30m` 每30分钟）：`token_burn_watch.py`——单会话1h>15M 或 个人套餐24h>350M → toast+`logs/token_watch_ALERT.txt`；单请求>300k 记巨上下文 WARNING；阈值改脚本头部常量。
+**goal 硬规则**：sendGoalCommand/长目标必须带 token_budget（无预算三例实测 2.05 亿/129M/43M）；大目标独立会话，禁止灌进定时自动化会话。
+**自动化巡检脚本化模式**：监督类 cron prompt 第一步=1 条脚本调用（无LLM巡检脚本如 `<home>\bin\msi_supervise.sh`：夜间短路/租约续期/一次 ssh 拉全部探测/幂等修复/22:30-23:00 预夜静默窗防竞态），LLM 只按退出码分派且 ≤8 请求硬上限；禁止逐步试探（每次工具调用=一次全价重发，实测单轮 30M→改后 0.17M）。
+**跨会话改自动化 prompt**：自动化按项目隔离、定义存 App leveldb（运行中不可直改）；本工作区 CronList 为空属正常。可行路径=OpenSession 挂载目标会话→SendToSession 窄指令（只许 CronList+CronUpdate+回显，禁其他工具）→db tool_usage 硬核验证。若 sessionNotFound 先 OpenSession 再发。
+
+## 九、任务模式优化清单（2026-12-24 实证：72h 全模型 19.7 亿 token，94% 来自 >150k 上下文请求）
+
+**病灶定量**（72h 聚合）：input>300k 请求 3126 次/16.1 亿 tok（82%）；Top10 会话 req/turn=5.6–25.8；输出/输入≈0.1%；缓存命中 96-99%——**缓存不是杠杆，请求数×上下文大小才是**。
+**通用五模式**（按收益排序）：
+1. **巡检/轮询类→无LLM脚本**：自动化 prompt 第一步=跑一条脚本（`msi_supervise.sh` 30M→0.17M/轮；`msi_gate50_check.sh` 达标建标记+DONE 自暂停 CronPauseSelf）。判据：步骤可用 if/else 表达即脚本化；LLM 只按退出码分派且 ≤8 请求硬上限。
+2. **会话生命周期**：单请求 input>300k 即收口外置+压缩；自动化会话禁长目标；一任务一会话+账本交接；僵尸自动化（完成条件已满足仍空转）用脚本输出 DONE→CronPauseSelf 终结。
+3. **逐条工具调用→并行块合并**：相互独立的调用并进同一并行块（1 次回灌代替 N 次）；重复序列脚本化。hook v3 在 req/turn≥10 时自动提示。
+4. **大工具输出→落盘瘦身**：≥8KB 即落盘+grep/tail 取头部（hook v3 自动提示；反面教材：夜批会话均输出 33KB×6775 次≈220MB 回灌）。
+5. **大读/长调研派子代理**：回传≤2k 结论，主会话不背原文。
+**普适性验证**：同一手术复制到第二个自动化（门50，OpenSession+SendToSession+tool_usage 硬证）；hook v3 全会话生效（分析会话自身上轮 34 请求被当场提示）。
+**机制清单**：`RW_TokenWatch_30m`（30min 烧钱看门狗）、`ctx_levels.json` 300k 巨上下文预警、`ctx_level_hint.py` v3 烧钱提示、`token_audit.py` 一键审计。
+**不适用场景**（效果>成本，勿过度优化）：创意/审美深度工作、复杂推理裁决、上下文<50k 的小任务——保持全上下文质量，不套压缩与脚本化。
+
+## 十、自动续跑闸（2026-12-24 增；痛点：turn 自熔段后等人喊"继续"）
+
+**痛点定量**：7d 内 145 个 turn ≥30 请求（保险丝自熔段）；9 个会话挂未完成 todo 停滞 2-4 天；8 次"继续"输入中 6 次是用户对仍在运行的 turn 排队（根因：agent 收口不报状态，用户分不清在跑还是停了）。
+**机制**：`stop_ledger_gate.py` v2 —— Stop 时若【非用户取消 + 上 turn≥20 请求 + 有未完成 todo + 当日续跑<3 段 + 非自动化会话（重复 prompt≥3 判定）+ 末尾文本非等拍板】→ block 一次强制续跑：账本固化→继续≤25 请求→收口用三行式状态+判据自检。与内置 9 次阻断上限、看门狗、水位闸四层兜底；预算耗尽/异常一律 fail-open。
+**全网同型**：Claude Code Stop-hook auto-continue（`stop_hook_active` 防环）+ 长任务 Accept-and-Resume / Checkpoint-Restore 模式（账本=checkpoint，Devin/Cursor 后台代理同思路）。
+**停滞扫描**：`python <home>\bin\tokenopt\task_stall_scan.py [小时]`——列挂未完成 todo 的停滞会话；新停滞由续跑闸预防，旧停滞需人审分流（续跑/废弃/由定时接管/等硬件）。
+**收口纪律**（配套，治"不满足要求就终止"）：①收口必三行式（已完成/进行中/待拍板）②"完成"须过预注册判据自检③长任务每段结束先固化账本再续。
+
 ## 七、关联
 `zcode-model-prompt-adaptation`（提示词分层/预注入）、`offpeak-relay`（闲时票账本）、`qwen4-local-dispatcher`（本地 Qwen 调度）、`night-task-stagger`、`agent-team-flow`（flow 账本）

@@ -34,7 +34,7 @@
 
 ## B1 硅基流动 SiliconFlow（✅ 已接入并激活——2026-12-23 充值 10 元后复测）
 - 入口：`https://api.siliconflow.cn/v1`（OpenAI 兼容）；模型清单 `GET /models`（92 个）
-- 认证：key 存 `<cred-dir>\siliconflow_key.txt`（内联 provider_config.json `siliconflow` 条目）
+- 认证：key 存 `<home>\.config\wky\siliconflow_key.txt`（内联 provider_config.json `siliconflow` 条目）
 - ZCode 接线：provider `siliconflow`（templateId=openai），modelOrder 6 模型，app-server 端到端探针 PASS（DeepSeek-V4.1-Flash / Hunyuan-MT-7B 双 PASS）
 - **性能画像（2026-12-23 实测，"回复OK"探针）**：`deepseek-ai/DeepSeek-V4.1-Flash` 0.9s+55tok=**主力**；`Qwen/Qwen3-VL-8B-Instruct` 0.5s（视觉）；Hunyuan-MT-7B 2.8s；GLM-5.3 3.9s/220tok（thinking）；GLM-5.3-Flash 4.9s；DeepSeek-V4-Flash 5.9s
 - **烧钱坑**：`Qwen/Qwen3.5-9B` 39.9s+单答 1602 tok 思考量（已剔出 modelOrder）；`Qwen/Qwen3-8B` 10.7s+350tok 同病
@@ -55,7 +55,7 @@
 - 备注：本机 zai-standard-api（Z.ai 按量付费）已配置 GLM-5.3-Flash/5.4，属同厂商付费口，非免费
 
 ## B4 火山引擎豆包（候选）
-- 免费形态：安心体验模式每模型 50万 token；协作奖励计划每日 200万 token（覆盖豆包/<local-llm>/DeepSeek 全系）
+- 免费形态：安心体验模式每模型 50万 token；协作奖励计划每日 200万 token（覆盖豆包/千问/DeepSeek 全系）
 - 接入待办：注册→开模型→探针→封装；国内直连
 
 ## B5 阿里百炼新户赠金（候选）
@@ -68,7 +68,7 @@
 
 ## B7 OpenRouter 免费层（✅ 2026-12-22 接入，本地工作站实测）
 - 入口：`https://openrouter.ai/api/v1`（OpenAI 兼容）；账户状态 `GET /api/v1/key`（`is_free_tier`/`usage` 可读）
-- 认证：key 存 `<cred-dir>\openrouter_key.txt`（内联在 provider_config.json `openrouter` 条目）
+- 认证：key 存 `<home>\.config\wky\openrouter_key.txt`（内联在 provider_config.json `openrouter` 条目）
 - 当前模型：**`openrouter/free`（自动路由，首选）**——路由器自动挑不拥挤的免费模型（实测 200，5.4s，落到 nemotron-3.5-super-vl）
 - 候选（2026-12-22 实测 19 个免费）：`z-ai/glm-5.3:free`、`google/gemma-4-31b-it:free`、`nvidia/nemotron-3-ultra-550b-a55b:free`、`nvidia/nemotron-3.5-super-vl:free`（免费视觉）、`particle-ai/particle-1:free`、`prime-intellect/intellect-4:free` 等，动态以 `/models` pricing=0 筛选
 - 配额：20 RPM；**50 次/天**（未充值）/1000 次/天（充 $10 一次永久解锁）；UTC 0 点（北京 8 点）重置；失败请求也计数

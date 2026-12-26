@@ -5,7 +5,7 @@ description: 为视频/课件搜索并下载音效（Freesound），按下载量
 Use Freesound for all sound-effect searches and downloads. You can't hear these clips, so lean on what people who did hear them left behind: download counts, ratings, and the uploader's description.
 
 ```
-S=<skills-dir>/sound/scripts/sfx.py   # Windows: use `python`, not `python3`
+S=<home>/.zcode/skills/sound/scripts/sfx.py   # Windows: use `python`, not `python3`
 python "$S" freesound "<English query>"     # ↓downloads ★rating(votes) license description
 python "$S" freesound "<English query>" --license cc0
 python "$S" get <dir> fs:<id>...            # parallel download of searched clips

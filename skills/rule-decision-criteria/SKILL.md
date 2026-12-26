@@ -1,6 +1,6 @@
 ---
 name: rule-decision-criteria
-description: 全局规则决策标准库：把 AGENTS.md 的每一条规则映射为可调用的决策卡（确定性硬门 / decision-model / 轻量云端分类 / 强模型 / 人工升级），含 R07a 算力路由卡。用于算力目标选择（WU轻量本地/云端混元/云端ASR/强模型/MSI Qwen4/拒绝）、任务分级、电源与夜间判定、上云与搜索路由、混元/验收/Qwen4 调度等规则决策。触发词：规则决策标准、决策卡、算力路由、compute routing、决策模型介入、决策标准、rule_delegate。
+description: 全局规则决策标准库：把 AGENTS.md 的每一条规则映射为可调用的决策卡（确定性硬门 / decision-model / 轻量云端分类 / 强模型 / 人工升级），含 R07a 算力路由卡。用于算力目标选择（本地工作站轻量本地/云端混元/云端ASR/强模型/MSI Qwen4/拒绝）、任务分级、电源与夜间判定、上云与搜索路由、混元/验收/Qwen4 调度等规则决策。触发词：规则决策标准、决策卡、算力路由、compute routing、决策模型介入、决策标准、rule_delegate。
 metadata:
   version: "1.0.0"
   updated: "2026-12-16"
@@ -14,7 +14,7 @@ metadata:
 本 skill 把 `<home>\.zcode\AGENTS.md` 的每一条规则都对照成决策标准（`references/decision_registry.json`），方便决策模型在规则决策点介入，而不是让 LLM 拍脑袋或每次都问贵模型。
 
 ## 什么时候用
-- 遇到规则内的“分类/路由/分级/是否升级”判断：算力目标（WU 本地/云端混元/云端 ASR/强模型/MSI Qwen4/拒绝）、任务分级 T0-T3、是否需要 skill/搜索/深度调研、是否咨询强模型、验收路由、混元适合度、Qwen4 通道、上云记录类型、复盘深度、资源清理动作、踩坑铁律适用性等。
+- 遇到规则内的“分类/路由/分级/是否升级”判断：算力目标（本地工作站 本地/云端混元/云端 ASR/强模型/MSI Qwen4/拒绝）、任务分级 T0-T3、是否需要 skill/搜索/深度调研、是否咨询强模型、验收路由、混元适合度、Qwen4 通道、上云记录类型、复盘深度、资源清理动作、踩坑铁律适用性等。
 - 任务开工先跑 `R00_session_triage`（路由/计划/复杂度/tier）；算力/执行代理选择跑 `R07a_compute_target`。
 - 收尾自检跑 `R21_tripwires`；验收分级/路由跑 `R18_dual_model`。
 
@@ -53,7 +53,7 @@ python "$SK/scripts/ece_check.py" labels.jsonl
 - `R11_search_route`：搜索/网页/调研/代码解释器路由
 - `R12_decision_meta`：决策执行模式（确定性硬门/决策模型/轻量LLM/强模型/人）
 - `R13_task_scan`：开工扫描深度与写回判断
-- `R14_k40_discipline`：<phone> 动作类别（硬门禁止设备级重启）
+- `R14_k40_discipline`：<phone>G 动作类别（硬门禁止设备级重启）
 - `R15_resource_desktop`：资源清理/桌面检查/磁盘风险
 - `R16_review_upload`：复盘深度/skill更新/上云
 - `R17_iron_applicability`：通用经验铁律 7 条 noul 自查

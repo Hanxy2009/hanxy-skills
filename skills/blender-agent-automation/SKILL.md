@@ -18,7 +18,7 @@ description: Agent 操控 Blender 的落地管线（Blender 5.2.2 LTS headless +
 ## 标准调用方式（主线：脚本驱动，零 MCP）
 
 ```bash
-cd <work-drive>:/AI/files/blender_work
+cd I:/AI/files/blender_work
 python blender_run.py <script.py> --timeout 240
 ```
 
@@ -53,7 +53,7 @@ bpy.ops.render.render(write_still=True)
 ## 备用路线：mcp-for-blender（未启用，需交互式创作时再配）
 
 - 原理：Blender 插件内 socket server ↔ `uvx mcp-for-blender`（PyPI 包已由 blender-mcp 改名）。
-- 配置：`~/.zcode/cli/config.json` → `mcp.servers` 加 `{"blender": {"type": "stdio", "command": "<home>\\.local\\bin\\uvx.exe", "args": ["mcp-for-blender"]}}`（uvx 绝对路径，npx.cmd 同款教训；uv 本机未装，先装 uv）。
+- 配置：`~/.zcode/cli/config.json` → `mcp.servers` 加 `{"blender": {"type": "stdio", "command": "C:\\Users\\MSI\\.local\\bin\\uvx.exe", "args": ["mcp-for-blender"]}}`（uvx 绝对路径，npx.cmd 同款教训；uv 本机未装，先装 uv）。
 - 启用：`uvx mcp-for-blender install-addon` → Blender 插件启用 → 视口 N 面板 Start MCP Server；只允许一个 MCP 客户端连接。
 - 适合"所见即所得"交互迭代与资产库（PolyHaven/Sketchfab/Hyper3D）；批量生产走主线脚本驱动即可。
 

@@ -73,14 +73,14 @@ token 估算校准回写、daily_equiv/rpm 拦截 429、档位切换端点（走
 
 ## 2026-12-12 每日巡检与 08:00/10:00 进度检查
 - 计划任务（每日）：`WP_DailyCheck_0645` / `_0800` / `_1000` 跑 `python <home>\bin\qwen4api\daily_check.py --slot HHMM`；`WP_AgentCheck_0800` / `_1000` 在 08:05/10:05 跑 `agent_check.py --slot`。
-- `daily_check.py`：补 WU 18805/18806/18807 → 跑 supervisor（06:45 跳过）→ MSI 可达/引擎/arena → 台账>20min 且无 runner 触发 RunnerD → feed/frontdoor → 08:00/10:00 引擎在线跑 `p0_smoke.py`；写 `<home>\bin\logs\daily_check_YYYYMMDD_HHMM.json` + `daily_check.log`。
+- `daily_check.py`：补 本地工作站 18805/18806/18807 → 跑 supervisor（06:45 跳过）→ MSI 可达/引擎/arena → 台账>20min 且无 runner 触发 RunnerD → feed/frontdoor → 08:00/10:00 引擎在线跑 `p0_smoke.py`；写 `<home>\bin\logs\daily_check_YYYYMMDD_HHMM.json` + `daily_check.log`。
 - `agent_check.py`：仅当报告有 WARN 或 smoke=FAIL 时启动 headless `zcode -p ... --mode yolo`（读报告→按 runbook 修复→写 `agent_check_HHMM.md` 并上云）；无 WARN 不烧 token。
-- 纪律：不重启 MSI/<phone>；23:00-06:40 禁 WOL；MSI 离线且窗口允许才 `msi_heavytask.py --no-autoshutdown "echo boot"`；引擎 down 用 ssh 触发 `StrataServeKeep`；不杀用户进程。
+- 纪律：不重启 MSI/<phone>G；23:00-06:40 禁 WOL；MSI 离线且窗口允许才 `msi_heavytask.py --no-autoshutdown "echo boot"`；引擎 down 用 ssh 触发 `StrataServeKeep`；不杀用户进程。
 - 已知：08:00 的 `p0_smoke` 会临时改 frontdoor_config 做 fallback 注入，P0 阶段 frontdoor 无生产流量；P1 起应改用独立测试端口/配置。
 
 ## 2026-12-12 双车道常驻与测试窗口
-- **常驻双车道**：`WP_WU_RunnerD_5min` 动作改为 `runner_dual_loop.bat` → `runner_dual_wu.py --loop`；批间只隔 3s，`ab_running.flag`/`runner.stop` 出现后退出当前批次；serve 掉线时原地等（30s 轮询），MSI 一恢复即接上。
-- **登录即拉**：Startup `runner_boot.vbs` → `runner_boot_wait.py`（非自动开机日跳过；其余日期直接 `/run WP_WU_RunnerD_5min`）。WU 09:00 重启后不再等 5 分钟节拍。
+- **常驻双车道**：`WP_本地工作站_RunnerD_5min` 动作改为 `runner_dual_loop.bat` → `runner_dual_wu.py --loop`；批间只隔 3s，`ab_running.flag`/`runner.stop` 出现后退出当前批次；serve 掉线时原地等（30s 轮询），MSI 一恢复即接上。
+- **登录即拉**：Startup `runner_boot.vbs` → `runner_boot_wait.py`（非自动开机日跳过；其余日期直接 `/run WP_本地工作站_RunnerD_5min`）。本地工作站 09:00 重启后不再等 5 分钟节拍。
 - **supervisor**：serve up 且无 runner 且台账>3min → 立即触发；卡死判定阈值 15→30min（防误杀长卡）。
 - **测试压缩**：`orch_smoke_test.py` 截止从 40min→10min（09:20 跑，暂停生产 ≤10min，结束 qwen4tasks 自动 resume）；`war_game_test.py` 09:40 只跑 node 测试，不占推理槽；`WP_DailyCheck` 08:00/10:00 用 `p0_smoke.py --no-qwen` 轻量模式，不抢 2 个推理槽。
 - 日志：`runner_dual_wu.log`（LOOP start/serve down/BATCH_DONE）、`<home>\bin\logs\runner_boot.log`。
@@ -110,7 +110,7 @@ Key 页：`tailnet :10001 → keypage :8098`（只绑 127.0.0.1）。
 - **实际游戏文件是 `<home>\rw-server\server\server.js`（v5.3.1-online，`RW_PORT=8092`）**；`server-stack\rw-online*` 两份是旧拷贝，改错不生效。备份 `server.js.bak_qwen4_20261212`。
 - 反代插在 `serve()` 的 OPTIONS 之后：`/qwen4` 301→`/qwen4/`；`/qwen4/*` strip 前缀后 `http.request` 到 8097。SSE 检测 `content-type: text/event-stream` 后：删除 `content-length`/`content-encoding`，加 `Cache-Control: no-cache, no-transform` 与 `X-Accel-Buffering: no`，`writeHead` 后 `flushHeaders`，再 `pres.pipe(res)`；请求/连接错误销毁上游，不缓冲。
 - `portal.py` 绑 `127.0.0.1:8097`；`FastAPI(docs_url=None, redoc_url=None, openapi_url=None)`，否则自带 Swagger 抢 `/docs`。
-- `keypage.py` 绑 `127.0.0.1:8098`；8095=CloudGate、8096=<cloud-nas>云盘，均不可占用。
+- `keypage.py` 绑 `127.0.0.1:8098`；8095=CloudGate、8096=玩客云云盘，均不可占用。
 - 自愈：`start_services.py` 覆盖 18805/18806/18807/8097/8098；Startup `qwen4_services.vbs` 登录拉起；supervisor 5min 探活已加 8097/8098；游戏由 `rw-server-autostart` → `start_server.ps1` 拉起。
 - 安全边界：portal 只暴露 `/docs`、`/health`、`/v1/*`；`/v1/admin/*` 403；公网 `/qwen4/api/keys` 404；key 明文只在创建时一次；keypage 仅 tailnet。
 
@@ -181,7 +181,7 @@ Key 页：`tailnet :10001 → keypage :8098`（只绑 127.0.0.1）。
 - 管理台标签：队列/客服、请求、DSF 输出、维护、对话管理员、Keys；390px 无横向溢出，markdown 表格/代码块、details 折叠。
 - 队列：P1 DB 活跃 requests 按 created_at 排 position；最近 completed 中位时长（默认 90s）算 ETA；`/api/support` 让 DSF 按快照答“第几/前面几个/多久放行”。`requests.project` 新字段，`/run` 标 `chat-dispatch`。
 - DSF 输出：P1 plan/verify/final 事件带 `reasoning`/`dsf_reasoning`（`call_frontdoor(meta=True)`），按 project/request 分组；维护报告和对话也存 reasoning，UI 折叠展示。
-- 每小时：`WP_HourlyPerf` :05（从 Disabled 改 Ready）+ `Qwen_HourlyOps` :10（pythonw 静默）；`qwen_hourly_ops.py` 读 qwen4api `/system/status` + 最新 perf + P1 1h 统计，DSF 写报告；安全自愈 WU 服务/P1/StrataServeKeep，不重启 MSI。
+- 每小时：`WP_HourlyPerf` :05（从 Disabled 改 Ready）+ `Qwen_HourlyOps` :10（pythonw 静默）；`qwen_hourly_ops.py` 读 qwen4api `/system/status` + 最新 perf + P1 1h 统计，DSF 写报告；安全自愈 本地工作站 服务/P1/StrataServeKeep，不重启 MSI。
 - `start_services.py` 增加 18808 P1 自启。
 - 坑（2026-12-13 已修）：qwen4api SSE 末尾多 `data: {"qwen4api":...}`，ZCode Zod 因缺 `choices` 报 `AI_TypeValidationError`/`TerminalStreamChunkError`；frontdoor `_sse_client_frame()` 只放行含 `choices`/`error` 的帧，`do_stream` 首个 `[DONE]` 即收口。8092 反代 SSE 必须纯 pipe + 去 Content-Length/压缩/缓冲。
 - 坑（2026-12-13 已修）：`auto` 在 DSF planner/排队期间没有 SSE 字节，ZCode 约 20s 空闲超时后 `Fetch.onAborted: terminated`；`auto_stream` 现在先发 `: keep-alive`，planner/worker send/逐行读取都用 `_heartbeat_wait`/`_iter_lines_with_heartbeat` 每 5s 发注释帧；公网 auto+tools 实测 62s 仍活。

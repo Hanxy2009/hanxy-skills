@@ -18,8 +18,8 @@ metadata:
 | UP主粉丝数/查mid | `search/type?search_type=video&keyword=<UP名>` 结果项自带 `author`+`mid` 字段 → `GET /x/web-interface/card?mid=` 取 `data.follower` | 2026-10-18 实测可行；author 模糊匹配易中仿冒号（"黄夫人の物理"7.9千粉 vs 官方 HuangFuRen 1280万粉），先看 author 名再定 mid |
 | 专栏图文全文 | wap UA 开 `www.bilibili.com/read/cv{id}`，**先 GET 首页领 buvid3/b_nut cookie**，解析 `__INITIAL_STATE__` 的 `"words":"..."` | PC UA 直接验证码墙；无预热 cookie 会拿到 30KB 空壳降级（正常 104KB），<50KB 判失败重试 |
 | 评论区 | `python I:\AI\files\ytdlp\bili_comments.py <BV> --limit N [--replies] --out x.json`（自实现 wbi 签名+自动申领 buvid3） | 直连 reply/wbi/main 是 -403；输出字段 author/text/like_count/date/location |
-| 视频下载 | `<data-drive>:/AI/files/venv_ytdlp/Scripts/yt-dlp.exe --cookies-from-browser edge -f "bv*[height<=480]+ba" [--download-sections "*00:00-0:40"] <URL>` | edge cookie 是过 412 关键（本机已登录 B 站即免操作）；免登录/普通账号上限 1080P（"1080P 高码率"需大会员）；`--print` 会跳过下载 |
-| 视频理解 | `cd /i/AI/files/video_understanding/scripts && <data-drive>:/AI/Environment/miniconda3/envs/ai-main/python.exe analyze_video.py <mp4>`（必须 ai-main Py3.10，whisper-libs 是 cp310） | 40s 视频 19s 出 dossier（转写+联系表+场景切换+SRT）；专有名词同音错误用 `--model medium` 改善 |
+| 视频下载 | `I:/AI/files/venv_ytdlp/Scripts/yt-dlp.exe --cookies-from-browser edge -f "bv*[height<=480]+ba" [--download-sections "*00:00-0:40"] <URL>` | edge cookie 是过 412 关键（本机已登录 B 站即免操作）；免登录/普通账号上限 1080P（"1080P 高码率"需大会员）；`--print` 会跳过下载 |
+| 视频理解 | `cd /i/AI/files/video_understanding/scripts && I:/AI/Environment/miniconda3/envs/ai-main/python.exe analyze_video.py <mp4>`（必须 ai-main Py3.10，whisper-libs 是 cp310） | 40s 视频 19s 出 dossier（转写+联系表+场景切换+SRT）；专有名词同音错误用 `--model medium` 改善 |
 
 ## UP主空间全量视频列表（2026-10-02 踩通，需登录态）
 
@@ -62,7 +62,7 @@ python I:\AI\files\bili_link\bili_link.py search "关键词" --n 10
 python I:\AI\files\bili_link\bili_link.py info BVxxxx
 python I:\AI\files\bili_link\bili_link.py article cv123
 python I:\AI\files\bili_link\bili_link.py comments BVxxxx --limit 20
-<data-drive>:/AI/files/venv_ytdlp/Scripts/yt-dlp.exe --cookies-from-browser edge -f "bv*[height<=480]+ba" -o "out/%(title)s.%(ext)s" <URL>
+I:/AI/files/venv_ytdlp/Scripts/yt-dlp.exe --cookies-from-browser edge -f "bv*[height<=480]+ba" -o "out/%(title)s.%(ext)s" <URL>
 # 理解见上表；夸克见 quarkclouddrive skill
 ```
 
@@ -74,7 +74,7 @@ python I:\AI\files\bili_link\bili_link.py comments BVxxxx --limit 20
 - **Edge cookie 偷不动**：运行中的 Edge 对 Cookies 库完全独占（shutil copy / esentutl /1y / sqlite immutable=1 全失败），别耗时间试解密；有登录需求优先 IAB 页面上下文 fetch（自动带 cookie），或请用户在 IAB 登录。
 - **`-o subtitle:模板` 会静默失效**：不生效时字幕回落到主 `-o` 模板落错目录；稳妥做法=音频与弹幕分两次调用（弹幕用 `--skip-download` + 单模板）。
 - **弹幕 XML 无点赞数**（p 属性旧格式 8 列），按出现顺序取样即可；`x/v1/dm/list.so?oid=<cid>` 免登录可用。
-- **免登录转写路线（本地工作站 2026-12-16 更新）**：本地工作站**禁止本地 faster-whisper**（8GB 内存会被吃垮、夜间噪音大、可能重启 ZCode；旧记录「i3-9100T 5x 实时」已废除）。WU 上 bestaudio → 云端 ASR：`bl speech recognize --url <音频本地路径> --model fun-asr`（长音频/多说话人加 `--diarization --speaker-count N`；≤5min 可用 `--model qwen3-asr-flash` / `qwen-audio-3.0-asr-flash`）；ASR 同音字需成文校正（人名表写进任务 memory/prompt）。下方 2026-12-15 复验提到的 `transcribe.py`（faster-whisper）仅可在 MSI/GPU 机或用户明确批准的例外下使用。
+- **免登录转写路线（本地工作站 2026-12-16 更新）**：本地工作站**禁止本地 faster-whisper**（8GB 内存会被吃垮、夜间噪音大、可能重启 ZCode；旧记录「i3-9100T 5x 实时」已废除）。本地工作站 上 bestaudio → 云端 ASR：`bl speech recognize --url <音频本地路径> --model fun-asr`（长音频/多说话人加 `--diarization --speaker-count N`；≤5min 可用 `--model qwen3-asr-flash` / `qwen-audio-3.0-asr-flash`）；ASR 同音字需成文校正（人名表写进任务 memory/prompt）。下方 2026-12-15 复验提到的 `transcribe.py`（faster-whisper）仅可在 MSI/GPU 机或用户明确批准的例外下使用。
 - **系列枚举**：合集 API 不可用时，用 `search/type?keyword=<UP主名>` 结果项按 mid 过滤 + 换第二关键词交叉核对，弥补 top-50 截断。
 
 ## 本地工作站 2026-12-15 全链路复验（免登录、无 I: 盘可跑）

@@ -40,7 +40,7 @@ metadata:
 # 身份/签名/SDK/ABI/权限/导出组件（纯 Python，无需 java）
 python ~/.zcode/skills/analyzing-app-principles/scripts/apk_probe.py info   <apk>
 python ~/.zcode/skills/analyzing-app-principles/scripts/apk_probe.py sign   <apk>
-python <work-drive>:/AI/files/sony-monitor-a6700/inspect_apk.py <apk>      # 本仓库自带，含组件与 uses-feature
+python I:/AI/files/sony-monitor-a6700/inspect_apk.py <apk>      # 本仓库自带，含组件与 uses-feature
 ```
 
 判读要点：

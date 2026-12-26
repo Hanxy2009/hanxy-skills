@@ -9,7 +9,7 @@ description: 跨会话事实自动召回体系 v2——hook 强词门控注入�
 
 ZCode 记忆按 workspace 项目隔离（`memories/projects/<id>/memory/` 互不可见，hardware-status.md
 实测 5 份副本各自演化），AGENTS.md 引用的 memory 文件在新项目是**死链**；wkycloud recall 靠
-模型自觉 → 新会话丢历史测试数据 → 编造数字出幻觉（实例：<local-llm>会话忘 decode 基线，云端明明有
+模型自觉 → 新会话丢历史测试数据 → 编造数字出幻觉（实例：千问会话忘 decode 基线，云端明明有
 2026-12-07 权威报告）。
 
 ## 机制（v2，2026-12-20 GLM-5.4 咨询后修订）
@@ -44,7 +44,7 @@ wkycloud show 语法注意：memory 类用 `agent-cloud/memory/<域>/<名>.md`�
 - 查看：`python ~/.zcode/hooks/fact_add.py --list`；修剪：直接编辑 fact_index.json
 - 开关：`touch ~/.zcode/hooks/memory_hint.off` 停用 / 删除恢复
 - 回归最小集：误注入三探针（git commit / hy4flash-free / GLM套餐token 用量）应零注入；
-  「<local-llm> decode」应注入；同 session 二跑应去重
+  「千问 decode」应注入；同 session 二跑应去重
 
 ## 边界与演进
 

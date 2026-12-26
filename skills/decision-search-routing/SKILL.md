@@ -11,7 +11,7 @@ description: 决策模型与搜索工具主动调用总闸+验收指标。当任
 
 | 触发情形（满足其一） | 必做动作 | 调用方法 |
 |---|---|---|
-| **任何规则决策点**（算力目标 WU/混元/ASR/强模型/MSI Qwen4/拒绝、任务分级、验收路由、混元/Qwen4 调度、电源/夜间、上云/复盘/资源动作、搜索路由…） | 先查 `rule-decision-criteria` 对应决策卡：硬门先行→decision-model 判边界→低置信/高风险升级强模型或人 | skill `rule-decision-criteria`（`rule_decide.py`） |
+| **任何规则决策点**（算力目标 本地工作站/混元/ASR/强模型/MSI Qwen4/拒绝、任务分级、验收路由、混元/Qwen4 调度、电源/夜间、上云/复盘/资源动作、搜索路由…） | 先查 `rule-decision-criteria` 对应决策卡：硬门先行→decision-model 判边界→低置信/高风险升级强模型或人 | skill `rule-decision-criteria`（`rule_decide.py`） |
 | 任务含 **≥5 个候选对象**的筛选/分类/评分/排序/分流/审核/标注（文章、题目、工单、简历、文件…） | 先 systemone 批量预筛（≤16题/批，"N候选=N问题"模式），LLM 只处理 top 候选与低置信项 | skill `bailian-decision-model` |
 | **会话开工**且任务非一句话可答 | 按 `R00_session_triage` 发四问：route（工作流）+ need_plan + complexity + task_tier；未校准前输出只作建议/低置信升级（conf 阈值须 ECE 达标才自动放行） | skill `rule-decision-criteria` / `bailian-decision-model` |
 | 交付前校验（PPT/docx/试卷完成） | 批量 noul 门（每页一题？答案对应？），fail 才回贵通道复检 | skill `bailian-decision-model` |

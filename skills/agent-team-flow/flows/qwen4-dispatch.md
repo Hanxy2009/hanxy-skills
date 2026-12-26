@@ -7,7 +7,7 @@ triggers: Qwen4 任务分配, MSI 本地千问, qwen4 调度, 本地模型派单
 
 # MSI 本地 Qwen4 任务分配流（qwen4-dispatch）
 
-> 启动前先读 profile：`teamflow.py profile qwen4`。本地 Qwen4 = MSI Strata `qwen4-35b-a3b-ud-iq4_xs`，**单槽**；网关 :18805 / frontdoor :18807 / tasks :18806；批量生产队列 = `WP_WU_RunnerD_5min` + `runner_dual_wu.py --loop --lanes 1`。
+> 启动前先读 profile：`teamflow.py profile qwen4`。本地 Qwen4 = MSI Strata `qwen4-35b-a3b-ud-iq4_xs`，**单槽**；网关 :18805 / frontdoor :18807 / tasks :18806；批量生产队列 = `WP_本地工作站_RunnerD_5min` + `runner_dual_wu.py --loop --lanes 1`。
 
 ## 流程表
 

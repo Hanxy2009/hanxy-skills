@@ -5,7 +5,7 @@ description: 从微信公众号文章中提取 mp3 音频，转写为文字并�
 
 # wechat-audio-dialogue
 
-> **⚠️ 本地工作站平台硬规则（2026-12-16 新增）**：本地工作站（8GB 内存/无独显）**禁止本地运行 faster-whisper**（会内存紧张、夜间噪音、可能重启 ZCode）。在 WU 上完成本流程时，提取 mp3 后转写改走云端：`bl speech recognize --url <音频本地路径> --model fun-asr`（多人对话加 `--diarization --speaker-count N`；短音频可用 `--model qwen3-asr-flash`），后续仍用本文的多人物/ docx 整理流程。下方本地 faster-whisper 方案仅适用于 MSI/GPU 机或用户明确批准的例外。详见全局规则 `AGENTS.md`「本地工作站本地高算力禁令与云端卸载」。
+> **⚠️ 本地工作站平台硬规则（2026-12-16 新增）**：本地工作站（8GB 内存/无独显）**禁止本地运行 faster-whisper**（会内存紧张、夜间噪音、可能重启 ZCode）。在 本地工作站 上完成本流程时，提取 mp3 后转写改走云端：`bl speech recognize --url <音频本地路径> --model fun-asr`（多人对话加 `--diarization --speaker-count N`；短音频可用 `--model qwen3-asr-flash`），后续仍用本文的多人物/ docx 整理流程。下方本地 faster-whisper 方案仅适用于 MSI/GPU 机或用户明确批准的例外。详见全局规则 `AGENTS.md`「本地工作站本地高算力禁令与云端卸载」。
 
 **Details:**
 

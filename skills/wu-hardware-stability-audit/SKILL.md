@@ -8,7 +8,7 @@ metadata:
 # wu-hardware-stability-audit（本地工作站硬件与磁盘稳定性巡检）
 
 **首次投产** 2026-12-15（00:20–00:50 夜间巡检）。适用：用户说“检查硬件/日志、稳定性维护、
-磁盘/U盘状态”，或 <data-drive>:/F: 掉盘、Python 0xc0000006、重启卡 6 分钟、D: dirty 等。
+磁盘/U盘状态”，或 E:/F: 掉盘、Python 0xc0000006、重启卡 6 分钟、D: dirty 等。
 
 ## 一、巡检步骤（按顺序，先只读后改动）
 
@@ -32,7 +32,7 @@ metadata:
    - 按 Ntfs 140 做 **episode 聚类**（间隔 >5min 切段），并核对 VolumeId 与 Device 型号——
      盘符会漂移，**以设备 GUID/型号为准**。
 4. **USB 拓扑**：对每块 USB 盘取 `DEVPKEY_Device_Parent` 一路向上（`DEVPKEY_Device_LocationInfo`）。
-   本次发现 <data-drive>:/F: 两块 KESU 是同一 `USB\VID_2109&PID_0561`（KESU USB3.0 双盘位盒，
+   本次发现 E:/F: 两块 KESU 是同一 `USB\VID_2109&PID_0561`（KESU USB3.0 双盘位盒，
    UASP，Port_#0019）的 LUN0/LUN1 → 整盒 reset 会同时掉两块盘。
 5. **电源策略**：`powercfg /query SCHEME_CURRENT` 查
    - USB 选择性暂停 `2a737441-.../48e6b7a6-...`
@@ -50,7 +50,7 @@ metadata:
 - 5 盘全部 Healthy；C: Samsung NVMe（SMART PASSED，3% 磨损，54℃，媒体错误 0，
   Error Info Log 1846 条不影响健康）；Disk0 Getrich SATA SSD（40℃，12596h，
   111.3GB GPT APFS 分区 + EFI，疑似 macOS/hackintosh 盘）；D: aigo U397 exFAT
-  （dirty 已清，Healthy）；<data-drive>:/F: KESU 双盘位盒（NTFS Healthy，无 SMART 透传，读错误 0）。
+  （dirty 已清，Healthy）；E:/F: KESU 双盘位盒（NTFS Healthy，无 SMART 透传，读错误 0）。
 - 事故：12-10/11/13 UASP reset ×16 → E/F 掉盘 → Ntfs 140 ×13293、disk 51/153 各 14、
   Python sqlite 0xc0000006、Kernel-Power 41（09:00 重启拖 6 分钟）。
 - 处置：USB 选择性暂停=0、硬盘空闲=从不、PCIe ASPM=0（AC/DC）；ROOT_HUB30 关电源禁用；

@@ -159,7 +159,7 @@ print([(n, ka[n].file_size, kb[n].file_size) for n in sorted(set(ka) & set(kb)) 
 官方包 `debuggable=true` → **`adb exec-out run-as com.winlator cat <内部路径>` 可直接读容器内部**。
 
 - 容器配置：`/data/data/com.winlator/files/rootfs/home/xuser-<N>/.container`（无扩展名 JSON；`find -name '*.json'` 找不到它）。实测内容含 `"id":1, "name":"骁龙8g4", "screenSize":"1280x720", "drives":..., "envVars":..., "box64Preset":"INTERMEDIATE", "graphicsDriver":"turnip,gladio"` 等。
-- **盘符实测值**：`"drives":"<data-drive>:/storage/emulated/0/DownloadE:/storage/emulated/0/"` → **D: = `/storage/emulated/0/Download`（即 /sdcard/Download），E: = /sdcard 根**。所以**往容器 D 盘放文件根本不用碰 Winlator，`adb push` 到 /sdcard/Download 即可**。
+- **盘符实测值**：`"drives":"D:/storage/emulated/0/DownloadE:/storage/emulated/0/"` → **D: = `/storage/emulated/0/Download`（即 /sdcard/Download），E: = /sdcard 根**。所以**往容器 D 盘放文件根本不用碰 Winlator，`adb push` 到 /sdcard/Download 即可**。
 - Wine 前缀：`files/rootfs/home/xuser-N/.wine`（`home/xuser` 是软链）；`drive_c`、`user.reg`/`system.reg` 都在这。
 - 运行中的命令行可看出容器的启动方式：`explorer /desktop=shell,1280x720 C:\windows\winhandler.exe /dir C:\windows "wfm.exe"`（整合包把启动项改成了文件管理器）。
 

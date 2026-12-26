@@ -18,7 +18,7 @@ description: I盘音乐AI工作站（REAPER/LMMS/SonicPi/SurgeXT/pyvenv）路径
 
 ## 模型选型速查（详见 I:\AI\files\音乐AI调研报告.md；**2026-11-21 增量实测更新，路由 v2**）
 
-- **音频理解路由 v3（2026-11-26 重测定版，取代 v2）**：主力=**qwen3.8-omni-flash@百炼官方直连**——双曲重测调性零漂移（06_defeat=Am✓ 58-62BPM、warfront_02_battle=Dm✓ 120BPM，判据描述与 librosa chroma 逐音互证），延迟 40-44s，计费实测 **≈×5.6-6.5/s**（远低于官方口径 ×12.5；预算上限按 ×12.5、下限按 ×7），单曲成本 ≈¥0.01 级；质量备胎=gemini-3-flash/4-hydrogen@<upstream>（灰色通道，仅疑难慢曲/专辑审听）；客观锚=librosa（保留）+MERT（待接）。**StepAudio 3 Music 是生成模型不是理解模型**（11-26 纠偏，勿路由给它）；qwen-audio-3.1-asr-flash 只做歌词转写支线；qwen4 系无音频输入（维持出局）；`use_multichannel` 立体声影响待补测。重测数据：WU 工作区 research/_omni_*.md（06-Phase1实测报告.md）
+- **音频理解路由 v3（2026-11-26 重测定版，取代 v2）**：主力=**qwen3.8-omni-flash@百炼官方直连**——双曲重测调性零漂移（06_defeat=Am✓ 58-62BPM、warfront_02_battle=Dm✓ 120BPM，判据描述与 librosa chroma 逐音互证），延迟 40-44s，计费实测 **≈×5.6-6.5/s**（远低于官方口径 ×12.5；预算上限按 ×12.5、下限按 ×7），单曲成本 ≈¥0.01 级；质量备胎=gemini-3-flash/4-hydrogen@<upstream>（灰色通道，仅疑难慢曲/专辑审听）；客观锚=librosa（保留）+MERT（待接）。**StepAudio 3 Music 是生成模型不是理解模型**（11-26 纠偏，勿路由给它）；qwen-audio-3.1-asr-flash 只做歌词转写支线；qwen4 系无音频输入（维持出局）；`use_multichannel` 立体声影响待补测。重测数据：本地工作站 工作区 research/_omni_*.md（06-Phase1实测报告.md）
 - 全曲带人声：**YuE2-3B**（开源第一,10.7k★,HF mrfakename/YuE2-3B）/ 云端 Suno v6、天工（中文国风+可商用,API 0.15元/次起）
 - 纯音乐/loop：ACE-Step（4.9k★,本地可跑）、MusicGen；**生成侧云端主力=Mureka API（2026-11-26 定版直充 mureka.cn ¥200 起充最优：器乐口径 $0.045/首≈626首/200元，唯一商用+分轨+V9.5/O2/O3 齐备通道；价目=模型×接口矩阵：器乐$0.045/歌词歌$0.15/描述歌$0.50/stems 12轨$0.70每套/歌词$0.009；每次充值续期全部余额；尾部强制水印不可裁剪；替代通道均已评估淘汰——apiframe 无V9.5/O3无分轨无商用条款、DMXAPI 实价黑箱、useapi ToS高危总成本更贵；详见云端 outputs/ai-music 或 av-agent-pipeline 的 07/09 报告）**；DiffRhythm 2（Apache2.0,50倍速全曲）
 - 音效素材：Stable Audio Open
@@ -222,7 +222,7 @@ I:\AI\music\ace-step\venv\Scripts\python.exe I:\AI\music\ace-step\test_gen.py
 
 ## 本地工作站复现（C:\AI\music，2026-10-30 全链路端到端验证）
 
-远程工作站（<hostname>，I:\AI\music 原部署）工具链在无独显的 本地工作站（<hostname>，仅 C 盘）上的复现布局：
+MSI 机（<hostname>，I:\AI\music 原部署）工具链在无独显的 本地工作站（<hostname>，仅 C 盘）上的复现布局：
 
 | 组件 | 本地工作站路径 | 备注 |
 |---|---|---|
@@ -234,11 +234,11 @@ I:\AI\music\ace-step\venv\Scripts\python.exe I:\AI\music\ace-step\test_gen.py
 | ffmpeg BtbN 最新 | `C:\AI\music\ffmpeg\bin`（已入用户 PATH） | gyan.dev 超时率高 → 用 gh-proxy + BtbN `ffmpeg-master-latest-win64-gpl-shared.zip` |
 | 音源 | `C:\AI\music\soundfonts\` | FluidR3_GM.sf2 由 aliyun Debian deb 解包（给 .mmp 路径替换用） |
 | omni 审听 | `C:\AI\music\qwen_omni_analyze.py` / `local_analyze.py` | key 在 `%USERPROFILE%\.config\dashscope\api_key`（不入任何记录）；流式 SSE 读取防大 payload 断连 |
-| 曙项目工作区 | `C:\AI\music\shu_project\README.md` | 学生作品曙2.m4a 编曲复现，交接包待从手机/远程工作站到位 |
+| 曙项目工作区 | `C:\AI\music\shu_project\README.md` | 学生作品曙2.m4a 编曲复现，交接包待从手机/MSI机到位 |
 
 **本机排除项**（无独显，云端路由约定）：ACE-Step、demucs 本地不装；生成走云端 API。
 
-### 本地工作站新坑（相对 远程工作站记录的差异）
+### 本地工作站新坑（相对 MSI 机记录的差异）
 
 - **本地工作站 Surge XT CLI 参数语法变了**：新版要 `--osc-in-port=9001`（等号连接），老记录的 `--osc-in-port 9001`（空格）会报 "argument was not expected"。无头 daemon 模式存活验证 OK。
 - **本地工作站 REAPER 7.84：`__startup.lua` 依旧不自动执行**（与 7.81 一致）；但 TwelveTake MCP **v1.9.4 提供 `--install-bridge --autostart`**，它会写 `Scripts\__startup.lua` + 装 jsfx，动作仍需手动拉起一次。**免 SendKeys 的替代注册法**：REAPER 首启生成 `%APPDATA%\REAPER` 后，直接在 `reaper-kb.ini` 写一行
@@ -253,7 +253,7 @@ I:\AI\music\ace-step\venv\Scripts\python.exe I:\AI\music\ace-step\test_gen.py
 ## 音乐制作技能库 bitwize-music（2026-11-11 装入，本地工作站实测）
 
 - 位置 `<home>\.zcode\skills\bitwize-music\`（整仓 git，入口 SKILL.md 路由 53 子 skill；源自 github bitwize-music-studio/claude-ai-music-skills，CC0，Windows CI 全量验证）
-- **分工定位**：后段制作（混音→母带→QC→乐谱）用 bitwize；审听/理解用 omni+librosa 双路；全曲生成走云端 Mureka API/远程工作站 ACE-Step；音效素材用 sound skill（Freesound）
+- **分工定位**：后段制作（混音→母带→QC→乐谱）用 bitwize；审听/理解用 omni+librosa 双路；全曲生成走云端 Mureka API/MSI 机 ACE-Step；音效素材用 sound skill（Freesound）
 - **已实测（2026-11-11）**：`tools/mastering/analyze_tracks.py`（响度/频段/专辑一致性建议）、`master_tracks.py --genre pop`（两曲 -22/-17.2 → 统一 -14.0 LUFS，range 0.00dB；预设自动高中频驯化+1.5:1 胶水压缩+24bit -1dBTP）✓
 - 依赖已补进音乐 venv：pyloudnorm、matchering、pyyaml（venv 原有 numpy/scipy/soundfile/librosa）
 - 坑：①`--genre` 只认 `tools/mastering/genre-presets.yaml` 里的流派（pop/k-pop/anisong 等约百个，`genres/` 目录的 72 流派是制作指南≠母带预设名）；②子 skill frontmatter 引用的 `bitwize-music-mcp` MCP 工具在 ZCode 不可用（需 PostgreSQL+plugin 环境）→ 改为直接 Bash 调 tools/ 脚本；③`model:` 字段忽略

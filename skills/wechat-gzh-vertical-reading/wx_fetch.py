@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """微信公众号抓取工具 v2（2026-10 反爬机制实证版）
 
-机制结论（本机对照实验，详见 <work-drive>:/AI/files/wechat_gzh_research/微信反爬机制调研报告.md）：
+机制结论（本机对照实验，详见 I:/AI/files/wechat_gzh_research/微信反爬机制调研报告.md）：
   1) 第一道闸 = UA 白名单。默认工具 UA（curl/x、python-requests/x）必被 302 到
      /mp/wappoc_appmsgcaptcha（"环境异常，完成验证"）；浏览器 UA 放行；
      MicroMessenger（微信内置浏览器）UA 是最稳档位，且不污染 IP。

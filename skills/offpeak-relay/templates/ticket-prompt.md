@@ -13,7 +13,7 @@
 收尾必做（缺一即视为本票未完成，账本不勾选）：
 1. 更新账本：本段状态、产出清单、下一段建议；
 2. 写哨兵 {{哨兵绝对路径}}：一行 `IDLE seq={{N}} remaining={{M}} done={{true|false}}`；
-3. `wkycloud context save --project {{项目}} --title "闲时票seq={{N}} {{摘要}}" --file {{进度md}} --tags "offpeak,WU"`；
+3. `wkycloud context save --project {{项目}} --title "闲时票seq={{N}} {{摘要}}" --file {{进度md}} --tags "offpeak,本地工作站"`；
 4. 若 remaining=0，在账本首行写 `ALL-DONE`。
 
 禁止：再调用 OffPeakCreate/ CronCreate 或任何建自动化；派 run_in_background 后台子代理（闲时通道不支持，会失败）；私自更换模型池。

@@ -1,6 +1,6 @@
 ---
 name: night-task-stagger
-description: 午夜任务错峰排程（WU 8GB）——23:00-24:00 分配/预约的夜间任务按重要性优先、紧急性次之排序，错峰到整夜时段；硬门=并发≤3、00:00-01:00 启动静默、23:30/23:45 仅各 1 个（非高算力）、高算力任务 ≥01:00、01:00 起每 30 分钟 1 个、08:50 硬停；含启动内存修剪/结束进程清理工具 reclaim.py、stagger.py 排程/准入脚本与账本模板
+description: 午夜任务错峰排程（本地工作站 8GB）——23:00-24:00 分配/预约的夜间任务按重要性优先、紧急性次之排序，错峰到整夜时段；硬门=并发≤3、00:00-01:00 启动静默、23:30/23:45 仅各 1 个（非高算力）、高算力任务 ≥01:00、01:00 起每 30 分钟 1 个、08:50 硬停；含启动内存修剪/结束进程清理工具 reclaim.py、stagger.py 排程/准入脚本与账本模板
 metadata:
   type: project
 ---
@@ -13,7 +13,7 @@ metadata:
 
 ## 一、硬门（不可越过）
 
-| 参数 | WU 8GB（4C/4T） | 说明 |
+| 参数 | 本地工作站 8GB（4C/4T） | 说明 |
 |---|---|---|
 | 同时运行 ZCode 会话 | **≤3** | 事故复盘：7–8 个会话把共享运行时压到 RPC 129–180s 后被杀 |
 | 午夜前启动 | **23:30、23:45 各 1 个（≤2 个）** | 只给排序最高的非高算力任务；heavy 任务不得占午夜前槽 |
@@ -104,7 +104,7 @@ python <home>\bin\zguard\zguard.py status                    # 看 available_mb/
   1. 调度员读实时状态（zguard status + `stagger.py --admit` + 会话数）；
   2. 确定性决策：资源不足/超并发 → 本机不启动转外派或排队；heavy → ≥01:00；23:00–00:20
      （CPU 100%）P0 非 heavy 可立即跑；00:20 后（CPU 50%）只批轻任务；
-  3. 可外派任务走 `dispatch.py run --target any|pi|msi`；WU 只留编排；
+  3. 可外派任务走 `dispatch.py run --target any|pi|msi`；本地工作站 只留编排；
   4. 分配槽位与内存预算（reclaim --start / 结束 --cleanup-own）并落 NIGHT-PLAN 账本；
   5. 回执 ≤12 行（DISPATCH/REASON/BUDGET/NEXT）。
 - hook `night_gate.py` 改为 **advisory**：高峰期自动注入「先交 night-dispatcher 调度」指引与

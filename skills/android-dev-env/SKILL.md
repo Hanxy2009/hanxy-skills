@@ -31,17 +31,17 @@ I:\AI\android\
 ## Studio I 盘重定向（解压后立刻做，否则缓存写 C 盘）
 追加到 `studio/bin/idea.properties` 末尾：
 ```
-idea.config.path=<work-drive>:/AI/android/studio-data/config
-idea.system.path=<work-drive>:/AI/android/studio-data/system
-idea.log.path=<work-drive>:/AI/android/studio-data/log
+idea.config.path=I:/AI/android/studio-data/config
+idea.system.path=I:/AI/android/studio-data/system
+idea.log.path=I:/AI/android/studio-data/log
 ```
 
 ## sdkmanager / avdmanager（bash 里 java 直调，绕过 .bat 的分号/编码坑）
 ```bash
 # 查/装包（分号包名在双引号里直接传）
-java -cp "<work-drive>:/AI/android/sdk/cmdline-tools/latest/lib/*" com.android.sdklib.tool.sdkmanager.SdkManagerCli --sdk_root=<work-drive>:/AI/android/sdk <pkg...>
+java -cp "I:/AI/android/sdk/cmdline-tools/latest/lib/*" com.android.sdklib.tool.sdkmanager.SdkManagerCli --sdk_root=I:/AI/android/sdk <pkg...>
 # avdmanager 主类没有 .avdmanager. 子包！且要加 toolsdir 系统属性
-printf 'no\n' | java -Dcom.android.sdkmanager.toolsdir="<work-drive>:/AI/android/sdk/cmdline-tools/latest" -cp "<work-drive>:/AI/android/sdk/cmdline-tools/latest/lib/avdmanager-classpath.jar" com.android.sdklib.tool.AvdManagerCli create avd -n <名> -k "system-images;android-36;google_apis;x86_64" -d pixel_7 --force
+printf 'no\n' | java -Dcom.android.sdkmanager.toolsdir="I:/AI/android/sdk/cmdline-tools/latest" -cp "I:/AI/android/sdk/cmdline-tools/latest/lib/avdmanager-classpath.jar" com.android.sdklib.tool.AvdManagerCli create avd -n <名> -k "system-images;android-36;google_apis;x86_64" -d pixel_7 --force
 ```
 
 ## 模拟器加速：WHPX（勿动 Hyper-V）
@@ -51,9 +51,9 @@ printf 'no\n' | java -Dcom.android.sdkmanager.toolsdir="<work-drive>:/AI/android
 ## 验证清单
 ```bash
 java -version                       # Temurin 21
-<work-drive>:/AI/android/sdk/platform-tools/adb.exe version   # 新版，别用 Intel 老 1.0.35（仍占系统 PATH，本 shell 里新 adb 排前）
-<work-drive>:/AI/android/sdk/emulator/emulator.exe -list-avds  # Pixel7_API36
-<work-drive>:/AI/android/sdk/emulator/emulator.exe -accel-check
+I:/AI/android/sdk/platform-tools/adb.exe version   # 新版，别用 Intel 老 1.0.35（仍占系统 PATH，本 shell 里新 adb 排前）
+I:/AI/android/sdk/emulator/emulator.exe -list-avds  # Pixel7_API36
+I:/AI/android/sdk/emulator/emulator.exe -accel-check
 ```
 
 ## 已知坑

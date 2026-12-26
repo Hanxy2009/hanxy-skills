@@ -4,7 +4,7 @@ description: 把阿里云百炼 Token Plan 个人版的 Harness 权益（联网�
 metadata:
   version: "1.0.0"
   domain: "决策/搜索"
-  machine: "WU"
+  machine: "本地工作站"
   verified: "2026-12-04"
 ---
 

@@ -33,7 +33,7 @@ metadata:
 | **L1 确定脚本** | schtasks + Python/PS 脚本 | **0** | ✅ StartWhenAvailable 补跑 | taskkill / `schtasks /change /disable` | 心跳/巡检快照/日志轮转/提醒播报/错峰门禁——**默认首选** |
 | **L2 无头短会话** | schtasks → `lc_run_l2.py` → `zcode -p` | 有帽（timeout+窄prompt） | ✅ 同 L1 补跑 | timeout 整树击杀 | 周期性需要一点模型判断的决策点 |
 | **L3 应用内 automation** | CronCreate/CronUpdate | 每 fire 一次会话 | ⚠ 依赖 ZCode 自启（已配） | 仅 CronPauseSelf/CronDelete（无进程杀） | 必须用产品内工具链（OffPeak/SendToSession/CronList/文档面板）的任务 |
-| **L4 外派** | `dispatch.py --target any\|pi\|msi` / msi_heavytask / 闲时票 | 对端 | 服务端留队 | 服务端拒绝 | WU 之外的算力 |
+| **L4 外派** | `dispatch.py --target any\|pi\|msi` / msi_heavytask / 闲时票 | 对端 | 服务端留队 | 服务端拒绝 | 本地工作站 之外的算力 |
 
 **降层判据**：审查一条 L3 automation 的 fire 实际在干什么——80% 是 Bash/文件操作 → 降 L1；需要模型判断但不需要产品工具 → 降 L2；必须产品工具链 → 留 L3。频率 <30min 的 L3 一律降 L1。
 
@@ -96,7 +96,7 @@ python <home>\bin\register_onetask.py every <名> <脚本.py> <分钟>      # �
 - 入口：总控台第 6 Tab「定时」（本机 `http://127.0.0.1:18820`，tailnet `https://wu-<pi-node>.<tailnet>.ts.net:10003`）——健康芯片总览/L1 家族卡(可开关)/L3 只读卡/未登记任务/僵尸区(只给复制命令不执行)。
 - 链路：前端 → `GET /api/v1/crons` + `POST /api/v1/crons/toggle`（control 级：WRITE_ENABLED+cross-site 403+audit intent/outcome 双写）→ `zongkongtai/crons.py`（120s 缓存，失败回退旧缓存标 stale）→ `lc.py status/toggle`（唯一采集/操作器）。
 - 安全边界：toggle 白名单=任务名必须**完整**出现在 registry.json（未登记一律拒绝）；不提供删除只给命令；L3 产品托管只读。
-- ⚠ 登记名精度坑：registry members 里写缩写名（如 `WU_Runner_30min` 漏 `WP_` 前缀）→ 已登记任务 toggle 被白名单误拒。登记名必须与真实 schtasks 任务名全字一致（WP_WU_Runner_30min 实测教训）。
+- ⚠ 登记名精度坑：registry members 里写缩写名（如 `本地工作站_Runner_30min` 漏 `WP_` 前缀）→ 已登记任务 toggle 被白名单误拒。登记名必须与真实 schtasks 任务名全字一致（WP_本地工作站_Runner_30min 实测教训）。
 - 截图回归：`python <home>\bin\zongkongtai\scripts\crons_shot.py`（390 视口断言 fam/auto/toggles/overflow/console-error）。
 
 ## 七、坑与边界

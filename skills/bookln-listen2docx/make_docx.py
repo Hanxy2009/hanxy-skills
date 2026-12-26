@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """由 transcripts/*.json 生成每个训练的转写 docx（零依赖，手写 OOXML）
 用法: python make_docx.py
-输出: <work-drive>:/AI/files/zhizhuma_listen/docx/{顺序}_{标题}_转写.docx
+输出: I:/AI/files/zhizhuma_listen/docx/{顺序}_{标题}_转写.docx
 """
 import json, os, re, zipfile
 

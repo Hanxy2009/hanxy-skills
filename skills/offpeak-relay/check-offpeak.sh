@@ -2,7 +2,7 @@
 # 闲时票验收：每票 take/放行/时长/结局 + 应用失败(跳回付费套餐)告警
 # 用法: bash check-offpeak.sh [YYYY-MM-DD]   缺省查最近3天
 set -u
-LOGDIR="<home>/.zcode/v2/logs"
+LOGDIR="/c/Users/本地工作站/.zcode/v2/logs"
 if [ $# -ge 1 ]; then FILES=("$LOGDIR/$1.log"); else
   FILES=("$LOGDIR"/2026-*.log)   # 全量扫，靠 grep 收敛
 fi

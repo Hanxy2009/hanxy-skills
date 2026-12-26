@@ -2,15 +2,15 @@
   "id": "maintenance",
   "name": "定期维护（基础设施 + 知识库）",
   "kind": "maintenance",
-  "logs_dir": "<home>\\bin\\logs",
+  "logs_dir": "C:\\Users\\本地工作站\\bin\\logs",
   "daily_check": {
     "tasks": ["WP_DailyCheck_0645", "WP_DailyCheck_0800", "WP_DailyCheck_1000"],
-    "script": "<home>\\bin\\qwen4api\\daily_check.py",
+    "script": "C:\\Users\\本地工作站\\bin\\qwen4api\\daily_check.py",
     "outputs": ["daily_check.log", "daily_check_YYYYMMDD_HHMM.json"]
   },
   "dsf_maintainer": {
     "tasks": ["WP_AgentCheck_0800", "WP_AgentCheck_1000"],
-    "script": "<home>\\bin\\qwen4api\\agent_check.py",
+    "script": "C:\\Users\\本地工作站\\bin\\qwen4api\\agent_check.py",
     "trigger_rule": "读 daily_check JSON；仅 warnings 或 smoke=FAIL 且开机窗允许才启动 headless zcode -p --mode yolo；否则写'未启动代理'",
     "outputs": ["agent_check.log", "agent_check_YYYYMMDD_HHMM.md"],
     "default_model": "provider_config defaultModelSelection 当前为 qwen4-portal/auto（2026-12-14 实测）"

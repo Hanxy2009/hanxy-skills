@@ -118,7 +118,7 @@ GET  /compose/files  列出历史组卷；GET /download?path= 下载
 ## v1.2 交互层修复（2026-10-04）
 
 - **根因教训**：向 index.html 注入 JS 时，heredoc 里的 `
-` 会被 shell 转义成真实换行 → 字符串跨行 → 整个 `<script>` 块 SyntaxError → 全界面按钮无反应且静默（无 error 事件）。注入 JS 后必须用 node --check 校验（本机 node 在 <data-drive>:/AI/files/node-v22.19.0-win-x64/node.exe）
+` 会被 shell 转义成真实换行 → 字符串跨行 → 整个 `<script>` 块 SyntaxError → 全界面按钮无反应且静默（无 error 事件）。注入 JS 后必须用 node --check 校验（本机 node 在 I:/AI/files/node-v22.19.0-win-x64/node.exe）
 - pywebview 的 WebView2 里原生 prompt()/confirm() 不可用 → 已全部替换为自建模态框（uiPrompt/uiConfirm/uiAlert，Promise 化，#modal DOM）
 - 桌面集成：window.pywebview.api 提供 open_output（打开 output 文件夹）/open_url（系统浏览器开外链，白名单 127.0.0.1:8317 与 https）/reveal_file（explorer 定位 output 内文件）
 - CSRF 加固：app 层中间件校验 Host 必须 127.0.0.1:8317，非 GET 请求跨源 Origin 拒绝（403）——浏览器模式防 drive-by 写操作

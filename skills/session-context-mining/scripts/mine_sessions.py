@@ -61,7 +61,7 @@ TRIVIAL = {"继续", "继续任务", "continue", "ok", "OK", "好", "好的", "�
 CONSTRAINT_WORDS = ["必须", "不要", "禁止", "严禁", "不得", "优先", "默认", "每次", "务必", "记得", "切记", "别"]
 AGENT_PATTERNS = {
     "混元/WorkBuddy": ["混元", "workbuddy", "wb-hunyuan", "hy4"],
-    "Qwen4/<local-llm>": ["<local-llm>", "qwen4", "qwen 4"],
+    "Qwen4/千问4": ["千问4", "qwen4", "qwen 4"],
     "DSF/DeepSeek": ["dsf", "deepseek"],
     "opus5.5": ["opus"],
     "GLM": ["glm"],
@@ -73,7 +73,7 @@ AGENT_PATTERNS = {
     "子代理": ["子代理", "subagent"],
     "Agent Team": ["agent team", "agentteam", "agent-team"],
     "Codex": ["codex"],
-    "Pi/<phone>/<cloud-nas>": ["k40", "<pi-node>", "树莓派", "<cloud-nas>"],
+    "Pi/<phone>/玩客云": ["k40", "<pi-node>", "树莓派", "玩客云"],
     "MSI": ["msi"],
 }
 THEME_WORDS = ["验收", "复盘", "总结", "上云", "记忆", "memory", "skill", "规则", "成本", "token", "闲时", "重启", "备份", "存储", "磁盘", "硬件", "OCR", "乱码", "验证", "拆分", "超时", "错峰", "提示词", "上下文", "证据", "跳过", "重复"]

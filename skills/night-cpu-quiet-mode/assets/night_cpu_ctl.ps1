@@ -1,6 +1,6 @@
 #requires -Version 5.1
 <#
-Night CPU quiet-mode controller for WU machine.
+Night CPU quiet-mode controller for 本地工作站 machine.
 Actions:
   start   - enter night mode now (applies cap, runs control loop until window end)
   stop    - restore original power settings and process priorities

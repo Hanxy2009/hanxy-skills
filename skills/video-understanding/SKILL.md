@@ -7,7 +7,7 @@ description: "让 agent 理解本地视频（长视频适用，无需本地 LLM/
 
 核心思路：**不把视频塞给任何大模型**。ASR + ffmpeg + PIL 都是传统工具，语义理解由 agent 自身完成——先读转写文本（主干），再读联系表图（视觉概览），需要细节时按时间戳回取全分辨率帧（定点深挖）。已验证 ZCode 可直接用 Read 工具读图。
 
-> **⚠️ 本地工作站平台硬规则（2026-12-16 新增）**：本地工作站（8GB 内存/无独显）**禁止本地运行 faster-whisper / whisper.cpp / FunASR 等任何本地 ASR**（会爆内存、夜间噪音大、甚至拖垮 ZCode）。本地工作站上转写一律改用云端：`bl speech recognize --url <本地音频/视频路径> --model fun-asr`（长音频/多说话人；加 `--diarization --speaker-count N`）或短音频 `--model qwen3-asr-flash` / `qwen-audio-3.0-asr-flash`（本地路径 CLI 会自动上传）。下方 `analyze_video.py` 的本地转写步骤只允许在 MSI/有 GPU 的机器或用户明确批准的例外下使用；WU 上改为「云端 ASR 出带时间戳转写 + ffmpeg 抽帧联系表」拼装档案。详见全局规则 `AGENTS.md`「本地工作站本地高算力禁令与云端卸载」。
+> **⚠️ 本地工作站平台硬规则（2026-12-16 新增）**：本地工作站（8GB 内存/无独显）**禁止本地运行 faster-whisper / whisper.cpp / FunASR 等任何本地 ASR**（会爆内存、夜间噪音大、甚至拖垮 ZCode）。本地工作站上转写一律改用云端：`bl speech recognize --url <本地音频/视频路径> --model fun-asr`（长音频/多说话人；加 `--diarization --speaker-count N`）或短音频 `--model qwen3-asr-flash` / `qwen-audio-3.0-asr-flash`（本地路径 CLI 会自动上传）。下方 `analyze_video.py` 的本地转写步骤只允许在 MSI/有 GPU 的机器或用户明确批准的例外下使用；本地工作站 上改为「云端 ASR 出带时间戳转写 + ffmpeg 抽帧联系表」拼装档案。详见全局规则 `AGENTS.md`「本地工作站本地高算力禁令与云端卸载」。
 
 ## 触发条件
 
@@ -33,7 +33,7 @@ description: "让 agent 理解本地视频（长视频适用，无需本地 LLM/
 
 ```bash
 cd /i/AI/files/video_understanding/scripts
-"<data-drive>:/AI/Environment/miniconda3/envs/ai-main/python.exe" analyze_video.py "<视频路径>"
+"I:/AI/Environment/miniconda3/envs/ai-main/python.exe" analyze_video.py "<视频路径>"
 # 常用变体:
 #   --skip-transcribe          无音轨/已有转写时跳过
 #   --model medium             转写质量不够时升级（速度约降一半）
@@ -62,7 +62,7 @@ dossier.md          ★ 视频档案 —— agent 从这里开始阅读
 4. 需要看清密集图表/小字时，按时间戳回取全分辨率帧，然后 Read：
 
 ```bash
-"<data-drive>:/AI/Environment/miniconda3/envs/ai-main/python.exe" extract_frames.py "<视频>" --at "578,00:12:30"
+"I:/AI/Environment/miniconda3/envs/ai-main/python.exe" extract_frames.py "<视频>" --at "578,00:12:30"
 # 输出 <dossier>/frames_at/at_HH-MM-SS.jpg（1920x1080 原分辨率，带时间戳角标）
 ```
 
@@ -123,7 +123,7 @@ nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader
 
 ```bash
 cd /i/AI/files/video_understanding/scripts
-PY="<data-drive>:/AI/Environment/miniconda3/envs/ai-main/python.exe"
+PY="I:/AI/Environment/miniconda3/envs/ai-main/python.exe"
 "$PY" motion_analyze.py "<视频>" --out "<dossier目录>"    # 光流运动强度+音频RMS双曲线
 "$PY" detect_persons.py "<视频>" --out "<dossier目录>"    # RT-DETR 人数/位置（权重走hf-mirror）
 ```
@@ -139,9 +139,9 @@ PY="<data-drive>:/AI/Environment/miniconda3/envs/ai-main/python.exe"
 大量同系列视频要"分析并沉淀成知识库"时的标准打法：
 
 ```bash
-# 1) 写清单（每行: 输出子目录名 \t 视频路径），⚠️ 路径必须写 <data-drive>:/盘符形式，不能写 /<data-drive>:/（MSYS 前缀 Python 不识别，整批秒 FAIL）
+# 1) 写清单（每行: 输出子目录名 \t 视频路径），⚠️ 路径必须写 I:/盘符形式，不能写 /I:/（MSYS 前缀 Python 不识别，整批秒 FAIL）
 cd /i/AI/files/video_understanding/scripts
-"<data-drive>:/AI/Environment/miniconda3/envs/ai-main/python.exe" batch_analyze.py <清单文件>   # 建议后台跑
+"I:/AI/Environment/miniconda3/envs/ai-main/python.exe" batch_analyze.py <清单文件>   # 建议后台跑
 ```
 
 - **边跑边读**：批量任务后台运行，agent 同步逐个 Read 已完成的 `dossier.md`（转写是主干），批量结束前通常已读完大半，墙钟时间近乎减半。

@@ -14,7 +14,7 @@ description: 给 ZCode 桌面端/CLI 添加自定义模型 provider（含 MiniMa
 ZCode 桌面端读取 `provider_config.json`，路径由 `dataBaseDir` 决定：
 
 - 默认：`C:\Users\<user>\.zcode\v2\provider_config.json`
-- 远程工作站（2026-10 起）：`setting.json` 里 `dataBaseDir = I:\AI` → 真源是 `I:\AI\.zcode\v2\provider_config.json`
+- MSI 机（2026-10 起）：`setting.json` 里 `dataBaseDir = I:\AI` → 真源是 `I:\AI\.zcode\v2\provider_config.json`
 - 本地工作站（2026-10-31）：无 dataBaseDir 重定向，真源即默认 `<home>\.zcode\v2\provider_config.json`
 - 判断方法：看 `.zcode\v2\runtime\provider\windows-x86_64\` 最新版本号目录在哪个盘、`logs\YYYY-MM-DD.log` 是否在更新
 
@@ -182,7 +182,7 @@ reasoningLevel == "disabled" || reasoningLevel == "none" || reasoningLevel == "o
 - `auto` 关思考**只能**用 `thinking:{type:"disabled"}` 且**不带** `enable_thinking`/`reasoning_effort`；带 `enable_thinking:false` 必 400。
 - **`auto` 是路由模型，档位深度不可信**：鸡兔同笼单题 reasoning_tokens low=294/medium=221/high=51/xhigh=47/max=37，非单调。修好的是可用性，不是"越高想得越多"。
 - **429 会伪装成参数错误**：连发触发 `limit_burst_rate`，探针必须只重试 429 并加 6–15s 间隔。
-- **跨机"一边好一边坏"先 diff 配置**：本轮 MSI 与 WU 的 `auto` 规则逐字节相同，且 MSI 真源不是 `I:\AI` 那份（里面没有 bailian）——结论是两边都错，只是另一台没在 GUI 点过。
+- **跨机"一边好一边坏"先 diff 配置**：本轮 MSI 与 本地工作站 的 `auto` 规则逐字节相同，且 MSI 真源不是 `I:\AI` 那份（里面没有 bailian）——结论是两边都错，只是另一台没在 GUI 点过。
 
 取证与验证脚本模式：
 

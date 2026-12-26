@@ -18,8 +18,8 @@ android-lut-player-dev — SLog3 LUT 播放器（Android 纯 Java/MediaCodec/GL 
 ## 构建命令（Git Bash）
 ```bash
 cd /i/AI/files/SLogLutPlayer
-export JAVA_HOME="<work-drive>:/AI/android/jdk/jdk-21.0.12.1+1" ANDROID_HOME="<work-drive>:/AI/android/sdk" \
-       GRADLE_USER_HOME="<work-drive>:/AI/android/gradle-home" PATH="/i/AI/android/sdk/platform-tools:$PATH"
+export JAVA_HOME="I:/AI/android/jdk/jdk-21.0.12.1+1" ANDROID_HOME="I:/AI/android/sdk" \
+       GRADLE_USER_HOME="I:/AI/android/gradle-home" PATH="/i/AI/android/sdk/platform-tools:$PATH"
 /i/AI/android/gradle/gradle-8.14.5/bin/gradle assembleDebug --no-daemon -q
 # 产物: app/build/outputs/apk/debug/app-debug.apk
 ```
@@ -38,7 +38,7 @@ export JAVA_HOME="<work-drive>:/AI/android/jdk/jdk-21.0.12.1+1" ANDROID_HOME="<w
 11. **MediaCodecList.findDecoderForFormat 抛 IllegalArgumentException = 设备不支持**（10bit 4:2:2 XAVC HS 多数设备不可解，软解也不支持 422）→ 提示用户换 4:2:0 或 PC 转码。
 12. **HyperOS 安装**：`INSTALL_FAILED_USER_RESTRICTED` 需设备端弹窗确认（倒计时后才能点）；锁屏时弹窗无法出现且远程注入/截屏全被拦（需 USB调试(安全设置)）；`pm install` 同样被拦。
 13. **adb UI 自动化坐标**：截屏是 3200x2136（Read 工具显示的是缩略图，别按显示坐标点！）。用 `adb shell uiautomator dump` + 解析 bounds 取中心坐标最可靠；HyperOS「安全访问」文件选择器的确定按钮在 [2076,1790][2252,1883] 附近，「最近」列表顺序每次会变，必须动态 dump。
-14. **Git Bash adb 路径**：带 /sdcard 的参数要 `MSYS_NO_PATHCONV=1` + 本地路径用 Windows 风格 `<work-drive>:/...`（见 [[adb-mtp-file-transfer]]）。
+14. **Git Bash adb 路径**：带 /sdcard 的参数要 `MSYS_NO_PATHCONV=1` + 本地路径用 Windows 风格 `I:/...`（见 [[adb-mtp-file-transfer]]）。
 15. 导出音频轨在 moov（文件尾），验证音轨别只读文件头部。
 
 ## 色彩管线原理（为什么这样做）

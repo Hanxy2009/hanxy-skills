@@ -41,7 +41,7 @@ description: Use when building or debugging a local TTS voiceover pipeline that 
 ## 快速开始
 
 ```bash
-cd <work-drive>:/AI/files/qwen_omni_tts
+cd I:/AI/files/qwen_omni_tts
 
 # 1) 本地批量合成（一次加载模型，逐段落盘，断点续跑）
 /I/AI/Qwen3-TTS/venv/Scripts/python.exe local_tts_batch.py --manifest scripts/manifest_xxx.json

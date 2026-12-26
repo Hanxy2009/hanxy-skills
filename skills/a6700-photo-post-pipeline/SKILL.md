@@ -60,4 +60,4 @@ with rawpy.imread(arw) as raw:
 - 本地工作站 8GB 内存紧张（开工时 free 常剩 0.6GB）：批量处理必须逐张、8-bit、禁 float 大矩阵；26MP float32 RGB 单副本 ~300MB
 - HEIF(.HIF) 进 Pillow 管线需 `pip install pillow-heif`（未装未测）
 - 局部精修/AI降噪超预算：需 opencv（~40MB）或 ONNX 小模型，按需再装
-- 相关 skill：[[a6700-slog3-toolkit]]（视频 S-Log3，远程工作站 NVENC 方案）；本地工作站视频替代答案=QSV
+- 相关 skill：[[a6700-slog3-toolkit]]（视频 S-Log3，MSI 机 NVENC 方案）；本地工作站视频替代答案=QSV

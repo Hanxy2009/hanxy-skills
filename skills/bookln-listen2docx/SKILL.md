@@ -5,7 +5,7 @@ description: 书链(bookln.cn)教材配套听力资源批量下载+转写+按顺
 
 # 书链听力资源 → 下载 → 本地转写 → docx 全流程
 
-> **⚠️ 本地工作站平台硬规则（2026-12-16 新增）**：本地工作站（8GB 内存）**禁止本地 faster-whisper/FunASR**；在 WU 上做本流程时，下载音频后一律改用云端 ASR：`bl speech recognize --url <mp3> --model fun-asr`（长音频/多说话人加 `--diarization --speaker-count N`，或短文件 `--model qwen3-asr-flash`），再按本文 OOXML 规则生成 docx。下方第四节本地 STT 仅适用于 MSI/GPU 机或用户明确批准的例外。详见全局规则 `AGENTS.md`「本地工作站本地高算力禁令与云端卸载」。
+> **⚠️ 本地工作站平台硬规则（2026-12-16 新增）**：本地工作站（8GB 内存）**禁止本地 faster-whisper/FunASR**；在 本地工作站 上做本流程时，下载音频后一律改用云端 ASR：`bl speech recognize --url <mp3> --model fun-asr`（长音频/多说话人加 `--diarization --speaker-count N`，或短文件 `--model qwen3-asr-flash`），再按本文 OOXML 规则生成 docx。下方第四节本地 STT 仅适用于 MSI/GPU 机或用户明确批准的例外。详见全局规则 `AGENTS.md`「本地工作站本地高算力禁令与云端卸载」。
 
 适用场景：用户给出书链平台图书链接（形如 `https://mp.zhizhuma.com/webappv2/book/home-xxxx.htm?id=<bookId>&sign=<sign>&crId=<crId>`），要求下载全部听力音频并本地转写成 docx。本流程 2026-09-17 在《恋上听力》高三模拟训练（bookId=607614，64 套）上全程验证。
 
@@ -45,7 +45,7 @@ https://mp.zhizhuma.com/mediaresourceservice/mediaplay.do?resId=<resId>&resIdSig
 
 ## 四、本地 STT（faster-whisper，仅 MSI/GPU 机或用户批准例外；本地工作站改用云端 `bl speech recognize`）
 
-- 环境：`I:\AI\Environment\miniconda3\envs\ai-main\python.exe`（Py3.10）+ `sys.path.insert(0,'<data-drive>:/AI/files/whisper-libs')`；模型缓存 `I:\AI\files\whisper-models`（small 已有）。
+- 环境：`I:\AI\Environment\miniconda3\envs\ai-main\python.exe`（Py3.10）+ `sys.path.insert(0,'I:/AI/files/whisper-libs')`；模型缓存 `I:\AI\files\whisper-models`（small 已有）。
 - 英语听力参数：`language="en"`, `beam_size=1`, `vad_filter=True, vad_parameters={"min_silence_duration_ms":500}`。VAD 跳过答题留白（21 分钟音频仅 ~8 分钟语音），RTX 3060 实测 30-60× 实时。
 - 脚本 `transcribe_all.py` 可重复运行断点续跑（以 transcripts/{nn}.json 存在为跳过条件）。
 

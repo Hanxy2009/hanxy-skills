@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""deploy_apihub.py — 把 tools/apihub 部署到<cloud-nas> /opt/apihub 并拉起服务。
+"""deploy_apihub.py — 把 tools/apihub 部署到玩客云 /opt/apihub 并拉起服务。
 
 口令纪律：管理口令随机生成，明文只存本机 <cred-dir>/apihub-admin（已存在则复用），
 机上 config.json 仅存 sha256。上传一律 LF（SFTP stat 抽风机型 → exec cat 流式）。
@@ -17,8 +17,8 @@ import paramiko
 
 HOST = "<lan-ip>"
 USER = "root"
-SSH_PASS = pathlib.Path.home() / ".config/wky/pass"
-ADMIN_PW_LOCAL = pathlib.Path.home() / ".config/wky/apihub-admin"
+SSH_PASS = pathlib.Path.home() / "<cred-dir>/pass"
+ADMIN_PW_LOCAL = pathlib.Path.home() / "<cred-dir>/apihub-admin"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 UNIT = """[Unit]
@@ -85,7 +85,7 @@ def main():
         "root": "/mnt/usb",
         "admin_pw_sha256": hashlib.sha256(pw.encode()).hexdigest(),
         "trusted_nets": ["127.0.0.0/8", "::1/128", "<lan-ip>/16", "172.16.0.0/12",
-                         "<lan-ip>/8", "<ts-ip>/10", "fe80::/10", "fc00::/7"],
+                         "10.0.0.0/8", "<ts-ip>/10", "fe80::/10", "fc00::/7"],
         "deny_roots": ["/.trash", "/.snapshots"],
         "rate_limit_default": 120,
         "max_upload_mb_default": 256,

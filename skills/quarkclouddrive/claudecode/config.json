@@ -1,0 +1,18 @@
+{
+  "deviceId": "b949d5dae8c51bc7d786839f79eda96b",
+  "platform": "Micro-Star International Co., Ltd.",
+  "currentUserId": "<uid>",
+  "agent_auth": {
+    "claudecode": {
+      "userId": "<uid>",
+      "login_time": 1792289702889
+    }
+  },
+  "<uid>": {
+    "accessToken": "<token>",
+    "refreshToken": "<token>",
+    "clientToken": "",
+    "userId": "<uid>",
+    "update_time": 1792289702889
+  }
+}

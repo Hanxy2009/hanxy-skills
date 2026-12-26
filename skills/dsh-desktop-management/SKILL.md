@@ -7,7 +7,7 @@ metadata:
 
 # DSH Desktop 本机管理配方
 
-> 本 skill 内容基于 远程工作站（I: 盘）。本地工作站 CLI 版部署/headless/web 远控/任务分配见 `deepseek-harness-cli`。
+> 本 skill 内容基于 MSI 机（I: 盘）。本地工作站 CLI 版部署/headless/web 远控/任务分配见 `deepseek-harness-cli`。
 
 ## 本机现状（2026-10-06 装成）
 
@@ -32,7 +32,7 @@ MSYS_NO_PATHCONV=1 ./DSH-Desktop-2.0.17-x64-Setup.exe /S
 
 ```bash
 export PATH="/i/AI/files/node-v22.19.0-win-x64:$PATH"   # 系统 Node 22.19+ 即可
-cd "<work-drive>:/AI/DSH/DSH Desktop/resources/app/lib"
+cd "I:/AI/DSH/DSH Desktop/resources/app/lib"
 ELECTRON_RUN_AS_NODE=1 node desktop-cli.js plugin --profile desktop add <pkg>
 ELECTRON_RUN_AS_NODE=1 node desktop-cli.js plugin --profile desktop remove <pkg>
 ```
@@ -67,7 +67,7 @@ ELECTRON_RUN_AS_NODE=1 node desktop-cli.js plugin --profile desktop remove <pkg>
 # 不在 npm 的插件通用装法：clone → 只装运行时依赖 → 本地 add
 git clone --depth 1 https://gh-proxy.com/https://github.com/<owner>/<repo> <dir>
 cd <dir> && npm install --omit=dev --legacy-peer-deps   # 官方 peer 由宿主提供，必须 --legacy-peer-deps 绕 ERESOLVE
-ELECTRON_RUN_AS_NODE=1 node "<work-drive>:/AI/DSH/DSH Desktop/resources/app/lib/desktop-cli.js" plugin --profile desktop add "<dir>"
+ELECTRON_RUN_AS_NODE=1 node "I:/AI/DSH/DSH Desktop/resources/app/lib/desktop-cli.js" plugin --profile desktop add "<dir>"
 ```
 
 - 配置：`cordis.patch.yml` 追加 `id: dsh-qq-onebot-bridge`（port 6700 / accessToken / botQq <qq-bot> / allowGroups [<qq-group>] / allowUsers []=拒绝私聊 / replyOnlyWhenMentioned true）

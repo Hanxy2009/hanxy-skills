@@ -120,7 +120,7 @@
       "note": "判扫描深度、是否写回 memory、是否告警"
     },
     {
-      "rule": "<phone>（Redmi <phone> 游戏增强版 / ares）操作纪律",
+      "rule": "<phone>G（Redmi <phone> 游戏增强版 / ares）操作纪律",
       "cards": [
         "R14_k40_discipline"
       ],
@@ -395,7 +395,7 @@
           "type": "choice",
           "instructions": "选择 TTS 后端",
           "criteria": {
-            "qwen3_tts_msi": "高质量成品配音/批量，用 Qwen3-TTS（serena 女声，推理工作站执行或云端等价服务）",
+            "qwen3_tts_msi": "高质量成品配音/批量，用 Qwen3-TTS（serena 女声，MSI 机执行或云端等价服务）",
             "edge_tts_draft": "快速草稿/时限紧/不追求音色，用 edge-tts 云端",
             "gpt_sovits_clone_msi": "需要特定音色克隆训练/推理（AA 音色已训，MSI 本地）",
             "none": "不需要 TTS（纯 ASR 或其他）"
@@ -403,11 +403,11 @@
         },
         "compute_target": {
           "type": "choice",
-          "instructions": "执行位置（WU 本地一律禁止 TTS）",
+          "instructions": "执行位置（本地工作站 本地一律禁止 TTS）",
           "criteria": {
             "cloud_api": "云端 TTS/语音 API（轻 IO，优先）",
             "msi_local": "必须用 MSI 本地模型（Qwen3-TTS/GPT-SoVITS），按电源策略",
-            "wu_local_forbidden": "WU 本地禁止运行"
+            "wu_local_forbidden": "本地工作站 本地禁止运行"
           }
         }
       },
@@ -424,7 +424,7 @@
           "wu_local_forbidden": "拒绝并改云端"
         }
       },
-      "fallback": "不可用/低置信 → 默认：成品 qwen3-tts（云端或 MSI）、草稿 edge-tts、克隆 GPT-SoVITS（MSI），WU 本地永不做。",
+      "fallback": "不可用/低置信 → 默认：成品 qwen3-tts（云端或 MSI）、草稿 edge-tts、克隆 GPT-SoVITS（MSI），本地工作站 本地永不做。",
       "deterministic_gates": [
         "本地工作站禁止本地运行 TTS；Qwen3-TTS 默认路径在 MSI；GPT-SoVITS 仅用于音色克隆训练"
       ],
@@ -590,7 +590,7 @@
         "默认执行代理：混元子代理",
         "本地 Qwen4 调度"
       ],
-      "title": "任务算力目标与执行代理路由（WU本地/云端/MSI Qwen4/ASR/强模型）",
+      "title": "任务算力目标与执行代理路由（本地工作站本地/云端/MSI Qwen4/ASR/强模型）",
       "trigger": "任何任务/子任务开工需要决定在哪里执行、由谁执行、是否拆分时",
       "mode": "hard_gate_first + decision_model",
       "precedence": "先执行 deterministic_gates（不可越过）→ 对剩余边界用本卡决策模型 → 低置信/高风险升级强模型或问用户。",
@@ -598,7 +598,7 @@
         "用户明确指定目标/模型 → 按用户（除非违反安全/硬禁）",
         "含语音转写/ASR/whisper/FunASR → 一律 cloud_asr（bl speech recognize），禁止本地",
         "非必要高算力/高内存任务（本地LLM/TTS/ComfyUI/批量渲染/批量OCR/全盘扫描/本地视觉推理）→ 不得 wu_local_light；转 cloud/msi 或 reject_or_defer",
-        "WU 可用内存 <1.5GB 时禁止任何常驻 >300MB 的本地任务；夜间 23:30-06:40 非开发重负载禁止主动发起",
+        "本地工作站 可用内存 <1.5GB 时禁止任何常驻 >300MB 的本地任务；夜间 23:30-06:40 非开发重负载禁止主动发起",
         "长程编码/多文件复杂重构/强推理/视觉判断/联网/凭据/不可逆/终审 → 不得派混元，走 cloud_strong 或主代理",
         "通用文本实施/生成/摘要/翻译/批量改写/小脚本/OCR后处理 → 默认 cloud_hunyuan（免费池）",
         "MSI Qwen4 仅用于 MSI 生产队列/本地离线/用户指定，并遵守单槽/单请求/预算规则"
@@ -622,7 +622,7 @@
           "type": "choice",
           "instructions": "为当前任务/子任务选择唯一执行目标（已被硬门排除的不要选）",
           "criteria": {
-            "wu_local_light": "WU 本地只做轻量编排/文件读写/grep/小脚本/cloud API 调用/单浏览器，常驻<300MB 且不长时间满载",
+            "wu_local_light": "本地工作站 本地只做轻量编排/文件读写/grep/小脚本/cloud API 调用/单浏览器，常驻<300MB 且不长时间满载",
             "cloud_hunyuan": "WorkBuddy 混元 Hy4 免费池 wb-hunyuan（hy4flash-free）做实施/生成/摘要/翻译/批量改写/小改脚本/OCR后处理",
             "cloud_asr": "云端语音转写 bl speech recognize（fun-asr/qwen3-asr-flash 等）",
             "cloud_strong": "权威模型矩阵：GLM-5.4（架构/成本/逻辑）、opus-5.5（产品/审美）、氢（艺术设计全链路）、fable-5.2/m4（设计融合/长文）、omni（感知验收）",
@@ -660,7 +660,7 @@
       },
       "action_mapping": {
         "compute_target": {
-          "wu_local_light": "主代理在 WU 本地轻量执行；禁止启动本地 ASR/LLM/TTS/渲染",
+          "wu_local_light": "主代理在 本地工作站 本地轻量执行；禁止启动本地 ASR/LLM/TTS/渲染",
           "cloud_hunyuan": "派 wb-hunyuan（窄任务书；中文 UTF-8 文件；≤4 turn/次、≤3 次/子任务）；失败按降级链/直连 CLI",
           "cloud_asr": "调用 bl speech recognize（长音频 fun-asr+diarization；≤5min qwen3-asr-flash 等）",
           "cloud_strong": "按 dual-model-acceptance 路由表小 turn 咨询/裁决，≤2KB进≤12行出",
@@ -1191,10 +1191,10 @@
     {
       "id": "R14_k40_discipline",
       "rules": [
-        "<phone> 操作纪律"
+        "<phone>G 操作纪律"
       ],
-      "title": "<phone> 操作类别与红线提醒",
-      "trigger": "涉及 <phone> 恢复/服务拉起/重启/红屏时",
+      "title": "<phone>G 操作类别与红线提醒",
+      "trigger": "涉及 <phone>G 恢复/服务拉起/重启/红屏时",
       "mode": "hard_gate_first + advisory",
       "precedence": "硬门：严禁设备级重启/关机；红屏立即停手等用户按电源；只允许进程级恢复。决策模型不得授权越线操作。",
       "deterministic_gates": [
@@ -1211,7 +1211,7 @@
       "questions": {
         "k40_action": {
           "type": "choice",
-          "instructions": "判断当前 <phone> 处置动作类别（仅用于提醒与分流，不能覆盖硬门）",
+          "instructions": "判断当前 <phone>G 处置动作类别（仅用于提醒与分流，不能覆盖硬门）",
           "criteria": {
             "process_level_recovery": "重启/拉起手机上的服务或守护进程（relay/supervisor/ACC等），允许",
             "device_power_forbidden": "要求重启/关机设备的请求，禁止",

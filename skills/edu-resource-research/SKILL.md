@@ -30,8 +30,8 @@ description: 中文教育场景的教育资源搜集与调研流程。当用户�
 
 ```bash
 ls "<home>/.zcode/skills/"                     # 是否已有相关 skill
-ls <work-drive>:/AI/files/                                       # 工作区素材
-grep -ril "关键词" <work-drive>:/AI/files --include="*.md" --include="*.docx" | head
+ls I:/AI/files/                                       # 工作区素材
+grep -ril "关键词" I:/AI/files --include="*.md" --include="*.docx" | head
 ```
 
 已有素材先读，能复用就不重复检索。
