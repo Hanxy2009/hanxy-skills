@@ -30,7 +30,7 @@ export PATH="$(pwd)/libs:$(pwd)/libs/shell:$PATH"
 
 - 本地工作站无 I: 盘，客户端**不要**从 proxmarkbuilds 下最新构建（会与 2026-08-02 固件版本错配报协议错）。MSI 在线时直接取配平版：`python <home>\bin\msi_fetch.py "I:\AI\nfc-toolkit\pm3-client" --dir --dest <home>\AI\nfc-toolkit --no-shutdown`（194.7MB；MSI 本来就开着时加 `--no-shutdown` 保持原状——不是自己开的机不替它做关机决定）
 - 设备识别：`USB\VID_9AC4&PID_4B8F\ICEMAN`（CDC，Win11 免驱动直枚举）；COM 口每次先探
-- 无头配方同上节，仅路径换 `cd /c/Users/本地工作站/AI/nfc-toolkit/pm3-client/client`
+- 无头配方同上节，仅路径换 `cd <home>/AI/nfc-toolkit/pm3-client/client`
 - **坑：连接后首条 mf 命令偶发 exit 127 崩溃**（报 `Failed to get current device debug level`）——设备没死，原命令重跑一遍即好（实测 `hf mf info` 第一把崩第二把成）
 - **坑（重大，别重复）：`hf mf sen` 在 FM11RF08（非 S 版）上不触发静态 nonce 后门**，会静默掉进默认密钥字典循环（2510 分片，小时级）；且 `hf mf info` 报出后门密钥（本卡 `A31667A8CEC1`）**不代表 sen 可用**——那是 S 版专属通道。判型见 FM11RF08 无 S → 跳过 sen，直接 nested
 - 已知任一扇区密钥时可跳过 chk：`hf mf info` 本身会试默认密钥并回报（本卡直接给出 Sector 0 = FFFFFFFFFFFF），一步到位 `hf mf nested --1k --blk 3 -a -k FFFFFFFFFFFF`，9 秒 32/32 全破

@@ -29,7 +29,7 @@ description: MSI RTX3060 12GB 上 WSL2 部署 vLLM v0.35 + Qwen3-VL-8B-AWQ 做�
 ## 四、拉起方式（关键！）
 - **wsl 临时会话里的 setsid/nohup 后台树会在会话结束时被清掉**——一切长驻服务走：
   1. held-SSH（run_in_background 的 ssh 保持会话）
-  2. **MSI 计划任务**（断连免疫）：`schtasks /create /f /tn VLLMServe /sc once /st 23:59 /sd 2030/01/01 /tr "wsl -d FoldRead-Ubuntu -- bash /mnt/c/Users/MSI/msi_link/vllm_serve.sh"` → 触发用 `schtasks /run /tn VLLMServe`；**任务 /tr 里不要带参数**（改默认值要重建任务），参数集中在脚本默认变量
+  2. **MSI 计划任务**（断连免疫）：`schtasks /create /f /tn VLLMServe /sc once /st 23:59 /sd 2030/01/01 /tr "wsl -d FoldRead-Ubuntu -- bash <home>/msi_link/vllm_serve.sh"` → 触发用 `schtasks /run /tn VLLMServe`；**任务 /tr 里不要带参数**（改默认值要重建任务），参数集中在脚本默认变量
 - 重启加速：torch_compile_cache 与 pip 缓存都在 /root ext4，二次启动 ~1 分钟
 
 ## 五、视频打标流水线（tag_worker_v2.py）
