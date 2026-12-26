@@ -12,7 +12,7 @@
               "type": "process",
               "command": "C:\\Program Files\\Python312\\python.exe",
               "args": [
-                "C:\\Users\\本地工作站\\.zcode\\workspace\\1795320296745-6aee04d8-c897-4e8f-be1a-2fb40218c43c\\zcode-prompt\\hooks\\model_prompt_patch.py"
+                "<home>\\.zcode\\workspace\\1795320296745-6aee04d8-c897-4e8f-be1a-2fb40218c43c\\zcode-prompt\\hooks\\model_prompt_patch.py"
               ],
               "timeoutMs": 5000,
               "statusMessage": "注入模型适配契约"

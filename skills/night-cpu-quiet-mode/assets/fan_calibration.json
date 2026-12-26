@@ -1,6 +1,6 @@
 {
   "created_at": "2026-11-19T12:53:25",
-  "source_csv": "C:\\Users\\本地工作站\\bin\\nightmode\\mic\\fan_calibration_20261119_124337.csv",
+  "source_csv": "<home>\\bin\\nightmode\\mic\\fan_calibration_20261119_124337.csv",
   "feature": "centroid_hi",
   "levels": 6,
   "centers": [
